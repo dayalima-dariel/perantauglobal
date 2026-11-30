@@ -8,9 +8,9 @@ import { formatArticleDate, getArticles, getArticleLocale } from "@/lib/articles
 import { PAGE_SEO } from "@/lib/locales";
 
 const EMPTY_COPY = {
-  en: { intro: "Practical perspectives on talent readiness, hiring, and responsible international recruitment.", empty: "New articles are being prepared. Please check back soon.", all: "All articles", read: "Read article", home: "Home" },
-  id: { intro: "Perspektif praktis tentang kesiapan talenta, perekrutan, dan rekrutmen internasional yang bertanggung jawab.", empty: "Artikel baru sedang disiapkan. Silakan kembali nanti.", all: "Semua artikel", read: "Baca artikel", home: "Beranda" },
-  ar: { intro: "رؤى عملية حول جاهزية الكفاءات والتوظيف الدولي المسؤول.", empty: "يجري إعداد مقالات جديدة. يرجى العودة قريباً.", all: "كل المقالات", read: "اقرأ المقال", home: "الرئيسية" },
+  en: { intro: "Practical perspectives on talent readiness, hiring, and responsible international recruitment.", empty: "New articles are being prepared. Please check back soon.", all: "All articles", read: "Read article", home: "Home", authority: "Authority" },
+  id: { intro: "Perspektif praktis tentang kesiapan talenta, perekrutan, dan rekrutmen internasional yang bertanggung jawab.", empty: "Artikel baru sedang disiapkan. Silakan kembali nanti.", all: "Semua artikel", read: "Baca artikel", home: "Beranda", authority: "Sumber" },
+  ar: { intro: "رؤى عملية حول جاهزية الكفاءات والتوظيف الدولي المسؤول.", empty: "يجري إعداد مقالات جديدة. يرجى العودة قريباً.", all: "كل المقالات", read: "اقرأ المقال", home: "الرئيسية", authority: "المصدر" },
 } as const;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -52,10 +52,11 @@ export default async function LocalizedArticlesPage({ params }: { params: Promis
                     <Image src={article.cover} alt="" fill sizes="(max-width: 760px) 100vw, 33vw" />
                   </Link>
                   <p className="dtg-article-category">{article.category}</p>
+                  <p className="dtg-article-publisher"><span>{copy.authority}</span><strong>Daya Talenta Global</strong></p>
                   {article.publishedAt && <p className="dtg-article-date">{formatArticleDate(article.publishedAt, locale)}</p>}
                   <h2><Link href={`/${locale}/articles/${article.slug}`}>{article.title}</Link></h2>
                   <p className="dtg-article-excerpt">{article.excerpt}</p>
-                  <Link className="dtg-read-more" href={`/${locale}/articles/${article.slug}`}>{copy.read} <span>↗</span></Link>
+                  <Link className="dtg-read-more" href={`/${locale}/articles/${article.slug}`}>{copy.read}</Link>
                 </article>
               ))}
             </div>

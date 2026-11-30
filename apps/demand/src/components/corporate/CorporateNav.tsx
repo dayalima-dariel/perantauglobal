@@ -13,7 +13,14 @@ export function CorporateNav() {
           <Link href="/about">About Us</Link>
           <Link href="/services">Workforce solutions</Link>
           <Link href="/resources">Employer resources</Link>
-          <Link href="/regions">Markets</Link>
+          <details className="corp-nav-dropdown">
+            <summary>Markets</summary>
+            <div className="corp-nav-dropdown-menu">
+              <Link href="/saudi-gcc">Saudi Arabia &amp; GCC</Link>
+              <Link href="/europe">Europe</Link>
+              <Link href="/japan">Japan</Link>
+            </div>
+          </details>
           <Link href="/articles">Articles</Link>
           <Link href="/contact">Contact</Link>
         </div>

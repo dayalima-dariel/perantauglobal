@@ -1,0 +1,19 @@
+const iconPaths: Record<string, string> = {
+  trust: "M12 3 20 6v5c0 5.2-3.4 8.4-8 10-4.6-1.6-8-4.8-8-10V6l8-3Z M8.5 12.2l2.2 2.2 4.9-5",
+  people: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2.5 20v-1.3A5.2 5.2 0 0 1 7.7 13.5h2.6a5.2 5.2 0 0 1 5.2 5.2V20H2.5ZM16 4.3a3.5 3.5 0 0 1 0 6.8M17 14h.3a4.2 4.2 0 0 1 4.2 4.2V20h-4",
+  spark: "m12 3 1.7 6.3L20 11l-6.3 1.7L12 19l-1.7-6.3L4 11l6.3-1.7L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z",
+  search: "M10.8 18a7.2 7.2 0 1 0 0-14.4 7.2 7.2 0 0 0 0 14.4ZM16.2 16.2 21 21",
+  briefcase: "M3 8.5h18v11H3zM8 8.5v-3h8v3M3 12h18M10 12v2h4v-2",
+  check: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM7.8 12.2l2.7 2.7 5.8-6",
+  route: "M5 5h.1M19 19h.1M5 5l7 7m0 0 7 7m-7-7 7-7M4 4h2v2H4zm14 14h2v2h-2z",
+  heart: "M20.8 8.8c0 4.2-8.8 10-8.8 10S3.2 13 3.2 8.8A4.2 4.2 0 0 1 11 6.5l1 1 1-1a4.2 4.2 0 0 1 7.8 2.3Z",
+  chart: "M4 20V11h4v9H4ZM10 20V5h4v15h-4ZM16 20v-7h4v7h-4Z",
+  document: "M6 3h8l4 4v14H6zM14 3v5h5M9 12h6M9 16h6",
+  globe: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3.5 12h17M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z",
+};
+
+export type FeatureIconName = keyof typeof iconPaths;
+
+export function FeatureIcon({ name }: { name: FeatureIconName }) {
+  return <span className="corp-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={iconPaths[name]} /></svg></span>;
+}

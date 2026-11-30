@@ -46,11 +46,9 @@ export function CorporateMobileMenu() {
           <button className="corp-menu-backdrop" aria-label="Close menu" onClick={() => setOpen(false)} />
           <div className="corp-mobile-menu" id="corp-mobile-menu">
             <div className="corp-mobile-menu-links">
-              {links.map(([label, href], index) => (
+              {links.map(([label, href]) => (
                 <Link href={href} onClick={() => setOpen(false)} key={href}>
-                  <small>{String(index + 1).padStart(2, "0")}</small>
                   <span>{label}</span>
-                  <b>→</b>
                 </Link>
               ))}
             </div>
@@ -61,7 +59,7 @@ export function CorporateMobileMenu() {
               rel="noreferrer"
               onClick={() => setOpen(false)}
             >
-              Discuss your needs <span>→</span>
+              Discuss your needs
             </a>
           </div>
         </>
