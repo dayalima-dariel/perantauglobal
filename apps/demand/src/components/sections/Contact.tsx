@@ -167,7 +167,7 @@ export function Contact() {
         <div className="anim ar" style={{ background: "#F3EEE1", border: "1px solid #DCD3BE", borderRadius: 12, padding: "36px 40px", maxWidth: 820, margin: "0 auto", boxShadow: "0 22px 50px rgba(0,0,0,.28)", animationDelay: ".4s" }}>
           <div className="contact-audience-choice" aria-label="Choose your enquiry route"><button type="button" className={audience === "employer" ? "is-selected" : ""} onClick={() => setAudience("employer")}>I am an employer or authorised intermediary</button><button type="button" className={audience === "candidate" ? "is-selected" : ""} onClick={() => setAudience("candidate")}>I am looking for work abroad</button></div>
           {audience === "candidate" ? (
-            <div className="contact-candidate-route"><p className="lbl">CANDIDATE ROUTE</p><h3>Your application journey is managed by Perantau Global.</h3><p>Visit Perantau Global to explore career information, opportunities, applications, and candidate preparation.</p><a href="https://www.perantauglobal.com/" target="_blank" rel="noopener noreferrer">Explore Perantau Global →</a></div>
+            <div className="contact-candidate-route"><p className="lbl">CANDIDATE ROUTE</p><h3>Your application journey is managed by Perantau Global.</h3><p>Visit Perantau Global to explore career information, opportunities, applications, and candidate preparation.</p><a href="https://www.perantauglobal.com/" target="_blank" rel="noopener noreferrer">Explore Perantau Global </a></div>
           ) : !submitted ? (
             <form onSubmit={submitForm} noValidate>
               {/* Honeypot: visually hidden, out of the tab order. Humans never

@@ -32,7 +32,7 @@ export default function HeroVariantsPage() {
           <div className="corp-actions"><Link className="corp-button" href="/contact">Discuss Your Workforce Needs</Link><Link className="corp-text-link" href="/services">How DTG works</Link></div>
           <div className="corp-hero-trust"><span>Employer-first</span><span>Market-aware</span><span>Evidence-led</span></div>
         </div>
-        <div className="hero-variant-image hero-variant-image-light"><Image src="/images/global-workforce-hero.png" alt="International professionals in a global workplace" fill sizes="(max-width: 800px) 100vw, 46vw" /><div className="hero-variant-floating-card"><small>MARKET ROUTE</small><strong>Indonesia → Global</strong><span>Employer conversation</span></div></div>
+        <div className="hero-variant-image hero-variant-image-light"><Image src="/images/global-workforce-hero.png" alt="International professionals in a global workplace" fill sizes="(max-width: 800px) 100vw, 46vw" /><div className="hero-variant-floating-card"><small>MARKET ROUTE</small><strong>Indonesia to Global</strong><span>Employer conversation</span></div></div>
       </section>
     </main>
   );

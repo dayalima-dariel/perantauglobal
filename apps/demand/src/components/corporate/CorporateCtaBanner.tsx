@@ -28,7 +28,7 @@ export function CorporateCtaBanner({
       </div>
       <p className="corp-kicker">{label}</p>
       <h2>{title}</h2>
-      {href.startsWith("http") ? <a href={href} className="corp-button" target="_blank" rel="noreferrer">{cta} <span>→</span></a> : <Link href={href} className="corp-button">{cta} <span>→</span></Link>}
+      {href.startsWith("http") ? <a href={href} className="corp-button" target="_blank" rel="noreferrer">{cta}</a> : <Link href={href} className="corp-button">{cta}</Link>}
       <p className="corp-contact-note">{description}</p>
     </section>
   );
