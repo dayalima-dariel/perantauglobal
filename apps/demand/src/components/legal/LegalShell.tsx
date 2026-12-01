@@ -33,7 +33,7 @@ export function LegalShell({
   return (
     <>
       <header style={{ background: "#F5F1E6", borderBottom: "1px solid #DCD3BE" }}>
-        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "20px clamp(16px,4vw,40px)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20 }}>
+        <div style={{ maxWidth: 1240, margin: "0 auto", padding: "20px var(--dtg-page-gutter)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20 }}>
           <Link href="/" style={{ display: "flex", alignItems: "center", gap: 13, textDecoration: "none" }}>
             <LogoMark size={34} />
             <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
@@ -41,14 +41,14 @@ export function LegalShell({
               <span className="nav-sub" style={{ fontFamily: "var(--font-mono)", fontSize: 8.5, letterSpacing: ".22em", color: "#8A857A" }}>PART OF DAYALIMA GROUP</span>
             </span>
           </Link>
-          <Link href="/#contact" className="navcta" style={{ background: "#A8452F", color: "#F3EEE1", textDecoration: "none", fontSize: 13.5, fontWeight: 700, padding: "11px 22px", borderRadius: 7, transition: "background .15s, transform .15s", whiteSpace: "nowrap" }}>
+          <Link href="/#contact" className="navcta" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: 44, background: "#A8452F", color: "#F3EEE1", textAlign: "center", lineHeight: 1.25, textDecoration: "none", fontSize: 13.5, fontWeight: 700, padding: "11px 22px", borderRadius: 7, transition: "background .15s, transform .15s", whiteSpace: "nowrap" }}>
             Request Talent
           </Link>
         </div>
       </header>
 
       <main>
-        <div style={{ background: "#252223", backgroundImage: HERO_TEXTURE, padding: "72px clamp(16px,4vw,40px) 96px" }}>
+        <div style={{ background: "#252223", backgroundImage: HERO_TEXTURE, padding: "var(--dtg-section-space) var(--dtg-page-gutter)" }}>
           <div style={{ maxWidth: 860, margin: "0 auto" }}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 9, marginBottom: 16 }}>
               <span style={{ width: 7, height: 7, background: "#B28A48", transform: "rotate(45deg)", display: "block" }} />
@@ -64,10 +64,10 @@ export function LegalShell({
           </div>
         </div>
 
-        <div style={{ background: "#F0EEEA", padding: "0 clamp(16px,4vw,40px) 90px" }}>
+        <div style={{ background: "#F0EEEA", padding: "0 var(--dtg-page-gutter) var(--dtg-section-space)" }}>
           <div
             className="legal"
-            style={{ background: "#FFFDF9", border: "1px solid #DDD8D1", borderRadius: 14, padding: "44px clamp(24px,5vw,52px)", maxWidth: 860, margin: "0 auto", marginTop: -56, boxShadow: "0 18px 50px rgba(37,34,35,.09)" }}
+            style={{ background: "#FFFDF9", border: "1px solid #DDD8D1", borderRadius: 14, padding: "clamp(28px,4vw,44px) clamp(22px,5vw,52px)", maxWidth: 860, margin: "0 auto", marginTop: -56, boxShadow: "0 18px 50px rgba(37,34,35,.09)" }}
           >
             {children}
           </div>
