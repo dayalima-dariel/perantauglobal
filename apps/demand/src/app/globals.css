@@ -2600,3 +2600,152 @@ textarea::placeholder {
   .gcc-ar-page :is(.gcc-ar-primary,.gcc-ar-secondary,.gcc-ar-guarantee-link),
   .eu-contact a { padding:12px 18px; }
 }
+
+/* DTG homepage hero: brand-led copy with three animated employer-story visuals. */
+.corp-hero {
+  min-height:min(760px,calc(100svh - 82px));
+  grid-template-columns:minmax(0,1fr) minmax(420px,1.02fr);
+  background:#A51F23;
+}
+.corp-hero::before {
+  z-index:0;
+  opacity:1;
+  background:
+    radial-gradient(ellipse at 83% 18%,rgba(255,224,154,.12),transparent 32%),
+    radial-gradient(ellipse at 8% 94%,rgba(45,11,15,.16),transparent 42%),
+    linear-gradient(135deg,#A72125 0%,#971B20 62%,#87171C 100%);
+}
+.corp-hero-copy { position:relative; z-index:1; padding:clamp(104px,10vw,148px) clamp(28px,5vw,80px) clamp(64px,7vw,96px) max(var(--dtg-page-gutter),calc((100vw - 1360px)/2)); }
+.corp-hero h1 { max-width:720px; font-size:clamp(48px,5.45vw,82px); line-height:.99; letter-spacing:-.055em; }
+.corp-hero-highlight { color:#FFE09A !important; }
+.corp-hero .corp-lede { max-width:560px; margin:26px 0 30px; line-height:1.72; }
+.corp-hero-visual-stage {
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  min-height:560px;
+  padding:30px clamp(20px,4vw,64px) 30px 0;
+  overflow:hidden;
+}
+.corp-hero-visual-stage::before {
+  position:absolute;
+  width:min(86%,560px);
+  aspect-ratio:1;
+  border:1px solid rgba(255,224,154,.18);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,224,154,.08),transparent 68%);
+  content:"";
+}
+.corp-hero-lottie { position:relative; z-index:1; width:min(100%,590px); height:100%; min-height:500px; filter:drop-shadow(0 25px 38px rgba(50,8,12,.2)); }
+.corp-hero-lottie svg { width:100% !important; height:100% !important; overflow:visible; }
+@media (max-width:1100px) and (min-width:801px) {
+  .corp-hero { grid-template-columns:minmax(0,.94fr) minmax(360px,1.06fr); }
+  .corp-hero-copy { padding-right:28px; }
+  .corp-hero h1 { font-size:clamp(44px,5.25vw,62px); }
+  .corp-hero-visual-stage { min-height:480px; padding-right:18px; }
+  .corp-hero-lottie { min-height:440px; }
+}
+@media (max-width:800px) {
+  .corp-hero { min-height:0; grid-template-columns:1fr; }
+  .corp-hero-copy { padding:clamp(104px,20vw,138px) var(--dtg-page-gutter) 24px; }
+  .corp-hero h1 { max-width:680px; font-size:clamp(42px,10.5vw,66px); }
+  .corp-hero .corp-lede { margin:20px 0 24px; font-size:14px; }
+  .corp-hero .corp-actions { flex-wrap:wrap; gap:16px 20px; }
+  .corp-hero-visual-stage { min-height:0; height:clamp(320px,83vw,470px); padding:0 var(--dtg-page-gutter) 24px; }
+  .corp-hero-lottie { width:100%; height:100%; min-height:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .corp-hero-lottie { filter:none; }
+}
+
+.corp-hero-visual-details { position:absolute; inset:0; z-index:2; width:100%; height:100%; overflow:visible; pointer-events:none; }
+
+/* Shared non-home hero treatment: warm red glow and a centered DTG globe. */
+.corp-inner-hero,
+.corp-talent-hero,
+.dtg-articles-hero,
+.dtg-post-hero,
+.gcc-ar-hero,
+header#top,
+.dtg-brand-globe-hero {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  color:#fff !important;
+  background-color:#74151b !important;
+  background-image:linear-gradient(115deg,rgba(90,12,18,.84),rgba(151,27,33,.74) 52%,rgba(94,13,19,.84)),url("/images/dtg-red-globe.svg") !important;
+  background-repeat:no-repeat,no-repeat !important;
+  background-position:center,center 50% !important;
+  background-size:cover,min(88vw,700px) auto !important;
+}
+.corp-inner-hero > *,
+.corp-talent-hero > *,
+.dtg-articles-hero > *,
+.dtg-post-hero > *,
+.gcc-ar-hero > *,
+header#top > *,
+.dtg-brand-globe-hero > * { position:relative; z-index:1; }
+.corp-inner-hero,
+.corp-talent-hero,
+.dtg-articles-hero { text-align:center; }
+.corp-inner-hero .corp-kicker,
+.corp-talent-hero .corp-kicker,
+.dtg-articles-hero .corp-kicker { color:#f4cb8f !important; }
+.corp-inner-hero h1,
+.corp-talent-hero h1,
+.dtg-articles-hero h1 { max-width:900px; margin-inline:auto; color:#fff !important; }
+.corp-inner-hero h1 em,
+.corp-talent-hero h1 em,
+.dtg-articles-hero h1 em { color:#ffd6a1 !important; }
+.corp-inner-hero > p:last-child,
+.corp-talent-hero > p:not(.corp-kicker),
+.dtg-articles-hero > p:last-child { max-width:700px; margin:24px auto 0; color:rgba(255,250,244,.86) !important; }
+.corp-talent-hero { min-height:0; }
+.corp-talent-hero::after { content:none !important; }
+.corp-talent-hero h1 { max-width:920px; margin-inline:auto; font-size:clamp(48px,7vw,88px); line-height:.98; }
+.corp-talent-hero > span { color:rgba(255,250,244,.72) !important; }
+.dtg-articles-hero { padding-block:clamp(82px,11vw,132px); }
+.dtg-articles-hero .dtg-breadcrumb { justify-content:center; color:rgba(255,250,244,.72); }
+.dtg-articles-hero .dtg-breadcrumb a { color:#fff; }
+.dtg-articles-hero h1 { font-size:clamp(48px,6vw,78px); }
+.dtg-post-hero { display:block; min-height:420px; background-color:#74151b; }
+.dtg-post-hero-copy { max-width:1100px; min-height:420px; margin:0 auto; padding:clamp(70px,9vw,116px) var(--dtg-page-gutter); align-items:center; text-align:center; background:none; }
+.dtg-post-hero-copy .dtg-breadcrumb { justify-content:center; margin-bottom:28px; color:rgba(255,250,244,.74); }
+.dtg-post-hero-copy .dtg-breadcrumb a { color:#fff; }
+.dtg-post-hero h1 { max-width:940px; margin-inline:auto; color:#fff; }
+.dtg-post-hero-image { display:none; }
+header#top { background-color:#74151b !important; background-image:linear-gradient(rgba(116,21,27,.38),rgba(116,21,27,.38)),url('/images/dtg-red-globe.svg') !important; background-position:center,center; background-repeat:no-repeat; background-size:cover,min(88vw,940px) auto; }
+header#top > .anim.af.abg { display:none !important; }
+header#top .hero-in { padding-top:clamp(130px,16vw,182px) !important; }
+header#top .hero-h1 { text-shadow:0 2px 28px rgba(74,8,13,.38) !important; }
+header#top .hero-lede { color:rgba(255,250,244,.86) !important; }
+header#top .btn-ghost { background:rgba(85,12,18,.38) !important; }
+.gcc-ar-hero { background:#74151b !important; }
+.gcc-ar-hero > img:first-child,
+.gcc-ar-hero .gcc-ar-hero-overlay { display:none !important; }
+.gcc-ar-hero h1 em { color:#ffd6a1 !important; }
+.legal-page-hero { text-align:center; }
+.legal-globe-copy { position:relative; z-index:1; }
+.legal-globe-copy > div { justify-content:center !important; }
+.legal-globe-copy h1 { max-width:900px; margin-inline:auto !important; color:#fff !important; }
+.legal-globe-copy p { margin-inline:auto !important; color:rgba(255,250,244,.84) !important; }
+.corp-hero-lottie { position:relative; filter:drop-shadow(0 22px 34px rgba(55,8,12,.25)); }
+.corp-hero-visual-details { display:none; }
+@media (max-width:800px) {
+  .corp-inner-hero,
+  .corp-talent-hero,
+  .dtg-articles-hero,
+  .dtg-post-hero,
+  .gcc-ar-hero,
+  header#top,
+  .dtg-brand-globe-hero {
+    background-position:center,center 46% !important;
+    background-size:cover,min(116vw,620px) auto !important;
+  }
+  .dtg-post-hero-copy { min-height:340px; padding-block:60px; }
+  .dtg-post-hero h1 { font-size:clamp(36px,9vw,58px); }
+  .corp-talent-hero h1 { font-size:clamp(44px,11vw,68px); }
+}

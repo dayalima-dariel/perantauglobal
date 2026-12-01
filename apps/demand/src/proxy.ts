@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getArticle, getPublishedArticlePaths } from "@/lib/articles";
 import { isLocale } from "@/lib/locales";
 
 const NON_PAGE_PREFIXES = ["/api", "/_next", "/images", "/fonts"];
@@ -27,6 +28,23 @@ export function proxy(request: NextRequest) {
     const destination = request.nextUrl.clone();
     destination.pathname = `/${locale}/articles`;
     return NextResponse.redirect(destination, 308);
+  }
+
+  if (isArticlePath && articleSlug && pathname.split("/").filter(Boolean).length === (isLocale(firstSegment) ? 3 : 2)) {
+    const article = getArticle(articleSlug, locale)
+      ?? getArticle(articleSlug, "en")
+      ?? getArticle(articleSlug, "id")
+      ?? getArticle(articleSlug, "ar");
+
+    if (article) {
+      const paths = getPublishedArticlePaths(article.group);
+      const target = (isLocale(firstSegment) ? paths[locale] : paths[article.locale]) ?? paths[article.locale];
+      if (target && target !== pathname.replace(/\/$/, "")) {
+        const destination = request.nextUrl.clone();
+        destination.pathname = target;
+        return NextResponse.redirect(destination, 308);
+      }
+    }
   }
 
   if (isLocale(firstSegment)) {

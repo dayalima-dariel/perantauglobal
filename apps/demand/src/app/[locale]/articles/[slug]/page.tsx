@@ -54,6 +54,7 @@ export default async function LocalizedArticlePage({ params }: { params: Promise
   const locale = getArticleLocale(raw);
   const article = locale ? getArticle(slug, locale) : undefined;
   if (!locale || !article) notFound();
+  const articlePaths = getPublishedArticlePaths(article.group);
   const copy = COPY[locale];
   const related = getArticles(locale).filter((item) => item.group !== article.group).slice(0, 2);
   const wordCount = article.body.reduce((sum, block) => sum + (block.type === "p" ? block.text.split(/\s+/).filter(Boolean).length : 0), 0);
@@ -66,7 +67,7 @@ export default async function LocalizedArticlePage({ params }: { params: Promise
 
   return (
     <main className="corp" lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
-      <CorporateNav />
+      <CorporateNav articlePaths={articlePaths} />
       <section className="dtg-post-hero">
         <div className="dtg-post-hero-copy">
           <p className="dtg-breadcrumb"><Link href={`/${locale}`}>{copy.home}</Link><span>/</span><Link href={`/${locale}/articles`}>{copy.articles}</Link><span>/</span> {article.category}</p>
@@ -76,7 +77,7 @@ export default async function LocalizedArticlePage({ params }: { params: Promise
       </section>
       <section className="dtg-post-layout">
         <article className="dtg-post-content">
-          <div className="dtg-post-language"><LanguageSwitch alternatePaths={getPublishedArticlePaths(article.group)} /></div>
+          <div className="dtg-post-language"><LanguageSwitch alternatePaths={articlePaths} /></div>
           <p className="dtg-post-meta"><span>Daya Talenta Global</span>{article.publishedAt && <span>{formatArticleDate(article.publishedAt, locale)}</span>}<span>{article.category}</span><span>{readTime}</span></p>
           <p className="dtg-post-intro">{article.excerpt}</p>
           <div className="dtg-post-body">{article.body.slice(0, articleBodyEnd).map((block, index) => (
