@@ -69,7 +69,7 @@ export function MarketRoute({ market }: { market: Market }) {
 
   return (
     <>
-      <Reveal id="why" style={{ background: "#F5F1E6", padding: "96px 0", scrollMarginTop: 74 }}>
+      <Reveal id="why" style={{ background: "#F5F1E6", paddingBlock: "var(--dtg-market-section-space, clamp(72px, 7.2vw, 104px))", scrollMarginTop: 74 }}>
         <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 40px" }}>
           <div className="anim ar" style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
             <span style={{ width: 7, height: 7, background: "#B28A48", transform: "rotate(45deg)", display: "block" }} />
@@ -92,7 +92,7 @@ export function MarketRoute({ market }: { market: Market }) {
         </div>
       </Reveal>
 
-      <Reveal id="pool" style={{ background: "#EDE7D9", padding: "82px 0", scrollMarginTop: 74 }}>
+      <Reveal id="pool" style={{ background: "#EDE7D9", paddingBlock: "var(--dtg-market-section-space, clamp(72px, 7.2vw, 104px))", scrollMarginTop: 74 }}>
         <div style={{ maxWidth: 880, margin: "0 auto", padding: "0 40px", textAlign: "center" }}>
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: ".18em", color: "#8A6D2E", marginBottom: 14 }}>AVAILABILITY &amp; READINESS</div>
           <h2 style={{ margin: "0 auto 14px", fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(30px,5vw,42px)", lineHeight: 1.08, color: "#20301F" }}>{route.poolTitle}</h2>
@@ -100,7 +100,7 @@ export function MarketRoute({ market }: { market: Market }) {
         </div>
       </Reveal>
 
-      <Reveal id="process" style={{ background: "#F5F1E6", padding: "96px 0", scrollMarginTop: 74 }}>
+      <Reveal id="process" style={{ background: "#F5F1E6", paddingBlock: "var(--dtg-market-section-space, clamp(72px, 7.2vw, 104px))", scrollMarginTop: 74 }}>
         <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 40px" }}>
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: ".18em", color: "#8A6D2E", marginBottom: 14 }}>HOW THE CONVERSATION MOVES FORWARD</div>
           <h2 style={{ margin: "0 0 38px", fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(30px,5vw,42px)", lineHeight: 1.08, color: "#20301F" }}>A controlled route, with the right decisions first.</h2>
@@ -125,7 +125,7 @@ function MarketFaq({ market, faqs }: { market: Market; faqs: readonly (readonly 
   const [open, setOpen] = useState(0);
 
   return (
-    <Reveal id="faq" style={{ background: "#F5F1E6", padding: "96px 0", scrollMarginTop: 74 }}>
+    <Reveal id="faq" style={{ background: "#F5F1E6", paddingBlock: "var(--dtg-market-section-space, clamp(72px, 7.2vw, 104px))", scrollMarginTop: 74 }}>
       <div className="g-faq" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 40px" }}>
         <div>
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: ".18em", color: "#8A6D2E", marginBottom: 14 }}>MARKET QUESTIONS</div>
