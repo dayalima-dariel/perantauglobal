@@ -7,6 +7,7 @@ import { ManyFacesSectors } from "@/components/corporate/ManyFacesSectors";
 import { FeatureIcon } from "@/components/corporate/FeatureIcon";
 import { getArticles, type ArticleLocale } from "@/lib/articles";
 import { waLink } from "@/lib/site-config";
+import { HomeHeroVisuals } from "@/components/corporate/HomeHeroVisuals";
 
 export default async function HomePage() {
   const requestHeaders = await headers();
@@ -20,7 +21,7 @@ export default async function HomePage() {
 
       <section className="corp-hero" id="top">
         <div className="corp-hero-copy"><div className="corp-hero-primary"><h1>Grow Your Business. <em className="corp-hero-highlight">Hire Indonesian Talent With Confidence</em></h1><p className="corp-lede">When service quality, capacity, or operational continuity is under pressure, DTG helps turn a workforce need into a clearer hiring route—from relevant talent and readiness evidence to documentation, mobility, and aftercare.</p><div className="corp-actions"><a className="corp-button" href={waLink("Hello DTG, I would like to discuss an employer workforce need.")} target="_blank" rel="noreferrer">Discuss your needs</a><Link className="corp-text-link" href="/services">See how DTG supports the hiring journey</Link></div></div></div>
-        <div className="corp-hero-statement"><Image className="corp-hero-visual" src="/images/dtg-employer-readiness-hero-v2.png" alt="Indonesian professionals discussing a workforce readiness plan" fill priority sizes="(max-width: 800px) 100vw, 54vw" /></div>
+        <div className="corp-hero-visual-stage"><HomeHeroVisuals /></div>
       </section>
 
       <section className="corp-many-faces"><div className="corp-many-faces-visual"><Image src="/images/dtg-many-faces-group-v2.png" alt="A single group photograph illustrating Indonesian workers across healthcare, care, hospitality, technical, logistics, agriculture, and transport contexts" fill sizes="(max-width: 800px) 100vw, 46vw" /><span>MANY FACES OF INDONESIAN TALENT</span><small className="corp-image-note">Illustrative sector contexts only—not a candidate roster, placement claim, or testimonial.</small></div><div className="corp-many-faces-copy"><p className="corp-kicker">MANY FACES OF INDONESIAN TALENT</p><h2>Many faces. <em>Diverse potential</em> for growing businesses.</h2><p>Across relevant workforce sectors, Indonesian talent can bring different strengths to different business needs. DTG helps employers look beyond the CV by making relevant experience, demonstrated readiness and remaining gaps clearer before commitment.</p><ManyFacesSectors /></div></section>
