@@ -48,8 +48,8 @@ export function LegalShell({
       </header>
 
       <main>
-        <div style={{ background: "#252223", backgroundImage: HERO_TEXTURE, padding: "var(--dtg-section-space) var(--dtg-page-gutter)" }}>
-          <div style={{ maxWidth: 860, margin: "0 auto" }}>
+        <div className="dtg-brand-globe-hero legal-page-hero" style={{ background: "#252223", backgroundImage: HERO_TEXTURE, padding: "var(--dtg-section-space) var(--dtg-page-gutter)" }}>
+          <div className="legal-globe-copy" style={{ maxWidth: 860, margin: "0 auto" }}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: 9, marginBottom: 16 }}>
               <span style={{ width: 7, height: 7, background: "#B28A48", transform: "rotate(45deg)", display: "block" }} />
               <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: ".18em", color: "#E1B6A9" }}>LEGAL</span>
