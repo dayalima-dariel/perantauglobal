@@ -2717,7 +2717,7 @@ header#top > *,
 .dtg-post-hero-copy .dtg-breadcrumb a { color:#fff; }
 .dtg-post-hero h1 { max-width:940px; margin-inline:auto; color:#fff; }
 .dtg-post-hero-image { display:none; }
-header#top { background:#74151b !important; }
+header#top { background-color:#74151b !important; background-image:linear-gradient(rgba(116,21,27,.38),rgba(116,21,27,.38)),url('/images/dtg-red-globe.svg') !important; background-position:center,center; background-repeat:no-repeat; background-size:cover,min(88vw,940px) auto; }
 header#top > .anim.af.abg { display:none !important; }
 header#top .hero-in { padding-top:clamp(130px,16vw,182px) !important; }
 header#top .hero-h1 { text-shadow:0 2px 28px rgba(74,8,13,.38) !important; }
