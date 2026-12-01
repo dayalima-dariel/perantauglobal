@@ -2536,3 +2536,67 @@ textarea::placeholder {
   .corp-regions .region-card,.gcc-page .card,.gcc-ar-page .gcc-ar-sector-card,.corp-hero .corp-button { transition:none; }
   .corp-regions .region-card:hover,.gcc-page .card:hover,.gcc-ar-page .gcc-ar-sector-card:hover,.corp-hero .corp-button:hover { transform:none; }
 }
+
+/* Site-wide spacing and action alignment. Preserve each page's color and layout,
+   while giving content sections the same outer rhythm across locales and markets. */
+:root {
+  --dtg-section-space: clamp(64px, 7.2vw, 104px);
+  --dtg-market-section-space: clamp(72px, 7.2vw, 104px);
+  --dtg-cta-space: clamp(76px, 8.5vw, 116px);
+}
+.corp-clients,.corp-many-faces,.corp-regions,.corp-home-insights,.corp-story,.corp-values,.corp-process-overview,.corp-inner-hero,.corp-service-cards,.corp-resource-grid,.corp-contact-info,.corp-map-section,.corp-contact-faq,.corp-contact-routing,.corp-partnership-banner,.corp-solution-visual,.corp-approval-questions,.corp-resource-note,.corp-talent-intro,.corp-talent-destinations,.corp-talent-programs,.dtg-articles-hero,.dtg-articles-content,.dtg-post-layout {
+  padding-block:var(--dtg-section-space);
+}
+.corp-talent-hero { padding-block:clamp(92px, 11vw, 148px); }
+.corp-contact { padding-block:var(--dtg-cta-space); }
+.corp-service-cards,.corp-resource-grid,.corp-contact-info { padding-inline:var(--dtg-page-gutter); }
+.corp-map-section { padding-inline:0 var(--dtg-page-gutter); }
+.corp-contact-routing { padding-inline:var(--dtg-page-gutter); }
+.corp-footer { padding-block:clamp(56px,6vw,76px) 24px; }
+.dtg-post-hero-copy { padding-block:clamp(52px,6vw,84px); }
+.dtg-post-hero-copy .dtg-breadcrumb { margin-bottom:clamp(22px,3vw,38px); }
+.dtg-post-layout { gap:clamp(36px,6vw,88px); }
+.dtg-post-body section + section { margin-top:clamp(28px,3.2vw,44px); }
+.contact-audience-choice button { text-align:center; }
+.corp :is(.corp-button,.corp-resource-link,.corp-nav-cta,.corp-nav-talent,.corp-footer-perantau,.corp-candidate-strip a,.corp-insights-cta),
+.gcc-page :is(.btn-terra,.btn-ghost,.navcta,.cta),.gcc-page .market-contact a,
+.gcc-ar-page :is(.gcc-ar-primary,.gcc-ar-secondary,.gcc-ar-guarantee-link),
+.eu-contact a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  max-width:100%;
+  padding:11px 20px;
+  text-align:center;
+  line-height:1.25;
+  vertical-align:middle;
+}
+.corp-resource-link { align-self:flex-start; }
+.corp-candidate-strip { padding-block:24px; }
+.navcta { justify-content:center; text-align:center; line-height:1.25; }
+.corp-resource-note { padding-inline:var(--dtg-page-gutter); }
+.gcc-ar-section { padding-block:var(--dtg-market-section-space); }
+.gcc-ar-contact { padding-block:var(--dtg-cta-space); }
+.market-contact,.eu-contact { padding-block:var(--dtg-cta-space); }
+@media (max-width:800px) {
+  :root {
+    --dtg-page-gutter:24px;
+    --dtg-section-space:clamp(52px, 10vw, 72px);
+    --dtg-market-section-space:clamp(56px, 10vw, 72px);
+    --dtg-cta-space:clamp(64px, 12vw, 84px);
+  }
+  .corp-clients,.corp-many-faces,.corp-regions,.corp-home-insights,.corp-story,.corp-values,.corp-process-overview,.corp-inner-hero,.corp-service-cards,.corp-resource-grid,.corp-contact-info,.corp-map-section,.corp-contact-faq,.corp-contact-routing,.corp-partnership-banner,.corp-solution-visual,.corp-approval-questions,.corp-resource-note,.corp-talent-intro,.corp-talent-destinations,.corp-talent-programs,.dtg-articles-hero,.dtg-articles-content,.dtg-post-layout {
+    padding-block:var(--dtg-section-space);
+  }
+  .corp-talent-hero { padding-block:82px; }
+  .corp-contact { padding-block:var(--dtg-cta-space); }
+  .corp-map-section { padding-inline:var(--dtg-page-gutter); }
+  .corp-candidate-strip { padding-block:22px; }
+  .dtg-post-hero-copy { padding-block:44px; }
+  .dtg-post-layout { gap:36px; }
+  .corp :is(.corp-button,.corp-resource-link,.corp-nav-cta,.corp-nav-talent,.corp-footer-perantau,.corp-candidate-strip a,.corp-insights-cta),
+  .gcc-page :is(.btn-terra,.btn-ghost,.navcta,.cta),.gcc-page .market-contact a,
+  .gcc-ar-page :is(.gcc-ar-primary,.gcc-ar-secondary,.gcc-ar-guarantee-link),
+  .eu-contact a { padding:12px 18px; }
+}
