@@ -2600,3 +2600,63 @@ textarea::placeholder {
   .gcc-ar-page :is(.gcc-ar-primary,.gcc-ar-secondary,.gcc-ar-guarantee-link),
   .eu-contact a { padding:12px 18px; }
 }
+
+/* DTG homepage hero: brand-led copy with three animated employer-story visuals. */
+.corp-hero {
+  min-height:min(760px,calc(100svh - 82px));
+  grid-template-columns:minmax(0,1fr) minmax(420px,1.02fr);
+  background:#A51F23;
+}
+.corp-hero::before {
+  z-index:0;
+  opacity:1;
+  background:
+    radial-gradient(ellipse at 83% 18%,rgba(255,224,154,.12),transparent 32%),
+    radial-gradient(ellipse at 8% 94%,rgba(45,11,15,.16),transparent 42%),
+    linear-gradient(135deg,#A72125 0%,#971B20 62%,#87171C 100%);
+}
+.corp-hero-copy { position:relative; z-index:1; padding:clamp(104px,10vw,148px) clamp(28px,5vw,80px) clamp(64px,7vw,96px) max(var(--dtg-page-gutter),calc((100vw - 1360px)/2)); }
+.corp-hero h1 { max-width:720px; font-size:clamp(48px,5.45vw,82px); line-height:.99; letter-spacing:-.055em; }
+.corp-hero-highlight { color:#FFE09A !important; }
+.corp-hero .corp-lede { max-width:560px; margin:26px 0 30px; line-height:1.72; }
+.corp-hero-visual-stage {
+  position:relative;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  min-height:560px;
+  padding:30px clamp(20px,4vw,64px) 30px 0;
+  overflow:hidden;
+}
+.corp-hero-visual-stage::before {
+  position:absolute;
+  width:min(86%,560px);
+  aspect-ratio:1;
+  border:1px solid rgba(255,224,154,.18);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,224,154,.08),transparent 68%);
+  content:"";
+}
+.corp-hero-lottie { position:relative; z-index:1; width:min(100%,590px); height:100%; min-height:500px; filter:drop-shadow(0 25px 38px rgba(50,8,12,.2)); }
+.corp-hero-lottie svg { width:100% !important; height:100% !important; overflow:visible; }
+@media (max-width:1100px) and (min-width:801px) {
+  .corp-hero { grid-template-columns:minmax(0,.94fr) minmax(360px,1.06fr); }
+  .corp-hero-copy { padding-right:28px; }
+  .corp-hero h1 { font-size:clamp(44px,5.25vw,62px); }
+  .corp-hero-visual-stage { min-height:480px; padding-right:18px; }
+  .corp-hero-lottie { min-height:440px; }
+}
+@media (max-width:800px) {
+  .corp-hero { min-height:0; grid-template-columns:1fr; }
+  .corp-hero-copy { padding:clamp(104px,20vw,138px) var(--dtg-page-gutter) 24px; }
+  .corp-hero h1 { max-width:680px; font-size:clamp(42px,10.5vw,66px); }
+  .corp-hero .corp-lede { margin:20px 0 24px; font-size:14px; }
+  .corp-hero .corp-actions { flex-wrap:wrap; gap:16px 20px; }
+  .corp-hero-visual-stage { min-height:0; height:clamp(320px,83vw,470px); padding:0 var(--dtg-page-gutter) 24px; }
+  .corp-hero-lottie { width:100%; height:100%; min-height:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .corp-hero-lottie { filter:none; }
+}
