@@ -100,7 +100,7 @@ export function Sectors({ market = "gcc" }: { market?: keyof typeof MARKET_SECTO
   const sectors = MARKET_SECTORS[market];
   const intro = MARKET_INTRO[market];
   return (
-    <Reveal id="sectors" style={{ background: "#F5F1E6", padding: "96px 0", scrollMarginTop: 74 }}>
+    <Reveal id="sectors" style={{ background: "#F5F1E6", paddingBlock: "var(--dtg-market-section-space, clamp(72px, 7.2vw, 104px))", scrollMarginTop: 74 }}>
       <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 40px" }}>
         <div className="anim ar" style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
           <span style={{ width: 7, height: 7, background: "#B28A48", transform: "rotate(45deg)", display: "block" }} />

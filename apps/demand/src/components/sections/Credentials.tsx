@@ -60,7 +60,7 @@ const MARKET_CONTENT: Record<Market, MarketContent> = {
 export function Credentials({ market = "gcc" }: { market?: Market }) {
   const content = MARKET_CONTENT[market];
   return (
-    <Reveal id="credentials" style={{ background: "#EDE7D9", padding: "96px 0", scrollMarginTop: 74 }}>
+    <Reveal id="credentials" style={{ background: "#EDE7D9", paddingBlock: "var(--dtg-market-section-space, clamp(72px, 7.2vw, 104px))", scrollMarginTop: 74 }}>
       <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 40px" }}>
         <div style={{ background: "#F3EEE1", border: "1px solid #DCD3BE", borderRadius: 16, padding: "56px 60px", boxShadow: "0 18px 50px rgba(32,48,31,.09)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", paddingBottom: 24 }}>
