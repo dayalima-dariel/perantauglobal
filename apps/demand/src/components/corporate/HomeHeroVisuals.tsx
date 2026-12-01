@@ -40,7 +40,7 @@ export function HomeHeroVisuals() {
     <div className="corp-hero-lottie" aria-hidden="true">
       {animationData && (
         <Lottie
-          animationData={animationData}
+          src={animationData}
           autoplay={autoplay}
           loop
           style={{ width: "100%", height: "100%" }}
