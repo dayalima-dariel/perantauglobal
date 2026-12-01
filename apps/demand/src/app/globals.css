@@ -2662,3 +2662,90 @@ textarea::placeholder {
 }
 
 .corp-hero-visual-details { position:absolute; inset:0; z-index:2; width:100%; height:100%; overflow:visible; pointer-events:none; }
+
+/* Shared non-home hero treatment: warm red glow and a centered DTG globe. */
+.corp-inner-hero,
+.corp-talent-hero,
+.dtg-articles-hero,
+.dtg-post-hero,
+.gcc-ar-hero,
+header#top,
+.dtg-brand-globe-hero {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  color:#fff !important;
+  background-color:#74151b !important;
+  background-image:linear-gradient(115deg,rgba(90,12,18,.84),rgba(151,27,33,.74) 52%,rgba(94,13,19,.84)),url("/images/dtg-red-globe.svg") !important;
+  background-repeat:no-repeat,no-repeat !important;
+  background-position:center,center 50% !important;
+  background-size:cover,min(88vw,700px) auto !important;
+}
+.corp-inner-hero > *,
+.corp-talent-hero > *,
+.dtg-articles-hero > *,
+.dtg-post-hero > *,
+.gcc-ar-hero > *,
+header#top > *,
+.dtg-brand-globe-hero > * { position:relative; z-index:1; }
+.corp-inner-hero,
+.corp-talent-hero,
+.dtg-articles-hero { text-align:center; }
+.corp-inner-hero .corp-kicker,
+.corp-talent-hero .corp-kicker,
+.dtg-articles-hero .corp-kicker { color:#f4cb8f !important; }
+.corp-inner-hero h1,
+.corp-talent-hero h1,
+.dtg-articles-hero h1 { max-width:900px; margin-inline:auto; color:#fff !important; }
+.corp-inner-hero h1 em,
+.corp-talent-hero h1 em,
+.dtg-articles-hero h1 em { color:#ffd6a1 !important; }
+.corp-inner-hero > p:last-child,
+.corp-talent-hero > p:not(.corp-kicker),
+.dtg-articles-hero > p:last-child { max-width:700px; margin:24px auto 0; color:rgba(255,250,244,.86) !important; }
+.corp-talent-hero { min-height:0; }
+.corp-talent-hero::after { content:none !important; }
+.corp-talent-hero h1 { max-width:920px; margin-inline:auto; font-size:clamp(48px,7vw,88px); line-height:.98; }
+.corp-talent-hero > span { color:rgba(255,250,244,.72) !important; }
+.dtg-articles-hero { padding-block:clamp(82px,11vw,132px); }
+.dtg-articles-hero .dtg-breadcrumb { justify-content:center; color:rgba(255,250,244,.72); }
+.dtg-articles-hero .dtg-breadcrumb a { color:#fff; }
+.dtg-articles-hero h1 { font-size:clamp(48px,6vw,78px); }
+.dtg-post-hero { display:block; min-height:420px; background-color:#74151b; }
+.dtg-post-hero-copy { max-width:1100px; min-height:420px; margin:0 auto; padding:clamp(70px,9vw,116px) var(--dtg-page-gutter); align-items:center; text-align:center; background:none; }
+.dtg-post-hero-copy .dtg-breadcrumb { justify-content:center; margin-bottom:28px; color:rgba(255,250,244,.74); }
+.dtg-post-hero-copy .dtg-breadcrumb a { color:#fff; }
+.dtg-post-hero h1 { max-width:940px; margin-inline:auto; color:#fff; }
+.dtg-post-hero-image { display:none; }
+header#top { background:#74151b !important; }
+header#top > .anim.af.abg { display:none !important; }
+header#top .hero-in { padding-top:clamp(130px,16vw,182px) !important; }
+header#top .hero-h1 { text-shadow:0 2px 28px rgba(74,8,13,.38) !important; }
+header#top .hero-lede { color:rgba(255,250,244,.86) !important; }
+header#top .btn-ghost { background:rgba(85,12,18,.38) !important; }
+.gcc-ar-hero { background:#74151b !important; }
+.gcc-ar-hero > img:first-child,
+.gcc-ar-hero .gcc-ar-hero-overlay { display:none !important; }
+.gcc-ar-hero h1 em { color:#ffd6a1 !important; }
+.legal-page-hero { text-align:center; }
+.legal-globe-copy { position:relative; z-index:1; }
+.legal-globe-copy > div { justify-content:center !important; }
+.legal-globe-copy h1 { max-width:900px; margin-inline:auto !important; color:#fff !important; }
+.legal-globe-copy p { margin-inline:auto !important; color:rgba(255,250,244,.84) !important; }
+.corp-hero-lottie { position:relative; filter:drop-shadow(0 22px 34px rgba(55,8,12,.25)); }
+.corp-hero-visual-details { display:none; }
+@media (max-width:800px) {
+  .corp-inner-hero,
+  .corp-talent-hero,
+  .dtg-articles-hero,
+  .dtg-post-hero,
+  .gcc-ar-hero,
+  header#top,
+  .dtg-brand-globe-hero {
+    background-position:center,center 46% !important;
+    background-size:cover,min(116vw,620px) auto !important;
+  }
+  .dtg-post-hero-copy { min-height:340px; padding-block:60px; }
+  .dtg-post-hero h1 { font-size:clamp(36px,9vw,58px); }
+  .corp-talent-hero h1 { font-size:clamp(44px,11vw,68px); }
+}
