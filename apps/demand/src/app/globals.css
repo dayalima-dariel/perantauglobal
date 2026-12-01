@@ -2349,6 +2349,11 @@ textarea::placeholder {
 .corp-resource-grid p { margin:0 0 24px; color:var(--muted); font-size:13px; line-height:1.75; }
 .corp-resource-link { display:inline-flex; align-items:center; align-self:flex-start; min-height:42px; margin-top:auto; padding:0 15px; border:1px solid rgba(168,69,47,.28); border-radius:8px; color:var(--red); font-size:11px; font-weight:800; text-decoration:none; transition:background .2s ease,color .2s ease; }
 .corp-resource-link:hover { background:var(--red); color:#fff; }
+.corp-resources>.corp-inner-hero { padding-block:clamp(76px,9vw,124px); }
+.corp-resources>.corp-resource-grid { padding-block:clamp(30px,4vw,56px) var(--dtg-section-space); }
+.corp-resources>.corp-contact { padding-block:clamp(76px,8vw,120px); }
+.corp a:is(.corp-button,.corp-resource-link,.corp-nav-cta,.corp-nav-talent,.corp-footer-perantau,.corp-candidate-strip a) { display:inline-flex; align-items:center; justify-content:center; text-align:center; line-height:1.25; }
+.corp-resource-link { padding:9px 15px; }
 
 .corp-contact-info { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; padding:8px var(--dtg-page-gutter) var(--dtg-section-space); background:#fff; }
 .corp-contact-info article,.corp-contact-info article:last-child { min-height:250px; padding:26px; border:1px solid var(--dtg-card-border); border-radius:14px; background:#fbfaf7; }
@@ -2479,4 +2484,55 @@ textarea::placeholder {
   .corp-logo-grid>div { min-height:136px; }
   .corp-home-insight-list article { grid-template-columns:1fr; }
   .corp-home-insight-image { min-height:190px; }
+}
+
+/* Market cards and primary actions: softer corners, clear hover feedback,
+   and readable high-contrast button states. */
+.corp-regions .region-card {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  border-radius:18px;
+  box-shadow:0 8px 22px rgba(28,24,22,.1);
+  transition:transform .24s ease,box-shadow .24s ease,filter .24s ease;
+}
+.corp-regions .region-card:hover {
+  transform:translateY(-6px);
+  box-shadow:0 20px 38px rgba(28,24,22,.2);
+  filter:saturate(1.08);
+}
+.corp-regions .region-card::after { border-radius:inherit; }
+.gcc-page .card,.gcc-ar-page .gcc-ar-sector-card {
+  overflow:hidden;
+  border-radius:16px;
+  transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+}
+.gcc-page .card:hover,.gcc-ar-page .gcc-ar-sector-card:hover {
+  transform:translateY(-5px);
+  border-color:var(--market-accent,#b28a48);
+  box-shadow:0 20px 38px rgba(32,48,31,.14);
+}
+.corp-hero .corp-button {
+  flex:none;
+  white-space:nowrap;
+  border:1px solid #fff3d8;
+  background:#fff3d8;
+  color:#242124;
+  box-shadow:0 8px 20px rgba(36,10,10,.18);
+  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.corp-hero .corp-button:hover {
+  border-color:#ffcc05;
+  background:#ffcc05;
+  color:#242124;
+  box-shadow:0 10px 24px rgba(36,10,10,.24);
+  transform:translateY(-2px);
+}
+.corp-hero .corp-button:focus-visible,.corp-regions .region-card:focus-visible {
+  outline:3px solid #ffcc05;
+  outline-offset:4px;
+}
+@media (prefers-reduced-motion:reduce) {
+  .corp-regions .region-card,.gcc-page .card,.gcc-ar-page .gcc-ar-sector-card,.corp-hero .corp-button { transition:none; }
+  .corp-regions .region-card:hover,.gcc-page .card:hover,.gcc-ar-page .gcc-ar-sector-card:hover,.corp-hero .corp-button:hover { transform:none; }
 }

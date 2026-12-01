@@ -13,7 +13,7 @@ const resources = [
 ] as const;
 
 export default function ResourcesPage() {
-  return <main className="corp"><CorporateNav />
+  return <main className="corp corp-resources"><CorporateNav />
     <section className="corp-inner-hero"><p className="corp-kicker">EMPLOYER RESOURCES</p><h1>Make the next workforce conversation <em>more informed.</em></h1><p>Practical DTG materials for employers and authorised demand-side intermediaries. Public resources remain evidence-led and are updated as material is cleared for use.</p></section>
     <section className="corp-resource-grid">{resources.map(([icon, title, copy, cta, status]) => {
       const isGuide = title === "Hiring Indonesian Talent Through P3MI";
