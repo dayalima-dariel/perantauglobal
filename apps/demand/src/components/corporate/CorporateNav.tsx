@@ -2,9 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { CorporateMobileMenu } from "./CorporateMobileMenu";
+import type { Locale } from "@/lib/locales";
 import { waLink } from "@/lib/site-config";
 
-export function CorporateNav() {
+export function CorporateNav({ articlePaths }: { articlePaths?: Partial<Record<Locale, string>> }) {
   return (
     <>
       <nav className="corp-nav" aria-label="Primary navigation">
@@ -24,7 +25,7 @@ export function CorporateNav() {
           <Link href="/articles">Articles</Link>
           <Link href="/contact">Contact</Link>
         </div>
-        <div className="corp-nav-actions"><Link className="corp-nav-talent" href="/for-candidates">For candidates</Link><LanguageSwitch /><a className="corp-nav-cta" href={waLink("Hello DTG, I would like to discuss an employer workforce need.")} target="_blank" rel="noreferrer">Discuss your needs</a><CorporateMobileMenu /></div>
+        <div className="corp-nav-actions"><Link className="corp-nav-talent" href="/for-candidates">For candidates</Link><LanguageSwitch alternatePaths={articlePaths} /><a className="corp-nav-cta" href={waLink("Hello DTG, I would like to discuss an employer workforce need.")} target="_blank" rel="noreferrer">Discuss your needs</a><CorporateMobileMenu /></div>
       </nav>
     </>
   );
