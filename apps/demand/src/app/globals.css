@@ -2349,6 +2349,11 @@ textarea::placeholder {
 .corp-resource-grid p { margin:0 0 24px; color:var(--muted); font-size:13px; line-height:1.75; }
 .corp-resource-link { display:inline-flex; align-items:center; align-self:flex-start; min-height:42px; margin-top:auto; padding:0 15px; border:1px solid rgba(168,69,47,.28); border-radius:8px; color:var(--red); font-size:11px; font-weight:800; text-decoration:none; transition:background .2s ease,color .2s ease; }
 .corp-resource-link:hover { background:var(--red); color:#fff; }
+.corp-resources>.corp-inner-hero { padding-block:clamp(76px,9vw,124px); }
+.corp-resources>.corp-resource-grid { padding-block:clamp(30px,4vw,56px) var(--dtg-section-space); }
+.corp-resources>.corp-contact { padding-block:clamp(76px,8vw,120px); }
+.corp a:is(.corp-button,.corp-resource-link,.corp-nav-cta,.corp-nav-talent,.corp-footer-perantau,.corp-candidate-strip a) { display:inline-flex; align-items:center; justify-content:center; text-align:center; line-height:1.25; }
+.corp-resource-link { padding:9px 15px; }
 
 .corp-contact-info { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; padding:8px var(--dtg-page-gutter) var(--dtg-section-space); background:#fff; }
 .corp-contact-info article,.corp-contact-info article:last-child { min-height:250px; padding:26px; border:1px solid var(--dtg-card-border); border-radius:14px; background:#fbfaf7; }
