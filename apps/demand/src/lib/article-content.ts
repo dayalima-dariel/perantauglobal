@@ -1025,7 +1025,8 @@ export const articleRecords = [
     "seoTitle": "How Saudi Employers Can Plan Recruitment from Indonesia",
     "primaryKeyword": "hire Indonesian workers in Saudi Arabia",
     "supportingKeywords": "recruitment from Indonesia to Saudi Arabia; Indonesian workforce recruitment; hiring Indonesian talent in Saudi Arabia",
-    "cover": "/images/sector-hospitality.jpg",
+    "cover": "/images/dtg-hiring-indonesian-workers-saudi.webp",
+    "coverAlt": "Illustration of a Saudi café manager reviewing a checklist with two Indonesian baristas.",
     "body": [
       {
         "type": "p",
@@ -1158,7 +1159,8 @@ export const articleRecords = [
     "seoTitle": "دليل أصحاب العمل في السعودية للتوظيف من إندونيسيا",
     "primaryKeyword": "توظيف كوادر إندونيسية في السعودية",
     "supportingKeywords": "استقدام العمالة الإندونيسية إلى السعودية؛ توظيف العمالة الإندونيسية؛ تخطيط احتياجات القوى العاملة من إندونيسيا",
-    "cover": "/images/sector-hospitality.jpg",
+    "cover": "/images/dtg-hiring-indonesian-workers-saudi.webp",
+    "coverAlt": "صورة توضيحية لمدير مقهى سعودي يراجع قائمة تحقق مع اثنين من الباريستا الإندونيسيين.",
     "body": [
       {
         "type": "p",
@@ -1291,7 +1293,8 @@ export const articleRecords = [
     "seoTitle": "How to Evaluate a Recruitment Partner for Indonesian Workers",
     "primaryKeyword": "choosing a recruitment partner for Indonesian workers",
     "supportingKeywords": "recruitment partner evaluation; questions to ask a recruitment agency; recruitment process transparency; Indonesian recruitment partner for Saudi employers",
-    "cover": "/images/dtg-employer-readiness-hero-v2.png",
+    "cover": "/images/dtg-evaluate-recruitment-partner-saudi.webp",
+    "coverAlt": "Illustration of a Saudi employer team discussing a recruitment proposal with an Indonesian representative.",
     "body": [
       {
         "type": "p",
@@ -1420,7 +1423,8 @@ export const articleRecords = [
     "seoTitle": "كيف تختار شريك توظيف للعمالة الإندونيسية",
     "primaryKeyword": "اختيار شريك توظيف للعمالة الإندونيسية",
     "supportingKeywords": "معايير اختيار شريك توظيف؛ أسئلة لطرحها على شركة التوظيف؛ شفافية إجراءات التوظيف؛ تقييم شريك توظيف سعودي",
-    "cover": "/images/dtg-employer-readiness-hero-v2.png",
+    "cover": "/images/dtg-evaluate-recruitment-partner-saudi.webp",
+    "coverAlt": "صورة توضيحية لفريق عمل سعودي يناقش عرض توظيف مع ممثلة عن جهة توظيف إندونيسية.",
     "body": [
       {
         "type": "p",

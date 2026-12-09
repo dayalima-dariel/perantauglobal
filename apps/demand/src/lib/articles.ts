@@ -14,6 +14,7 @@ export type Article = {
   primaryKeyword: string;
   supportingKeywords: string;
   cover: string;
+  coverAlt?: string;
   body: ArticleBlock[];
   seoTitle?: string;
   articleCta?: { title: string; text: string; label: string; href: string };
