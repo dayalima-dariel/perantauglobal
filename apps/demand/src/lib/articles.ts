@@ -1,4 +1,4 @@
-import { articleRecords, type ArticleLocale, type ArticleStatus } from "./article-content";
+import { articleRecords, type ArticleLocale, type ArticleStatus, type ArticleBlock } from "./article-content";
 
 export type { ArticleLocale, ArticleStatus };
 export type Article = {
@@ -14,7 +14,10 @@ export type Article = {
   primaryKeyword: string;
   supportingKeywords: string;
   cover: string;
-  body: { type: "p" | "h2" | "h3"; text: string }[];
+  body: ArticleBlock[];
+  seoTitle?: string;
+  articleCta?: { title: string; text: string; label: string; href: string };
+  articleSource?: { label: string; href: string };
   reviewStatus: string;
   sourceDocId: string;
   publishedAt?: string;
@@ -24,7 +27,7 @@ export type Article = {
 export const articleRecordsAll: Article[] = articleRecords.map((record) => ({
   ...record,
   slug: record.slug.split("/").at(-1) ?? record.slug,
-  category: categoryFor(record.group, record.locale),
+  category: "articleCta" in record ? record.category : categoryFor(record.group, record.locale),
   body: record.body.map((block) => ({ type: block.type, text: block.text })),
   readTime: `${Math.max(1, Math.ceil(record.body.filter((block) => block.type === "p").reduce((sum, block) => sum + block.text.split(/\s+/).filter(Boolean).length, 0) / 220))} min read`,
 }));

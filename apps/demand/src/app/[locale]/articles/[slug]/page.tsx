@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   if (!article || !locale) return {};
   const alternates = getPublishedArticlePaths(article.group);
   return {
-    title: article.title,
+    title: article.seoTitle ?? article.title,
     description: article.excerpt,
     alternates: { canonical: `/${locale}/articles/${article.slug}`, languages: alternates },
     openGraph: { type: "article", title: article.title, description: article.excerpt, url: `/${locale}/articles/${article.slug}`, locale: locale === "ar" ? "ar_SA" : locale === "id" ? "id_ID" : "en_US" },
@@ -85,6 +85,7 @@ export default async function LocalizedArticlePage({ params }: { params: Promise
               {block.type === "h2" && <h3>{block.text}</h3>}
               {block.type === "h3" && <h4>{block.text}</h4>}
               {block.type === "p" && <p>{block.text}</p>}
+              {block.type === "ul" && <ul className="list-disc ps-6">{block.text.split("\n").map((item) => <li key={item}>{item}</li>)}</ul>}
             </section>
           ))}</div>
           {faqs.length > 0 && <section className="dtg-post-faq" aria-labelledby="article-faq-title">
@@ -95,8 +96,10 @@ export default async function LocalizedArticlePage({ params }: { params: Promise
             </details>)}</div>
           </section>}
           <section className="dtg-post-next-step">
-            <h2>{copy.nextStep}</h2>
-            <p>{copy.nextStepCopy}</p>
+            <h2>{article.articleCta?.title ?? copy.nextStep}</h2>
+            <p>{article.articleCta?.text ?? copy.nextStepCopy}</p>
+            {article.articleCta && <p><Link className="underline" href={article.articleCta.href}>{article.articleCta.label}</Link></p>}
+            {article.articleSource && <p><a className="underline" href={article.articleSource.href}>{article.articleSource.label}</a></p>}
           </section>
         </article>
         <aside className="dtg-post-sidebar">
