@@ -41,11 +41,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const article = locale ? getArticle(slug, locale) : undefined;
   if (!article || !locale) return {};
   const alternates = getPublishedArticlePaths(article.group);
+  const featuredImage = article.coverAlt ? [{ url: article.cover, alt: article.coverAlt }] : undefined;
   return {
     title: article.seoTitle ?? article.title,
     description: article.excerpt,
     alternates: { canonical: `/${locale}/articles/${article.slug}`, languages: alternates },
-    openGraph: { type: "article", title: article.title, description: article.excerpt, url: `/${locale}/articles/${article.slug}`, locale: locale === "ar" ? "ar_SA" : locale === "id" ? "id_ID" : "en_US" },
+    openGraph: { type: "article", title: article.title, description: article.excerpt, images: featuredImage, url: `/${locale}/articles/${article.slug}`, locale: locale === "ar" ? "ar_SA" : locale === "id" ? "id_ID" : "en_US" },
   };
 }
 
@@ -73,12 +74,20 @@ export default async function LocalizedArticlePage({ params }: { params: Promise
           <p className="dtg-breadcrumb"><Link href={`/${locale}`}>{copy.home}</Link><span>/</span><Link href={`/${locale}/articles`}>{copy.articles}</Link><span>/</span> {article.category}</p>
           <h1>{article.title}</h1>
         </div>
-        <div className="dtg-post-hero-image"><Image src={article.cover} alt="" fill priority sizes="(max-width: 800px) 100vw, 52vw" /></div>
+        {!article.coverAlt && <div className="dtg-post-hero-image"><Image src={article.cover} alt="" fill priority sizes="(max-width: 800px) 100vw, 52vw" /></div>}
       </section>
       <section className="dtg-post-layout">
         <article className="dtg-post-content">
           <div className="dtg-post-language"><LanguageSwitch alternatePaths={articlePaths} /></div>
           <p className="dtg-post-meta"><span>Daya Talenta Global</span>{article.publishedAt && <span>{formatArticleDate(article.publishedAt, locale)}</span>}<span>{article.category}</span><span>{readTime}</span></p>
+          {article.coverAlt && <Image
+            src={article.cover}
+            alt={article.coverAlt}
+            width={1672}
+            height={941}
+            sizes="(max-width: 800px) 90vw, 760px"
+            className="mb-6 block h-auto w-full rounded-2xl"
+          />}
           <p className="dtg-post-intro">{article.excerpt}</p>
           <div className="dtg-post-body">{article.body.slice(0, articleBodyEnd).map((block, index) => (
             <section key={`${index}-${block.text.slice(0, 30)}`}>
