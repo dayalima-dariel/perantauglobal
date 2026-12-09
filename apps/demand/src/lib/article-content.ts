@@ -1,8 +1,8 @@
 export type ArticleLocale = "en" | "id" | "ar";
 export type ArticleStatus = "draft" | "published";
-export type ArticleBlock = { type: "p" | "h2" | "h3"; text: string };
+export type ArticleBlock = { type: "p" | "h2" | "h3" | "ul"; text: string };
 
-/** Editorial source for the six DTG Saudi/GCC articles. Publication is status-controlled;
+/** Editorial source for DTG Saudi/GCC articles. Publication is status-controlled;
  * reviewStatus records any outstanding review even when an owner authorizes publication. */
 export const articleRecords = [
   {
@@ -1012,7 +1012,529 @@ export const articleRecords = [
     "reviewStatus": "Published on 2026-10-29 at owner direction; BD wording review remains pending.",
     "sourceDocId": "1Xf0d1dxtpyKeP8lDkPKSRvLdblbB0TEcXo_v3mFkmcE",
     "publishedAt": "2026-10-29"
+  },
+  {
+    "id": "DTG-DEC-007",
+    "group": "hiring-from-indonesia",
+    "locale": "en",
+    "status": "published",
+    "title": "How Saudi Employers Can Prepare to Recruit from Indonesia",
+    "slug": "articles/hire-indonesian-workers-saudi-arabia",
+    "category": "Employer Hiring Guide",
+    "excerpt": "A practical guide for Saudi employers to define workforce needs, assess candidates, clarify responsibilities, and plan recruitment from Indonesia.",
+    "seoTitle": "How Saudi Employers Can Plan Recruitment from Indonesia",
+    "primaryKeyword": "hire Indonesian workers in Saudi Arabia",
+    "supportingKeywords": "recruitment from Indonesia to Saudi Arabia; Indonesian workforce recruitment; hiring Indonesian talent in Saudi Arabia",
+    "cover": "/images/sector-hospitality.jpg",
+    "body": [
+      {
+        "type": "p",
+        "text": "Before recruiting from Indonesia, prepare a clear job brief, an agreed salary package, and a realistic plan for interviews and joining. These details help candidates understand the opportunity and allow a recruitment partner to assess whether it can meet your needs. This guide focuses on what Saudi employers should prepare before requesting candidate profiles."
+      },
+      {
+        "type": "h2",
+        "text": "Define the role and the workplace"
+      },
+      {
+        "type": "p",
+        "text": "Start with the vacancy you need to fill. Record the position, number of workers, work location, reporting line, and preferred joining date. Explain whether the requirement supports a new branch, replaces a departing employee, or adds capacity to an existing team. A precise brief gives the recruitment discussion a practical starting point."
+      },
+      {
+        "type": "p",
+        "text": "Describe the work candidates will actually perform. For a barista, this could include espresso preparation, milk steaming, customer orders, cleaning, and stock handling. Specify the level of independence required and the language used with supervisors and customers. Distinguish essential experience from skills that can be developed after joining."
+      },
+      {
+        "type": "h2",
+        "text": "Make the salary package clear"
+      },
+      {
+        "type": "p",
+        "text": "State the basic monthly salary separately from allowances and other benefits. If you quote a total package, explain what it includes and what is provided separately. Candidates should be able to compare the written offer with the conditions discussed during recruitment."
+      },
+      {
+        "type": "ul",
+        "text": "Basic salary, currency, and pay period, plus any fixed allowances.\nAccommodation arrangements and whether they are provided or covered by an allowance.\nMeals or a food allowance, and transport between accommodation and the workplace.\nWorking hours, shift pattern, weekly rest days, and applicable overtime arrangements.\nContract duration, expected start date, and other benefits or deductions that need explaining."
+      },
+      {
+        "type": "p",
+        "text": "Check that the package is realistic for the experience you require. If candidates consistently expect more than the available budget, discuss whether to revise the package or adjust the role before arranging interviews."
+      },
+      {
+        "type": "h2",
+        "text": "A café example"
+      },
+      {
+        "type": "p",
+        "text": "A café opening a second branch could request two baristas with experience preparing espresso drinks and serving customers in English. Its brief should state the basic salary, accommodation and meals arrangements, work location, shifts, and preferred joining window. Agree in advance whether the interview will include a practical demonstration or a video discussion about drink preparation. This gives the employer and candidates a shared understanding of the role."
+      },
+      {
+        "type": "h2",
+        "text": "Agree how candidates will be assessed"
+      },
+      {
+        "type": "p",
+        "text": "Choose assessments that reflect the actual duties. Depending on the role, these may include a structured interview, a practical task, a language check, qualification review, or employment references. Use consistent core criteria for candidates applying for the same opening. Ask the recruitment partner to distinguish verified experience from information that still needs checking."
+      },
+      {
+        "type": "p",
+        "text": "Nominate the interviewer and final decision-maker, offer suitable interview slots, and agree when feedback will be provided. If the duties or salary change, update the brief and ensure affected candidates receive the revised information before deciding whether to continue."
+      },
+      {
+        "type": "h2",
+        "text": "Confirm responsibilities and the recruitment route"
+      },
+      {
+        "type": "p",
+        "text": "Identify who will provide the employer documents, confirm work authorization requirements, coordinate interviews, communicate the offer, and arrange the remaining steps before travel. Ask each organization to explain its legal role and verify any licence or authorization required for the activity it will perform. Requirements should be checked for the specific occupation and recruitment route."
+      },
+      {
+        "type": "p",
+        "text": "The recruitment services agreement defines the scope and commercial responsibilities between the employer and its recruitment partner. The employment contract sets out the relationship between employer and worker. Keep the job brief, offer, and employment contract consistent. HRSD guidance describes employment-contract elements including the parties, wage and benefits, type and place of work, start date, and contract duration. Check the current applicable requirements before finalizing the documents."
+      },
+      {
+        "type": "h2",
+        "text": "Plan the joining date and arrival"
+      },
+      {
+        "type": "p",
+        "text": "Treat the preferred joining date as a planning target until the required steps have been confirmed. Ask for an estimate that identifies dependencies such as employer documents, candidate availability, medical checks, and government processing. Visa approval remains with the relevant authorities; a recruitment partner cannot guarantee their decision."
+      },
+      {
+        "type": "p",
+        "text": "Before arrival, confirm who will receive the worker, workplace orientation, accommodation, and the first- day arrangements. Agree how questions or concerns will be raised after joining and who will handle them. Any post-arrival support should have a clear written scope."
+      },
+      {
+        "type": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "type": "h3",
+        "text": "What information should we send first?"
+      },
+      {
+        "type": "p",
+        "text": "Send the positions, headcount, duties, work location, salary and benefits, required experience, and preferred joining date. Include the current work authorization or visa status if known."
+      },
+      {
+        "type": "h3",
+        "text": "Can we interview candidates before every detail is finalized?"
+      },
+      {
+        "type": "p",
+        "text": "Resolve material terms and essential role requirements before asking candidates to commit to an interview for a specific job. Identify any remaining open items and communicate them clearly."
+      },
+      {
+        "type": "h3",
+        "text": "What if the salary budget is below candidate expectations?"
+      },
+      {
+        "type": "p",
+        "text": "Discuss the gap with the recruitment partner. You may need to change the package, adjust the experience requirement, or reconsider the role before proceeding."
+      }
+    ],
+    "articleCta": {
+      "title": "Discuss your recruitment requirements",
+      "text": "Planning to recruit from Indonesia? Share your required positions, headcount, salary package, and preferred timeline with Daya Talenta Global to discuss the next steps.",
+      "label": "Saudi Arabia & GCC employer enquiries",
+      "href": "/en/saudi-gcc"
+    },
+    "articleSource": {
+      "label": "Saudi HRSD guidance on employment contracts",
+      "href": "https://www.hrsd.gov.sa/en/knowledge-centre/articles/64399-0"
+    },
+    "reviewStatus": "EN and AR revisions supplied by Aseel Faez on 2026-12-02 and approved for use by the website owner.",
+    "sourceDocId": "12kDXtRrVO21Apxn0HJSQ3ewjz7X1fGjtAAVmElXupqE",
+    "publishedAt": "2026-12-09"
+  },
+  {
+    "id": "DTG-DEC-008",
+    "group": "hiring-from-indonesia",
+    "locale": "ar",
+    "status": "published",
+    "title": "كيف يستعد أصحاب العمل في السعودية لتوظيف كوادر من إندونيسيا",
+    "slug": "articles/hiring-indonesian-workers-saudi-arabia",
+    "category": "دليل التوظيف من إندونيسيا",
+    "excerpt": "دليل عملي يساعد صاحب العمل في السعودية على تحديد الوظيفة ومعايير الاختيار والمسؤوليات والأسئلة التي يجب التحقق منها قبل التوظيف من إندونيسيا.",
+    "seoTitle": "دليل أصحاب العمل في السعودية للتوظيف من إندونيسيا",
+    "primaryKeyword": "توظيف كوادر إندونيسية في السعودية",
+    "supportingKeywords": "استقدام العمالة الإندونيسية إلى السعودية؛ توظيف العمالة الإندونيسية؛ تخطيط احتياجات القوى العاملة من إندونيسيا",
+    "cover": "/images/sector-hospitality.jpg",
+    "body": [
+      {
+        "type": "p",
+        "text": "قبل البدء بالتوظيف من إندونيسيا، جهز وصفا واضحا للوظيفة، وحزمة رواتب ومزايا محددة، وخطة للمقابالت وموعد المباشرة المتوقع. تساعد هذه المعلومات المرشحين على فهم الفرصة، وتمكن شريك التوظيف من تقييم قدرته على تلبية احتياجك. يوضح هذا الدليل ما ينبغي لصاحب العمل في السعودية تحضيره قبل طلب ملفات المرشحين."
+      },
+      {
+        "type": "h2",
+        "text": "حدد الوظيفة وطبيعة العمل"
+      },
+      {
+        "type": "p",
+        "text": "ابدأ بتحديد المسمى الوظيفي، وعدد العاملين المطلوبين، وموقع العمل، والمسؤول المباشر، وموعد المباشرة المستهدف. وضح ما إذا كان الاحتياج مرتبطا بفرع جديد أو بتعويض موظف مغادر أو بزيادة عدد أفراد الفريق الحالي."
+      },
+      {
+        "type": "p",
+        "text": "اشرح المهام اليومية التي سيؤديها المرشح. في وظيفة الباريستا مثلًا، قد تشمل المهام إعداد الإسبريسو، وتبخير الحليب، واستقبال الطلبات، والتنظيف، ومتابعة المخزون. حدد مستوى الاستقاللية المطلوب واللغة المستخدمة مع المشرف والعملاء. وافصل بين الخبرة الأساسية والمهارات التي يمكن تطويرها بعد المباشرة."
+      },
+      {
+        "type": "h2",
+        "text": "وضح الراتب والمزايا"
+      },
+      {
+        "type": "p",
+        "text": "اذكر الراتب الأساسي الشهري بشكل منفصل عن البدلات والمزايا الأخرى. وإذا كان العرض يتضمن إجمالي حزمة، فوضح ما يدخل ضمن هذا الإجمالي وما يقدم بشكل منفصل. ينبغي أن تتطابق الشروط التي تشرح للمرشح مع العرض المكتوب."
+      },
+      {
+        "type": "ul",
+        "text": "الراتب الأساسي، والعملة، ودورية الدفع، والبدلات الثابتة إن وجدت.\nالسكن وطبيعته، أو بدل السكن إذا لم يكن مقدما من الشركة.\nالوجبات أو بدل الطعام، والمواصلات بين السكن وموقع العمل.\nساعات العمل، ونظام المناوبات، وأيام الراحة الأسبوعية، وترتيبات العمل الإضافي المنطبقة.\nمدة العقد، وموعد المباشرة المتوقع، وأي مزايا أو استقطاعات تحتاج إلى توضيح."
+      },
+      {
+        "type": "p",
+        "text": "راجع مدى مناسبة الحزمة لمستوى الخبرة المطلوب. إذا كانت توقعات المرشحين أعلى من الميزانية باستمرار، فناقش تعديل الحزمة أو متطلبات الوظيفة قبل ترتيب المقابلات."
+      },
+      {
+        "type": "h2",
+        "text": "مثال من قطاع المقاهي"
+      },
+      {
+        "type": "p",
+        "text": "قد يحتاج مقهى يفتتح فرعا ثانيا إلى اثنين من الباريستا لديهما خبرة في إعداد مشروبات الإسبريسو وخدمة العملاء باللغة الإنجليزية. ينبغي أن يوضح الطلب الراتب الأساسي، وترتيبات السكن والوجبات، والموقع، والمناوبات، والفترة المستهدفة للمباشرة. ويتفق مسبقا على ما إذا كانت المقابلة ستشمل اختبارا عمليا أو مناقشة عبر الفيديو حول إعداد المشروبات. بذلك يفهم صاحب العمل والمرشح متطلبات الفرصة نفسها."
+      },
+      {
+        "type": "h2",
+        "text": "اتفق على طريقة تقييم المرشحين"
+      },
+      {
+        "type": "p",
+        "text": "اختر التقييمات المرتبطة بالمهام الفعلية. قد تشمل مقابلة منظمة، أو مهمة عملية، أو تقييما لغويا، أو مراجعة المؤهلات، أو التحقق من الخبرات السابقة. استخدم معايير أساسية موحدة للمرشحين للوظيفة نفسها، واطلب من شريك التوظيف توضيح المعلومات المتحقق منها وما ال يزال بحاجة إلى تأكيد."
+      },
+      {
+        "type": "p",
+        "text": "حدد المسؤول عن المقابلة وصاحب قرار الاختيار، وقدم مواعيد مناسبة، واتفق على موعد إرسال الملاحظات. وإذا تغيرت المهام أو الحزمة، فحدث وصف الوظيفة وأبلغ المرشحين المعنيين قبل أن يقرروا الاستمرار. ويمكن النظر في المهارات التي يستطيع المرشح توظيفها في الدور الجديد عند تقييم الخبرة."
+      },
+      {
+        "type": "h2",
+        "text": "حدد المسؤوليات ومسار التوظيف"
+      },
+      {
+        "type": "p",
+        "text": "وضح المسؤولين عن كل مرحلة، بما فيها مستندات صاحب العمل، والتحقق من متطلبات تصريح العمل، وتنسيق المقابلات، وإبلاغ العرض، واستكمال الإجراءات قبل السفر. اطلب من كل جهة توضيح صفتها النظامية، وتحقق من التراخيص أو التفويضات اللازمة لنشاطها. تراجع المتطلبات وفق المهنة ومسار التوظيف المحدد."
+      },
+      {
+        "type": "p",
+        "text": "توضح اتفاقية خدمات التوظيف نطاق الخدمات والمسؤوليات التجارية بين صاحب العمل وشريك التوظيف. أما عقد العمل فينظم العلاقة بين صاحب العمل والعامل. حافظ على اتساق وصف الوظيفة والعرض وعقد العمل. وتشمل العناصر التي توضحها إرشادات وزارة الموارد البشرية والتنمية الاجتماعية بيانات الطرفين، والأجر والمزايا، ونوع العمل ومكانه، وتاريخ البدء ومدة العقد. راجع المتطلبات الحالية المنطبقة قبل اعتماد المستندات."
+      },
+      {
+        "type": "h2",
+        "text": "خطط للمباشرة والاستقبال"
+      },
+      {
+        "type": "p",
+        "text": "اعتبر موعد المباشرة المستهدف موعدا تخطيطيا إلى أن تتأكد الخطوات المطلوبة. اطلب تقديرا يوضح ما يعتمد على مستندات صاحب العمل، وتوافر المرشح، والفحوص الطبية، والإجراءات الحكومية. يبقى إصدار التأشيرة من اختصاص الجهات المعنية، ولا يستطيع شريك التوظيف ضمان قرارها."
+      },
+      {
+        "type": "p",
+        "text": "قبل الوصول، حدد من سيستقبل العامل، وترتيبات السكن، والتعريف بمكان العمل، وخطة اليوم الأول. اتفق على طريقة طرح الأسئلة أو الشكاوى بعد المباشرة والجهة المسؤولة عن متابعتها. وينبغي توثيق نطاق أي دعم بعد الوصول، مع إطلاع العامل على المستجدات ذات الصلة."
+      },
+      {
+        "type": "h2",
+        "text": "أسئلة شائعة"
+      },
+      {
+        "type": "h3",
+        "text": "ما المعلومات التي نرسلها أولًا؟"
+      },
+      {
+        "type": "p",
+        "text": "أرسل الوظائف والأعداد والمهام والموقع والراتب والمزايا والخبرة المطلوبة وموعد المباشرة المستهدف، مع حالة تصريح العمل أو التأشيرة إن كانت معروفة."
+      },
+      {
+        "type": "h3",
+        "text": "هل يمكن إجراء المقابلات قبل اكتمال التفاصيل؟"
+      },
+      {
+        "type": "p",
+        "text": "احسم الشروط الجوهرية والمتطلبات الأساسية قبل طلب التزام المرشح بمقابلة لوظيفة محددة. ووضح أي مسائل لا تزال قيد التأكيد."
+      },
+      {
+        "type": "h3",
+        "text": "ماذا نفعل إذا تجاوزت توقعات الرواتب ميزانيتنا؟"
+      },
+      {
+        "type": "p",
+        "text": "ناقش الفجوة مع شريك التوظيف. قد تحتاج إلى تعديل الحزمة أو مستوى الخبرة المطلوب أو إعادة النظر في الوظيفة قبل المتابعة."
+      }
+    ],
+    "articleCta": {
+      "title": "ناقش احتياجك التوظيفي",
+      "text": "هل تخطط للتوظيف من إندونيسيا؟ شارك دايا تالنتا جلوبال بالوظائف المطلوبة والأعداد وحزمة الرواتب والمزايا والجدول الزمني المستهدف لمناقشة الخطوات التالية.",
+      "label": "صفحة التوظيف للسعودية والخليج",
+      "href": "/ar/saudi-gcc"
+    },
+    "articleSource": {
+      "label": "إرشادات وزارة الموارد البشرية والتنمية الاجتماعية بشأن عقود العمل (بالإنجليزية)",
+      "href": "https://www.hrsd.gov.sa/en/knowledge-centre/articles/64399-0"
+    },
+    "reviewStatus": "EN and AR revisions supplied by Aseel Faez on 2026-12-02 and approved for use by the website owner.",
+    "sourceDocId": "1DhdTtXLt28Y9kRWqeYGqVYyNV2G3-3rU8mRfNTt0kzY",
+    "publishedAt": "2026-12-09"
+  },
+  {
+    "id": "DTG-DEC-009",
+    "group": "recruitment-partner-evaluation",
+    "locale": "en",
+    "status": "published",
+    "title": "How to Evaluate a Recruitment Partner for Indonesian Workers",
+    "slug": "articles/evaluate-recruitment-partner-indonesian-workers",
+    "category": "Recruitment Partner Guide",
+    "excerpt": "Use practical questions to assess a recruitment partner’s scope, evidence, responsibilities, communication, and follow-up before hiring from Indonesia.",
+    "seoTitle": "How to Evaluate a Recruitment Partner for Indonesian Workers",
+    "primaryKeyword": "choosing a recruitment partner for Indonesian workers",
+    "supportingKeywords": "recruitment partner evaluation; questions to ask a recruitment agency; recruitment process transparency; Indonesian recruitment partner for Saudi employers",
+    "cover": "/images/dtg-employer-readiness-hero-v2.png",
+    "body": [
+      {
+        "type": "p",
+        "text": "When comparing recruitment partners, ask each one to respond to the same job brief and explain how it will deliver the work. A useful proposal identifies the services, responsibilities, fees, and evidence behind the proposed shortlist. This guide gives Saudi employers practical questions to ask before selecting a partner for recruitment from Indonesia."
+      },
+      {
+        "type": "h2",
+        "text": "Compare proposals against the same requirement"
+      },
+      {
+        "type": "p",
+        "text": "Give each provider the same positions, headcount, location, required experience, salary package, and preferred joining window. Ask for a written scope that separates included services from optional work and activities handled by another party. This makes it easier to understand whether a lower fee reflects a genuine price difference or a narrower service."
+      },
+      {
+        "type": "h2",
+        "text": "Verify who you would be working with"
+      },
+      {
+        "type": "p",
+        "text": "Request the organization’s legal name, office address, responsible contact, and proposed role. Ask for evidence of any licence or authorization needed for the activities it will perform, then verify it through the relevant official source. Clarify whether you are dealing directly with a recruitment organization, an intermediary, or a document coordination provider."
+      },
+      {
+        "type": "p",
+        "text": "Check which entity will sign the agreement and receive payment. If another organization will handle part of the process, ask who it is, what it will do, and who remains accountable to you. Resolve material questions about identity, authority, or service scope before signing."
+      },
+      {
+        "type": "h2",
+        "text": "Ask for evidence of candidate assessment"
+      },
+      {
+        "type": "p",
+        "text": "Ask how the provider converts your job brief into selection criteria. Request an assessment sample with personal information removed. It should show relevant experience, practical or language assessments where appropriate, and questions still requiring verification. A café might ask how drink preparation and customer communication are assessed; a hotel might ask how housekeeping experience is checked."
+      },
+      {
+        "type": "p",
+        "text": "A useful question is: “What will you tell us about each candidate beyond the CV?” Look for a clear explanation of the checks performed, their limitations, and the information your interviewer should confirm. Ask how candidates receive the job details and how their consent to sharing personal information is obtained and recorded."
+      },
+      {
+        "type": "h2",
+        "text": "Test the process with a realistic example"
+      },
+      {
+        "type": "p",
+        "text": "Ask every provider to explain how it would handle the same situation: you have shortlisted a candidate, the interview is delayed, and the proposed joining date is approaching. Who follows up, how is the candidate kept informed, and when does the employer need to make a decision? The answer should identify a responsible person, an update channel, and the effect on timing."
+      },
+      {
+        "type": "p",
+        "text": "Also ask what happens if the salary or duties change. The provider should explain how it updates the brief and confirms whether affected candidates still wish to proceed. A specific example reveals more about day-to-day coordination than a general promise of a fast process."
+      },
+      {
+        "type": "h2",
+        "text": "Review fees and service terms"
+      },
+      {
+        "type": "p",
+        "text": "Request a clear breakdown of fees, payment triggers, third-party costs, and exclusions. Confirm what happens if the requirement changes, a candidate withdraws, or the employer cancels. Ask for any refund, replacement, or post-arrival support terms in writing, including their conditions and limits. Do not assume these services are included because they appear in a sales presentation."
+      },
+      {
+        "type": "p",
+        "text": "Keep the recruitment services agreement separate from the worker’s employment contract. The first concerns the services between the employer and agency; the second sets out employment terms between employer and worker. HRSD guidance describes the latter as an employer–worker agreement. Check that the proposed documents and responsibilities match the specific recruitment route."
+      },
+      {
+        "type": "h2",
+        "text": "Use a comparison checklist"
+      },
+      {
+        "type": "ul",
+        "text": "Identity and authority: verified legal entity, contact, and applicable licence or authorization.\nService scope: included tasks, exclusions, other parties, and accountable contact.\nCandidate assessment: a redacted sample, role-specific checks, and clearly recorded gaps.\nCommercial terms: fees, payment triggers, cancellation, refunds, and replacement conditions.\nCommunication: named contact and backup, update frequency, and complaint escalation.\nData handling: candidate consent, access permissions, and retention arrangements.\nAfter arrival: agreed support activities, duration, and responsibilities."
+      },
+      {
+        "type": "p",
+        "text": "For each provider, mark an item as confirmed, needing clarification, or unsupported, and retain the evidence. Compare pricing once material questions about identity, authority, and scope have been resolved. A high overall score should not conceal a critical unresolved issue."
+      },
+      {
+        "type": "h2",
+        "text": "Frequently asked questions"
+      },
+      {
+        "type": "h3",
+        "text": "Can a recruitment partner guarantee visa issuance?"
+      },
+      {
+        "type": "p",
+        "text": "No recruitment partner can guarantee the decision of the relevant authorities. Ask for a processing estimate and the dependencies behind it. Contractual refund or replacement provisions are separate commercial terms and do not guarantee visa approval."
+      },
+      {
+        "type": "h3",
+        "text": "What should a recruitment services agreement include?"
+      },
+      {
+        "type": "p",
+        "text": "It should identify the parties, services, exclusions, fees, payment triggers, responsibilities, data handling, change and cancellation terms, communication, and any agreed post-arrival support."
+      },
+      {
+        "type": "h3",
+        "text": "What evidence of previous work should we request?"
+      },
+      {
+        "type": "p",
+        "text": "Ask for relevant examples or client references that the provider is authorized to share. Check whether the experience relates to your occupation and recruitment route, rather than relying only on a list of company logos."
+      }
+    ],
+    "articleCta": {
+      "title": "Discuss your recruitment requirements",
+      "text": "Share your positions, headcount, salary package, and preferred timeline with Daya Talenta Global. Use the same checklist to discuss the proposed scope, responsibilities, and next steps with our team.",
+      "label": "Saudi Arabia & GCC employer enquiries",
+      "href": "/en/saudi-gcc"
+    },
+    "articleSource": {
+      "label": "Saudi HRSD guidance on employment contracts",
+      "href": "https://www.hrsd.gov.sa/en/knowledge-centre/articles/64399-0"
+    },
+    "reviewStatus": "EN and AR revisions supplied by Aseel Faez on 2026-12-02 and approved for use by the website owner.",
+    "sourceDocId": "1foA1Zb9a5ic2xmxltYquzLti6gQN_kNT0mBGlng1nZQ",
+    "publishedAt": "2026-12-09"
+  },
+  {
+    "id": "DTG-DEC-010",
+    "group": "recruitment-partner-evaluation",
+    "locale": "ar",
+    "status": "published",
+    "title": "كيف تختار شريكًا لتوظيف كوادر إندونيسية",
+    "slug": "articles/evaluate-recruitment-partner-indonesian-workers",
+    "category": "دليل اختيار شريك التوظيف",
+    "excerpt": "أسئلة عملية تساعد صاحب العمل على تقييم نطاق شريك التوظيف ومسؤولياته وأدلته وآلية التواصل والمتابعة قبل التوظيف من إندونيسيا.",
+    "seoTitle": "كيف تختار شريك توظيف للعمالة الإندونيسية",
+    "primaryKeyword": "اختيار شريك توظيف للعمالة الإندونيسية",
+    "supportingKeywords": "معايير اختيار شريك توظيف؛ أسئلة لطرحها على شركة التوظيف؛ شفافية إجراءات التوظيف؛ تقييم شريك توظيف سعودي",
+    "cover": "/images/dtg-employer-readiness-hero-v2.png",
+    "body": [
+      {
+        "type": "p",
+        "text": "عند مقارنة شركاء التوظيف، قدم لكل جهة وصف الوظيفة نفسه، واطلب منها شرح كيفية تنفيذ العمل. ينبغي أن يوضح العرض الخدمات والمسؤوليات والأتعاب والأدلة التي تدعم ترشيح الأشخاص للوظيفة. يقدم هذا الدليل أسئلة عملية ألصحاب العمل في السعودية قبل اختيار شريك للتوظيف من إندونيسيا."
+      },
+      {
+        "type": "h2",
+        "text": "قارن العروض بناء على احتياج واحد"
+      },
+      {
+        "type": "p",
+        "text": "زود كل جهة بالوظائف والأعداد والموقع والخبرة المطلوبة وحزمة الرواتب والمزايا والفترة المستهدفة للمباشرة. اطلب نطاق خدمات مكتوبا يميز بين الأعمال المشمولة والخدمات الاختيارية وما تنفذه جهة أخرى. بذلك تستطيع معرفة ما إذا كان انخفاض الأتعاب يعكس فرقا في السعر أو اختلافًا في الخدمات."
+      },
+      {
+        "type": "h2",
+        "text": "تحقق من هوية الجهة ودورها"
+      },
+      {
+        "type": "p",
+        "text": "اطلب الاسم النظامي للمؤسسة، وعنوان مكتبها، وبيانات المسؤول، والدور الذي ستتواله. اطلب أدلة التراخيص أو التفويضات اللازمة لأنشطتها، وتحقق منها لدى المصدر الرسمي المعني. وضح ما إذا كنت تتعامل مباشرة مع جهة توظيف أو مع وسيط أو مزود لتنسيق المستندات."
+      },
+      {
+        "type": "p",
+        "text": "تحقق من الجهة التي ستوقع الاتفاقية وتتلقى الدفعات. وإذا شاركت مؤسسة أخرى في الإجراءات، فاسأل عن هويتها ومهامها ومن يتحمل المسؤولية أمامك. احسم المسائل الجوهرية المتعلقة بالهوية والصلاحية ونطاق الخدمات قبل التوقيع."
+      },
+      {
+        "type": "h2",
+        "text": "اطلب ما يوضح طريقة تقييم المرشحين"
+      },
+      {
+        "type": "p",
+        "text": "اسأل كيف تتحول متطلبات الوظيفة إلى معايير للاختيار. اطلب نموذج تقييم بعد إزالة البيانات الشخصية. ينبغي أن يوضح الخبرة ذات الصلة، وأي تقييم عملي أو لغوي مناسب، والمسائل التي لا تزال بحاجة إلى تحقق. يمكن للمقهى أن يسأل عن تقييم إعداد المشروبات والتواصل مع العملاء، وللفندق أن يسأل عن طريقة التحقق من خبرة التدبير الفندقي."
+      },
+      {
+        "type": "p",
+        "text": "من الأسئلة المفيدة: ما المعلومات التي ستقدمونها عن المرشح إلى جانب سيرته الذاتية؟ ابحث عن توضيح للفحوص المنفذة وحدودها وما يجب على صاحب العمل التأكد منه خلال المقابلة. واسأل كيف تشرح تفاصيل الوظيفة للمرشحين، وكيف تؤخذ موافقة المرشح على مشاركة بياناته الشخصية وتوثق."
+      },
+      {
+        "type": "h2",
+        "text": "اختبر طريقة العمل بمثال واقعي"
+      },
+      {
+        "type": "p",
+        "text": "اطلب من كل جهة شرح التعامل مع الحالة نفسها: تم اختيار مرشح للقائمة المختصرة، ثم تأخرت المقابلة واقترب الموعد المستهدف للمباشرة. من يتابع؟ وكيف يطلع المرشح على المستجدات؟ ومتى يحتاج صاحب العمل إلى اتخاذ قرار؟ ينبغي أن توضح الإجابة المسؤول عن المتابعة وقناة التواصل وأثر التأخير على الجدول."
+      },
+      {
+        "type": "p",
+        "text": "اسأل أيضا عما يحدث إذا تغير الراتب أو نطاق المهام. ينبغي أن يشرح الشريك كيفية تحديث وصف الوظيفة والتأكد من رغبة المرشحين المعنيين في الاستمرار. يوضح المثال طريقة التنسيق اليومي بصورة أفضل من وعد عام بسرعة الإجراءات."
+      },
+      {
+        "type": "h2",
+        "text": "راجع الأتعاب وشروط الخدمة"
+      },
+      {
+        "type": "p",
+        "text": "اطلب تفصيلًا للأتعاب، ومراحل استحقاق الدفعات، وتكاليف الجهات الأخرى، والاستثناءات. وضح ما يحدث إذا تغير الاحتياج أو انسحب المرشح أو ألغى صاحب العمل الطلب. واطلب شروط الاسترداد أو الاستبدلًا أو الدعم بعد الوصول كتابة، مع بيان حدودها. لا تفترض شمولها لمجرد ذكرها في عرض تسويقي."
+      },
+      {
+        "type": "p",
+        "text": "ميز بين اتفاقية خدمات التوظيف وعقد العمل. تنظم الأولى الخدمات بين صاحب العمل وجهة التوظيف، بينما يحدد عقد العمل شروط العلاقة بين صاحب العمل والعامل. وتعرف إرشادات وزارة الموارد البشرية والتنمية الاجتماعية عقد العمل بوصفه اتفاقا بين صاحب العمل والعامل. تحقق من توافق المستندات والمسؤوليات مع مسار التوظيف المعني."
+      },
+      {
+        "type": "h2",
+        "text": "استخدم قائمة للمقارنة"
+      },
+      {
+        "type": "ul",
+        "text": "الهوية والصلاحية: الجهة النظامية، والمسؤول، والتراخيص أو التفويضات اللازمة.\nنطاق الخدمة: المهام المشمولة، والاستثناءات، والجهات الأخرى، والمسؤول عن التنسيق.\nتقييم المرشحين: نموذج دون بيانات شخصية، وفحوص مرتبطة بالوظيفة، والفجوات المتبقية.\nالشروط التجارية: الأتعاب، واستحقاق الدفعات، والإلغاء، والاسترداد، وشروط الاستبدلًا.\nالتواصل: المسؤول الأساسي والبديل، ودورية التحديثات، ومسار تصعيد الشكاوى.\nالبيانات: موافقة المرشح، وصلاحيات الاطلاع، وترتيبات الاحتفاظ بالمعلومات.\nما بعد الوصول: الدعم المتفق عليه، ومدته، ومسؤوليات كل طرف."
+      },
+      {
+        "type": "p",
+        "text": "صنف كل بند لكل جهة إلى مؤكد، أو يحتاج إلى توضيح، أو غير مدعوم بدليل، واحتفظ بالمستندات ذات الصلة. قارن الأسعار بعد حسم المسائل الجوهرية المتعلقة بالهوية والصلاحية ونطاق الخدمات. ولا تجعل التقييم الإجمالي المرتفع يحجب مسألة أساسية غير محسومة."
+      },
+      {
+        "type": "h2",
+        "text": "أسئلة شائعة"
+      },
+      {
+        "type": "h3",
+        "text": "هل يستطيع شريك التوظيف ضمان إصدار التأشيرة؟"
+      },
+      {
+        "type": "p",
+        "text": "لا يستطيع شريك التوظيف ضمان قرار الجهات المعنية. اطلب تقديرا لمدة المعالجة مع توضيح ما يعتمد عليه. أما شروط الاسترداد أو الاستبدلًا فهي ترتيبات تجارية منفصلة ولا تضمن الموافقة على التأشيرة."
+      },
+      {
+        "type": "h3",
+        "text": "ما الذي ينبغي أن تتضمنه اتفاقية خدمات التوظيف؟"
+      },
+      {
+        "type": "p",
+        "text": "الأطراف، والخدمات، والاستثناءات، والأتعاب، ومراحل استحقاق الدفعات، والمسؤوليات، والتعامل مع البيانات، والتغيير والإلغاء، والتواصل، وأي دعم متفق عليه بعد الوصول."
+      },
+      {
+        "type": "h3",
+        "text": "ما الأدلة التي نطلبها عن الخبرة السابقة؟"
+      },
+      {
+        "type": "p",
+        "text": "اطلب أمثلة ذات صلة أو مراجع عملاء يحق للجهة مشاركتها. تحقق من ارتباط الخبرة بالمهنة ومسار التوظيف المطلوبين، بدلًا من الاكتفاء بقائمة شعارات شركات."
+      }
+    ],
+    "articleCta": {
+      "title": "ناقش احتياجك التوظيفي",
+      "text": "شارك دايا تالنتا جلوبال بالوظائف والأعداد وحزمة الرواتب والمزايا والجدول الزمني المستهدف. استخدم قائمة المقارنة نفسها لمناقشة نطاق الخدمات والمسؤوليات والخطوات التالية مع فريقنا.",
+      "label": "صفحة التوظيف للسعودية والخليج",
+      "href": "/ar/saudi-gcc"
+    },
+    "articleSource": {
+      "label": "إرشادات وزارة الموارد البشرية والتنمية الاجتماعية بشأن عقود العمل (بالإنجليزية)",
+      "href": "https://www.hrsd.gov.sa/en/knowledge-centre/articles/64399-0"
+    },
+    "reviewStatus": "EN and AR revisions supplied by Aseel Faez on 2026-12-02 and approved for use by the website owner.",
+    "sourceDocId": "1CQUGk-Y8aBpYl8ltRYAMXHLOaIVJ2yJi8vN2qvuF08o",
+    "publishedAt": "2026-12-09"
   }
 ] as const;
-
-
