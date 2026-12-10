@@ -3011,7 +3011,7 @@ header#top .btn-ghost { background:rgba(85,12,18,.38) !important; }
 .corp-home-candidates,.corp-home-employer {
   padding-inline:var(--dtg-page-gutter);
 }
-.corp-home-candidates { padding-block:30px; background:#fff; }
+.corp-home-candidates { padding-block:68px 32px; background:#fff; }
 .corp-home-candidate-banner {
   display:grid;
   grid-template-columns:auto minmax(0,1fr) auto clamp(135px,15vw,205px);
@@ -3023,18 +3023,17 @@ header#top .btn-ghost { background:rgba(85,12,18,.38) !important; }
   padding:20px clamp(18px,3vw,40px);
   position:relative;
   isolation:isolate;
-  overflow:hidden;
   border-radius:18px;
   color:#fff;
-  background:linear-gradient(110deg,#105548,#116b59 63%,#16473f);
+  background:radial-gradient(ellipse at 85% 25%,#be3944,transparent 53%),linear-gradient(112deg,#761a23,#a21f21 60%,#701521);
 }
 .corp-home-candidate-banner .corp-feature-icon {
   width:56px;
   height:56px;
   border:0;
   border-radius:50%;
-  background:#effbf6;
-  color:#12584b;
+  background:#fff3ec;
+  color:#8d202a;
 }
 .corp-home-candidate-banner .corp-feature-icon svg { width:26px; height:26px; }
 .corp .corp-home-candidate-copy h2 {
@@ -3042,7 +3041,7 @@ header#top .btn-ghost { background:rgba(85,12,18,.38) !important; }
   line-height:1.12;
   letter-spacing:-.02em;
 }
-.corp-home-candidate-copy p { margin:8px 0 0; color:#ebf9f4; font-size:16px; line-height:1.45; }
+.corp-home-candidate-copy p { margin:8px 0 0; color:#fff0ed; font-size:16px; line-height:1.45; }
 .corp .corp-home-candidate-cta,.corp .corp-home-employer-panel .corp-button {
   display:inline-flex;
   align-items:center;
@@ -3052,25 +3051,23 @@ header#top .btn-ghost { background:rgba(85,12,18,.38) !important; }
   border:1px solid transparent;
   border-radius:9px;
   background:#fff;
-  color:#124e42;
+  color:#7c1b25;
   font-size:15px;
   font-weight:800;
   line-height:1.25;
   text-align:center;
   text-decoration:none;
 }
-.corp .corp-home-candidate-cta:hover { background:#dcf3e8; }
+.corp .corp-home-candidate-cta:hover { background:#ffe7d9; }
 .corp-home-candidate-photo {
   position:absolute;
-  inset-block:0;
-  inset-inline-end:0;
-  width:min(23%,250px);
-  z-index:-1;
-  background:#13483f;
-  mask-image:linear-gradient(to right,transparent 1%,#000 49%);
+  inset-block-start:-54px;
+  inset-block-end:0;
+  inset-inline-end:clamp(12px,2vw,29px);
+  width:clamp(155px,18vw,238px);
+  pointer-events:none;
 }
-[dir="rtl"] .corp-home-candidate-photo { mask-image:linear-gradient(to left,transparent 1%,#000 49%); }
-.corp-home-candidate-photo img { object-fit:cover; object-position:center 26%; }
+.corp-home-candidate-photo img { object-fit:contain; object-position:center bottom; }
 .corp-home-employer {
   padding-block:clamp(50px,7vw,100px);
   background:#fbf6f5;
@@ -3101,6 +3098,7 @@ header#top .btn-ghost { background:rgba(85,12,18,.38) !important; }
 .corp .corp-home-employer-panel .corp-button:focus-visible { outline:2px solid #fff; outline-offset:4px; }
 
 @media (max-width:800px) {
+  .corp-home-candidates { padding-block:30px; }
   .corp-home-candidate-banner { grid-template-columns:auto minmax(0,1fr) auto; }
   .corp-home-candidate-photo { display:none; }
 }

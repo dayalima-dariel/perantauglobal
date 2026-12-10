@@ -67,7 +67,7 @@ export default async function HomePage() {
           </div>
           <a className="corp-home-candidate-cta" href="https://www.perantauglobal.com/">{candidate.action}</a>
           <div className="corp-home-candidate-photo" aria-hidden="true">
-            <Image src="/images/dtg-home-worker-healthcare.svg" alt="" fill unoptimized />
+            <Image src="/images/dtg-candidate-banner-portrait.webp" alt="" fill sizes="(max-width: 800px) 1px, 238px" />
           </div>
         </div>
       </aside>
