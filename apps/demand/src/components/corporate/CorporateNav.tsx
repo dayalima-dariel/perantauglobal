@@ -9,7 +9,7 @@ export function CorporateNav({ articlePaths }: { articlePaths?: Partial<Record<L
   return (
     <>
       <nav className="corp-nav" aria-label="Primary navigation">
-        <Link href="/" className="corp-brand-logo" aria-label="Daya Talenta Global home"><Image src="/images/logo-dtg-navbar.webp" alt="Daya Talenta Global" width={170} height={68} priority /></Link>
+        <Link href="/" className="corp-brand-logo" aria-label="Daya Talenta Global home"><Image src="/images/logo-dtg-navbar.webp" alt="Daya Talenta Global" width={132} height={53} priority /></Link>
         <div className="corp-nav-links">
           <Link href="/about">About Us</Link>
           <Link href="/services">Workforce solutions</Link>

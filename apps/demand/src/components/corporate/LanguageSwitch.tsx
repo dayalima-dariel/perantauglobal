@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useRef,useState} from "react";
+import {useEffect,useId,useRef,useState} from "react";
 import { usePathname } from "next/navigation";
 import { isLocale, localizedPath, LOCALE_LABELS, type Locale } from "@/lib/locales";
 import Image from "next/image";
@@ -58,6 +58,9 @@ export function LanguageSwitch({ alternatePaths }: { alternatePaths?: Partial<Re
   const activeSegment = pathname.split("/")[1];
   const routeLocale: Locale = isLocale(activeSegment) ? activeSegment : "en";
   const [open, setOpen] = useState(false);
+  const menuId = useId();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const originals = useRef(new WeakMap<Text, string>());
 
   useEffect(() => {
@@ -81,6 +84,27 @@ export function LanguageSwitch({ alternatePaths }: { alternatePaths?: Partial<Re
     return () => observer.disconnect();
   }, [routeLocale]);
 
+  useEffect(() => {
+    if (!open) return;
+
+    function closeOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !containerRef.current?.contains(event.target)) setOpen(false);
+    }
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      if (containerRef.current?.contains(document.activeElement)) triggerRef.current?.focus();
+    }
+
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open]);
+
   const choose = (locale: Locale) => {
     const target = alternatePaths
       ? alternatePaths[locale]
@@ -95,17 +119,22 @@ export function LanguageSwitch({ alternatePaths }: { alternatePaths?: Partial<Re
   }));
   const active = LOCALE_LABELS[routeLocale];
   return (
-    <div className="corp-language">
-      <button className="corp-language-trigger" aria-label={`Select language: ${active.native}`} aria-expanded={open} aria-haspopup="listbox" onClick={() => setOpen((value) => !value)}>
-        <Image className="language-trigger-flag" src={active.flag} alt="" width={19} height={19} /><span>{routeLocale.toUpperCase()}</span>
+    <div className="corp-language" ref={containerRef}>
+      <button ref={triggerRef} type="button" className="corp-language-trigger" aria-label={`Select language: ${active.native}`} aria-expanded={open} aria-controls={menuId} onClick={() => setOpen((value) => !value)}>
+        <Image className="language-trigger-flag" src={active.flag} alt="" width={23} height={16} />
+        <span className="corp-language-name">{active.native}</span>
+        <span className="corp-language-code">{routeLocale.toUpperCase()}</span>
+        <svg className="corp-language-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
       </button>
-      {open && <div className="corp-language-menu" role="listbox" aria-label="Select language">
-        <p>Select Language</p>
-        {options.map(({ locale, target }) => <button key={locale} type="button" role="option" aria-selected={locale === routeLocale} disabled={!target} className={`${locale === routeLocale ? "is-selected" : ""} ${!target ? "is-unavailable" : ""}`} onClick={() => choose(locale)}>
-          <Image className="language-option-flag" src={LOCALE_LABELS[locale].flag} alt="" width={26} height={26} />
-          <span>{LOCALE_LABELS[locale].native}</span>{locale === routeLocale && <b>✓</b>}
-        </button>)}
-      </div>}
+      <div className="corp-language-menu" id={menuId} role="group" aria-label="Select language" hidden={!open}>
+        {options.map(({ locale, target }) => (
+          <button key={locale} type="button" aria-current={locale === routeLocale ? "true" : undefined} disabled={!target} className={locale === routeLocale ? "is-selected" : undefined} onClick={() => choose(locale)}>
+            <Image className="language-option-flag" src={LOCALE_LABELS[locale].flag} alt="" width={26} height={18} />
+            <span>{LOCALE_LABELS[locale].native}</span>
+            {locale === routeLocale && <svg className="corp-language-current" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7" /></svg>}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
