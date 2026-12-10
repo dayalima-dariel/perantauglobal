@@ -3,13 +3,12 @@ import type { ReactNode } from "react";
 import { waLink } from "@/lib/site-config";
 
 type CorporateCtaBannerProps = {
-  label: string;
+  label?: string;
   title: ReactNode;
   description: string;
   href?: string;
   cta?: string;
   id?: string;
-  signals?: [string, string, string];
 };
 
 export function CorporateCtaBanner({
@@ -19,17 +18,20 @@ export function CorporateCtaBanner({
   href = waLink("Hello DTG, I would like to discuss an employer workforce need."),
   cta = "Discuss Your Workforce Needs",
   id,
-  signals = ["ROLE FIT", "MARKET ROUTE", "AFTERCARE"],
 }: CorporateCtaBannerProps) {
+  const external = href.startsWith("https://");
   return (
-    <section className="corp-contact" id={id}>
-      <div className="corp-contact-decoration" aria-hidden="true">
-        <span>{signals[0]}</span><i /><span>{signals[1]}</span><i /><span>{signals[2]}</span>
+    <section className="dtg-cta-frame" id={id}>
+      <div className="dtg-cta-panel">
+        {label && <p className="dtg-cta-label">{label}</p>}
+        <h2>{title}</h2>
+        <p className="dtg-cta-copy">{description}</p>
+        {external ? (
+          <a className="corp-button corp-button-light" href={href} target="_blank" rel="noreferrer">{cta}</a>
+        ) : (
+          <Link className="corp-button corp-button-light" href={href}>{cta}</Link>
+        )}
       </div>
-      <p className="corp-kicker">{label}</p>
-      <h2>{title}</h2>
-      {href.startsWith("http") ? <a href={href} className="corp-button" target="_blank" rel="noreferrer">{cta}</a> : <Link href={href} className="corp-button">{cta}</Link>}
-      <p className="corp-contact-note">{description}</p>
     </section>
   );
 }

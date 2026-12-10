@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { CorporateCtaBanner } from "@/components/corporate/CorporateCtaBanner";
 import { Nav } from "@/components/sections/Nav";
 import { SITE } from "@/lib/site-config";
 
@@ -195,7 +196,7 @@ export default function SaudiGccArabicPage() {
         <section id="process" className="gcc-ar-section gcc-ar-paper">
           <div className="gcc-ar-shell">
             <SectionLabel>مسار التوظيف</SectionLabel>
-            <div className="gcc-ar-section-intro"><h2>رحلة واضحة من الاحتياج إلى الدعم.</h2><p>تُحدَّد خطوات استقدام العمالة الإندونيسية للشركات بحسب الدور والوثائق المطلوبة ومسؤوليات كل طرف.</p></div>
+            <div className="gcc-ar-section-intro"><h2>خطوات التوظيف من تحديد الوظائف إلى المتابعة بعد بدء العمل</h2><p>تُحدَّد خطوات استقدام العمالة الإندونيسية للشركات بحسب الدور والوثائق المطلوبة ومسؤوليات كل طرف.</p></div>
             <ol className="gcc-ar-process">{process.map(([title, body], index) => <li key={title}><b>{String(index + 1).padStart(2, "0")}</b><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol>
           </div>
         </section>
@@ -228,14 +229,7 @@ export default function SaudiGccArabicPage() {
           </div>
         </section>
 
-        <section id="contact" className="gcc-ar-contact">
-          <div className="gcc-ar-shell">
-            <SectionLabel>ابدأ المحادثة</SectionLabel>
-            <h2>شاركنا احتياجك من القوى العاملة.</h2>
-            <p>اذكر الدور والعدد وسياق مكان العمل والوقت المستهدف، وسيتواصل فريق DTG لمناقشة الخطوة المناسبة.</p>
-            <a className="gcc-ar-primary" href="https://wa.me/6285110555561?text=Hello%20Daya%20Talenta%20Global%2C%20I%20would%20like%20to%20discuss%20hiring%20Indonesian%20talent%20for%20Saudi%20Arabia%20and%20the%20GCC.%0A%0ARole%20or%20occupation%3A%0ASector%3A%0ANumber%20of%20hires%3A%0ATarget%20start%20date%3A%0ACurrent%20visa-slot%20status%20(if%20known)%3A" target="_blank" rel="noreferrer">تواصل عبر واتساب</a>
-          </div>
-        </section>
+        <CorporateCtaBanner id="contact" label="استفسارات التوظيف" title="ما الوظائف التي تحتاج إلى شغلها؟" description="أرسل المسمى الوظيفي والعدد المطلوب وموعد بدء العمل المستهدف." href="https://wa.me/6285110555561?text=Hello%20Daya%20Talenta%20Global%2C%20I%20would%20like%20to%20discuss%20hiring%20Indonesian%20talent%20for%20Saudi%20Arabia%20and%20the%20GCC.%0A%0ARole%20or%20occupation%3A%0ASector%3A%0ANumber%20of%20hires%3A%0ATarget%20start%20date%3A%0ACurrent%20visa-slot%20status%20(if%20known)%3A" cta="تواصل عبر واتساب" />
       </main>
       <footer className="gcc-ar-footer"><div className="gcc-ar-shell">DTG · شريك إندونيسي لاستقطاب الكفاءات · جزء من مجموعة دايالِيما</div></footer>
     </div>

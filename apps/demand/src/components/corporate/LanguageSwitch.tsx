@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useRef,useState} from "react";
+import {useEffect,useId,useRef,useState} from "react";
 import { usePathname } from "next/navigation";
 import { isLocale, localizedPath, LOCALE_LABELS, type Locale } from "@/lib/locales";
 import Image from "next/image";
@@ -53,11 +53,91 @@ const homeId:Record<string,string>={
 "Relevant technical or industrial experience":"Pengalaman teknis atau industri yang relevan"
 };Object.assign(id,homeId);
 Object.assign(id,{"About Us":"Tentang Kami","View all articles":"Lihat semua artikel","Published":"Dipublikasikan"});
+Object.assign(id, {
+  "Hire Indonesian talent for your business.": "Rekrut tenaga kerja Indonesia untuk perusahaan Anda.",
+  "DTG helps employers assess candidates, coordinate recruitment documents and arrival, and plan support after workers start.": "DTG membantu perusahaan menilai kandidat, mengoordinasikan dokumen dan kedatangan, serta merencanakan dukungan setelah pekerja mulai bekerja.",
+  "See how recruitment works": "Lihat proses rekrutmen",
+  "What to check before you hire": "Apa yang perlu diperiksa sebelum merekrut",
+  "Review the role, relevant experience, and what candidates still need before they start.": "Tinjau tanggung jawab posisi, pengalaman yang relevan, dan persiapan kandidat sebelum mulai bekerja.",
+  "Documents and responsibilities": "Dokumen dan tanggung jawab",
+  "Where we help employers hire": "Negara tujuan rekrutmen",
+  "Hiring guides for employers": "Panduan rekrutmen untuk perusahaan",
+  "Tell us who you need to hire.": "Posisi apa yang perlu Anda isi?",
+  "Share the country, roles, number of hires, and target start date.": "Sampaikan negara tujuan, posisi, jumlah tenaga kerja, dan target tanggal mulai.",
+  "We help employers recruit from Indonesia.": "Kami membantu perusahaan merekrut tenaga kerja dari Indonesia.",
+  "Daya Talenta Global supports international employers with recruitment from Indonesia.": "Daya Talenta Global membantu perusahaan di berbagai negara merekrut tenaga kerja dari Indonesia.",
+  "What we review before sharing a candidate": "Apa yang kami tinjau sebelum mengirim profil kandidat",
+  "How we support recruitment, from job brief to aftercare.": "Dukungan rekrutmen dari penentuan posisi hingga setelah pekerja mulai bekerja.",
+  "DTG helps employers define roles, assess candidates, and coordinate the steps before and after they start.": "DTG membantu perusahaan menentukan posisi, menilai kandidat, serta mengoordinasikan persiapan dan dukungan setelah mulai bekerja.",
+  "RECRUITMENT PROCESS": "PROSES REKRUTMEN",
+  "What happens at each step": "Apa yang dilakukan di setiap tahap",
+  "We agree on the roles, responsibilities, and documents required for the destination.": "Kami menyepakati posisi, tanggung jawab, dan dokumen yang dibutuhkan di negara tujuan.",
+  "Hiring guides and documents for employers": "Panduan dan dokumen rekrutmen untuk perusahaan",
+  "Read the DTG company profile, see how recruitment works, and download the P3MI hiring guide.": "Baca profil DTG, pelajari proses rekrutmen, dan unduh panduan perekrutan melalui P3MI.",
+  "See how DTG helps employers define roles, assess candidates, coordinate arrival, and plan support after joining.": "Lihat cara DTG membantu perusahaan menentukan posisi, menilai kandidat, mengoordinasikan kedatangan, dan merencanakan dukungan setelah mulai bekerja.",
+  "Need guidance for a specific role?": "Butuh panduan untuk posisi tertentu?",
+  "Share the country and role so we can discuss which documents to prepare.": "Sampaikan negara tujuan dan posisi agar kami bisa membahas dokumen yang perlu disiapkan.",
+  "Hiring from Indonesia for Saudi Arabia & GCC, Europe, and Japan.": "Rekrutmen dari Indonesia untuk Arab Saudi dan GCC, Eropa, serta Jepang.",
+  "Choose a market to see what to prepare before you recruit.": "Pilih negara tujuan untuk melihat persiapan rekrutmen yang dibutuhkan.",
+  "Explore the markets we serve": "Lihat pasar yang kami layani",
+  "Contact our Business Development team.": "Hubungi tim Business Development kami.",
+  "Discuss a partnership with DTG.": "Diskusikan kemitraan dengan DTG.",
+  "Tell us about your organisation and the recruitment or training partnership you are proposing.": "Ceritakan tentang organisasi Anda dan usulan kerja sama rekrutmen atau pelatihannya.",
+  "How recruitment works": "Cara kerja proses rekrutmen",
+  "Questions employers ask": "Pertanyaan dari perusahaan",
+  "Contact DTG on WhatsApp": "Hubungi DTG lewat WhatsApp",
+  "Tell us who you need to hire for Europe.": "Posisi apa yang Anda butuhkan untuk Eropa?",
+  "Tell us who you need to hire for Japan.": "Posisi apa yang Anda butuhkan untuk Jepang?",
+  "Share the destination country, roles, number of hires, and target start date.": "Sampaikan negara tujuan, posisi, jumlah tenaga kerja, dan target tanggal mulai.",
+  "Share the roles, language requirements, number of hires, and target start date.": "Sampaikan posisi, persyaratan bahasa, jumlah tenaga kerja, dan target tanggal mulai."
+});
+Object.assign(ar, {
+  "Hire Indonesian talent for your business.": "وظّف كفاءات إندونيسية لشركتك.",
+  "DTG helps employers assess candidates, coordinate recruitment documents and arrival, and plan support after workers start.": "تساعد DTG أصحاب العمل في تقييم المرشحين وتنسيق المستندات والوصول والتخطيط للدعم بعد بدء العمل.",
+  "See how recruitment works": "اطّلع على خطوات التوظيف",
+  "What to check before you hire": "ما الذي ينبغي مراجعته قبل التوظيف؟",
+  "Review the role, relevant experience, and what candidates still need before they start.": "راجع مهام الوظيفة والخبرة المطلوبة وما يحتاج إليه المرشح قبل بدء العمل.",
+  "Documents and responsibilities": "المستندات والمسؤوليات",
+  "Where we help employers hire": "الأسواق التي ندعم التوظيف فيها",
+  "Hiring guides for employers": "أدلة التوظيف لأصحاب العمل",
+  "Tell us who you need to hire.": "ما الوظائف التي تحتاج إلى شغلها؟",
+  "Share the country, roles, number of hires, and target start date.": "أرسل بلد العمل والمسميات الوظيفية والعدد المطلوب وموعد بدء العمل المستهدف.",
+  "We help employers recruit from Indonesia.": "نساعد أصحاب العمل على التوظيف من إندونيسيا.",
+  "Daya Talenta Global supports international employers with recruitment from Indonesia.": "تدعم دايا تالنتا غلوبال أصحاب العمل الدوليين في التوظيف من إندونيسيا.",
+  "What we review before sharing a candidate": "ما الذي نراجعه قبل مشاركة ملف المرشح؟",
+  "How we support recruitment, from job brief to aftercare.": "دعم التوظيف من تحديد الوظائف إلى المتابعة بعد بدء العمل.",
+  "DTG helps employers define roles, assess candidates, and coordinate the steps before and after they start.": "تساعد DTG أصحاب العمل على تحديد الوظائف وتقييم المرشحين وتنسيق الخطوات قبل بدء العمل وبعده.",
+  "RECRUITMENT PROCESS": "خطوات التوظيف",
+  "What happens at each step": "ماذا يحدث في كل مرحلة؟",
+  "We agree on the roles, responsibilities, and documents required for the destination.": "نتفق على الوظائف والمسؤوليات والمستندات المطلوبة في بلد العمل.",
+  "Hiring guides and documents for employers": "أدلة التوظيف والمستندات لأصحاب العمل",
+  "Read the DTG company profile, see how recruitment works, and download the P3MI hiring guide.": "اطّلع على ملف الشركة وخطوات التوظيف، ونزّل دليل التوظيف عبر شركة P3MI.",
+  "See how DTG helps employers define roles, assess candidates, coordinate arrival, and plan support after joining.": "اطّلع على دور DTG في تحديد الوظائف وتقييم المرشحين وتنسيق وصولهم والتخطيط للدعم بعد بدء العمل.",
+  "Need guidance for a specific role?": "هل تحتاج إلى إرشادات بشأن وظيفة محددة؟",
+  "Share the country and role so we can discuss which documents to prepare.": "أرسل بلد العمل والمسمى الوظيفي لنناقش المستندات المطلوبة.",
+  "Hiring from Indonesia for Saudi Arabia & GCC, Europe, and Japan.": "التوظيف من إندونيسيا للسعودية ودول الخليج وأوروبا واليابان.",
+  "Choose a market to see what to prepare before you recruit.": "اختر السوق لتعرف ما ينبغي تحضيره قبل التوظيف.",
+  "Explore the markets we serve": "تعرّف على الأسواق التي نخدمها",
+  "Contact our Business Development team.": "تواصل مع فريق تطوير الأعمال لدينا.",
+  "Discuss a partnership with DTG.": "ناقش فرص الشراكة مع DTG.",
+  "Tell us about your organisation and the recruitment or training partnership you are proposing.": "أخبرنا عن مؤسستك ومقترح الشراكة في التوظيف أو التدريب.",
+  "How recruitment works": "كيف تجري عملية التوظيف؟",
+  "Questions employers ask": "أسئلة أصحاب العمل",
+  "Contact DTG on WhatsApp": "تواصل مع DTG عبر واتساب",
+  "Tell us who you need to hire for Europe.": "ما الوظائف التي تحتاج إلى شغلها في أوروبا؟",
+  "Tell us who you need to hire for Japan.": "ما الوظائف التي تحتاج إلى شغلها في اليابان؟",
+  "Share the destination country, roles, number of hires, and target start date.": "أرسل بلد العمل والمسميات الوظيفية والعدد المطلوب وموعد بدء العمل المستهدف.",
+  "Share the roles, language requirements, number of hires, and target start date.": "أرسل المسميات الوظيفية ومتطلبات اللغة والعدد المطلوب وموعد بدء العمل المستهدف."
+});
+
 export function LanguageSwitch({ alternatePaths }: { alternatePaths?: Partial<Record<Locale, string>> }) {
   const pathname = usePathname();
   const activeSegment = pathname.split("/")[1];
   const routeLocale: Locale = isLocale(activeSegment) ? activeSegment : "en";
   const [open, setOpen] = useState(false);
+  const menuId = useId();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const originals = useRef(new WeakMap<Text, string>());
 
   useEffect(() => {
@@ -81,6 +161,27 @@ export function LanguageSwitch({ alternatePaths }: { alternatePaths?: Partial<Re
     return () => observer.disconnect();
   }, [routeLocale]);
 
+  useEffect(() => {
+    if (!open) return;
+
+    function closeOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !containerRef.current?.contains(event.target)) setOpen(false);
+    }
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      if (containerRef.current?.contains(document.activeElement)) triggerRef.current?.focus();
+    }
+
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [open]);
+
   const choose = (locale: Locale) => {
     const target = alternatePaths
       ? alternatePaths[locale]
@@ -95,17 +196,22 @@ export function LanguageSwitch({ alternatePaths }: { alternatePaths?: Partial<Re
   }));
   const active = LOCALE_LABELS[routeLocale];
   return (
-    <div className="corp-language">
-      <button className="corp-language-trigger" aria-label={`Select language: ${active.native}`} aria-expanded={open} aria-haspopup="listbox" onClick={() => setOpen((value) => !value)}>
-        <Image className="language-trigger-flag" src={active.flag} alt="" width={19} height={19} /><span>{routeLocale.toUpperCase()}</span>
+    <div className="corp-language" ref={containerRef}>
+      <button ref={triggerRef} type="button" className="corp-language-trigger" aria-label={`Select language: ${active.native}`} aria-expanded={open} aria-controls={menuId} onClick={() => setOpen((value) => !value)}>
+        <Image className="language-trigger-flag" src={active.flag} alt="" width={23} height={16} />
+        <span className="corp-language-name">{active.native}</span>
+        <span className="corp-language-code">{routeLocale.toUpperCase()}</span>
+        <svg className="corp-language-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
       </button>
-      {open && <div className="corp-language-menu" role="listbox" aria-label="Select language">
-        <p>Select Language</p>
-        {options.map(({ locale, target }) => <button key={locale} type="button" role="option" aria-selected={locale === routeLocale} disabled={!target} className={`${locale === routeLocale ? "is-selected" : ""} ${!target ? "is-unavailable" : ""}`} onClick={() => choose(locale)}>
-          <Image className="language-option-flag" src={LOCALE_LABELS[locale].flag} alt="" width={26} height={26} />
-          <span>{LOCALE_LABELS[locale].native}</span>{locale === routeLocale && <b>✓</b>}
-        </button>)}
-      </div>}
+      <div className="corp-language-menu" id={menuId} role="group" aria-label="Select language" hidden={!open}>
+        {options.map(({ locale, target }) => (
+          <button key={locale} type="button" aria-current={locale === routeLocale ? "true" : undefined} disabled={!target} className={locale === routeLocale ? "is-selected" : undefined} onClick={() => choose(locale)}>
+            <Image className="language-option-flag" src={LOCALE_LABELS[locale].flag} alt="" width={26} height={18} />
+            <span>{LOCALE_LABELS[locale].native}</span>
+            {locale === routeLocale && <svg className="corp-language-current" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7" /></svg>}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

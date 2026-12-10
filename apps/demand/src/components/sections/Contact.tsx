@@ -232,7 +232,7 @@ export function Contact() {
                   employer for their location and socials reads as intrusive
                   without one, and unexplained fields get skipped. */}
               <div style={{ marginTop: 26, paddingTop: 22, borderTop: "1px solid #DCD3BE", textAlign: "left" }}>
-                <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 600, letterSpacing: ".13em", color: "#8A857A", marginBottom: 5 }}>ABOUT YOUR COMPANY (OPTIONAL)</div>
+                <div className="lbl">ABOUT YOUR COMPANY (OPTIONAL)</div>
                 <p style={{ margin: "0 0 16px", fontSize: 12.5, lineHeight: 1.55, color: "#6E6752", maxWidth: 560 }}>
                   This helps us confirm who we are speaking with, so we can skip the verification questions and answer your requirement on the first reply.
                 </p>
