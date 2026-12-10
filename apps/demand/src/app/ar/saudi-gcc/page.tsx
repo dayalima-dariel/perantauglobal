@@ -135,7 +135,8 @@ export default function SaudiGccArabicPage() {
       <Nav market="gcc" initialLocale="ar" />
       <main>
         <header id="top" className="gcc-ar-hero">
-          <Image src="/images/hero-arches.jpg" alt="محترفون إندونيسيون في سياق عمل خليجي" fill priority sizes="100vw" style={{ objectFit: "cover" }} />
+          <Image className="hero-img-wide" src="/images/hero-arches.jpg" alt="محترفون إندونيسيون في سياق عمل خليجي" fill priority sizes="100vw" style={{ objectFit: "cover" }} />
+          <Image className="hero-img-tall" src="/images/hero-arch-mobile.jpg" alt="" fill priority sizes="100vw" style={{ objectFit: "cover", objectPosition: "center 55%" }} />
           <div className="gcc-ar-hero-overlay" />
           <div className="gcc-ar-shell gcc-ar-hero-content">
             <p className="gcc-ar-kicker">شريك إندونيسي مرخّص لاستقطاب الكفاءات · السعودية والخليج</p>

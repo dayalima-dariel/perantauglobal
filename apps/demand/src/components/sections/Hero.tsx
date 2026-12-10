@@ -43,7 +43,7 @@ export function Hero({ market = "gcc" }: { market?: keyof typeof COPY }) {
             professionals, one per sector; a phone viewport crops that composition
             away entirely, so mobile gets a portrait frame of its own. */}
         <Image
-          className="hero-img-wide"
+          className={market === "gcc" ? "hero-img-wide" : undefined}
           src={heroImage}
           alt={heroAlt}
           fill
