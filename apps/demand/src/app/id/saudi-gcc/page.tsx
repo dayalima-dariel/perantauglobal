@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { FeatureIcon } from "@/components/corporate/FeatureIcon";
 import { CorporateCtaBanner } from "@/components/corporate/CorporateCtaBanner";
 import { Nav } from "@/components/sections/Nav";
 import { SITE } from "@/lib/site-config";
@@ -41,7 +42,7 @@ const sectors = [
     title: "Kesehatan & perawatan",
     text: "Untuk rumah sakit, klinik, dan fasilitas perawatan yang membutuhkan Perawat Indonesia sesuai tanggung jawab peran dan konteks tempat kerja.",
     roles: ["Perawat terdaftar", "Caregiver dan asisten perawat", "Tenaga kesehatan pendukung"],
-    image: "/images/sector-healthcare.jpg",
+    icon: "healthcare" as const, image: "/images/sector-healthcare.jpg",
     alt: "Perawat Indonesia meninjau catatan pasien di rumah sakit modern",
     keyword: "Rekrut Perawat Indonesia untuk Saudi Arabia",
   },
@@ -49,7 +50,7 @@ const sectors = [
     title: "Hospitality & kafe",
     text: "Untuk hotel, restoran, dan jaringan kafe yang membutuhkan Barista Indonesia serta layanan food and beverage sesuai kebutuhan operasional.",
     roles: ["Barista Indonesia", "Layanan food and beverage", "Tim housekeeping hotel"],
-    image: "/images/sector-hospitality.jpg",
+    icon: "hospitality" as const, image: "/images/sector-hospitality.jpg",
     alt: "Barista Indonesia menyiapkan kopi di kafe hotel",
     keyword: "Rekrut Barista Indonesia untuk Saudi Arabia",
   },
@@ -57,7 +58,7 @@ const sectors = [
     title: "Manufaktur",
     text: "Untuk perusahaan manufaktur dan operasional yang membutuhkan tenaga produksi Indonesia berdasarkan kebutuhan peran, keselamatan kerja, dan konteks fasilitas.",
     roles: ["Operator produksi", "Dukungan teknis", "Quality control dan maintenance"],
-    image: "/images/sector-manufacturing-v2.png",
+    icon: "industry" as const, image: "/images/sector-manufacturing-v2.png",
     alt: "Profesional manufaktur Indonesia berkolaborasi di lini produksi modern",
     keyword: "Rekrut tenaga manufaktur Indonesia untuk Saudi Arabia",
   },
@@ -115,7 +116,8 @@ export default function SaudiGccIndonesianPage() {
       <Nav market="gcc" initialLocale="id" />
       <main>
         <header id="top" className="gcc-ar-hero">
-          <Image src="/images/hero-arches.jpg" alt="Profesional Indonesia dalam konteks kerja di Saudi Arabia dan GCC" fill priority sizes="100vw" style={{ objectFit: "cover" }} />
+          <Image className="hero-img-wide" src="/images/hero-arches.jpg" alt="Profesional Indonesia dalam konteks kerja di Saudi Arabia dan GCC" fill priority sizes="100vw" style={{ objectFit: "cover" }} />
+          <Image className="hero-img-tall" src="/images/hero-arch-mobile.jpg" alt="" fill priority sizes="100vw" style={{ objectFit: "cover", objectPosition: "center 55%" }} />
           <div className="gcc-ar-hero-overlay" />
           <div className="gcc-ar-shell gcc-ar-hero-content">
             <p className="gcc-ar-kicker">MITRA TALENTA INDONESIA BERLISENSI · SAUDI ARABIA & GCC</p>
@@ -137,7 +139,7 @@ export default function SaudiGccIndonesianPage() {
 
         <section id="why" className="gcc-ar-section gcc-ar-paper"><div className="gcc-ar-shell gcc-ar-two-column"><div><SectionLabel>MENGAPA DTG</SectionLabel><h2>Keputusan rekrutmen yang lebih jelas,<br /><em>dengan jalur yang bertanggung jawab.</em></h2></div><div className="gcc-ar-copy"><p>DTG membantu perusahaan Saudi Arabia menyelaraskan kebutuhan tenaga kerja dengan pengalaman relevan, kesiapan kerja, serta jalur penempatan yang sesuai. Pembahasan dimulai dari pekerjaan yang dibutuhkan, bukan dari daftar kandidat umum.</p><p>Solusi rekrutmen perusahaan mencakup penjelasan persyaratan peran, peninjauan kandidat, serta koordinasi dokumen dan mobilisasi dalam batas tanggung jawab yang disepakati.</p></div></div></section>
 
-        <section id="sectors" className="gcc-ar-section gcc-ar-offwhite"><div className="gcc-ar-shell"><SectionLabel>SEKTOR</SectionLabel><div className="gcc-ar-section-intro"><h2>Sektor yang relevan untuk Saudi Arabia dan GCC.</h2><p>Penyediaan Barista Indonesia untuk kafe, Perawat Indonesia untuk rumah sakit, dan tenaga manufaktur dimulai dari pemahaman peran, konteks kerja, dan kebutuhan employer.</p></div><div className="gcc-ar-sector-grid">{sectors.map((sector) => <article className="gcc-ar-sector-card" key={sector.title}><div className="gcc-ar-image"><Image src={sector.image} alt={sector.alt} fill sizes="(max-width: 800px) 100vw, 50vw" style={{ objectFit: "cover" }} /></div><div className="gcc-ar-card-body"><p className="gcc-ar-keyword">{sector.keyword}</p><h3>{sector.title}</h3><p>{sector.text}</p><ul>{sector.roles.map((role) => <li key={role}>{role}</li>)}</ul><a href="#contact">Diskusikan kebutuhan sektor ini</a></div></article>)}</div></div></section>
+        <section id="sectors" className="gcc-ar-section gcc-ar-offwhite"><div className="gcc-ar-shell"><SectionLabel>SEKTOR</SectionLabel><div className="gcc-ar-section-intro"><h2>Sektor yang relevan untuk Saudi Arabia dan GCC.</h2><p>Penyediaan Barista Indonesia untuk kafe, Perawat Indonesia untuk rumah sakit, dan tenaga manufaktur dimulai dari pemahaman peran, konteks kerja, dan kebutuhan employer.</p></div><div className="gcc-ar-sector-grid">{sectors.map((sector) => <article className="gcc-ar-sector-card" key={sector.title}><div className="gcc-ar-image"><Image src={sector.image} alt={sector.alt} fill sizes="(max-width: 800px) 100vw, 50vw" style={{ objectFit: "cover" }} /></div><div className="gcc-ar-card-body"><FeatureIcon name={sector.icon} /><p className="gcc-ar-keyword">{sector.keyword}</p><h3>{sector.title}</h3><p>{sector.text}</p><ul>{sector.roles.map((role) => <li key={role}>{role}</li>)}</ul><a href="#contact">Diskusikan kebutuhan sektor ini</a></div></article>)}</div></div></section>
 
         <section id="process" className="gcc-ar-section gcc-ar-paper"><div className="gcc-ar-shell"><SectionLabel>JALUR REKRUTMEN</SectionLabel><div className="gcc-ar-section-intro"><h2>Perjalanan yang jelas dari kebutuhan hingga dukungan.</h2><p>Penempatan tenaga kerja Indonesia untuk perusahaan dibahas berdasarkan peran, dokumen yang diperlukan, dan tanggung jawab yang terdokumentasi.</p></div><ol className="gcc-ar-process">{process.map(([title, body], index) => <li key={title}><b>{String(index + 1).padStart(2, "0")}</b><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol></div></section>
 

@@ -1,37 +1,21 @@
+import { FeatureIcon } from "@/components/corporate/FeatureIcon";
 import { Reveal } from "@/components/Reveal";
 
 const REASONS = [
   {
     title: "Legal and compliant",
     body: "Approved by Saudi MOFA and licensed as a P3MI. Documentation and mobilisation are coordinated with the relevant parties.",
-    icon: (
-      <svg width="30" height="30" fill="none" stroke="#4A5A32" strokeWidth="1.5" style={{ flex: "none" }}>
-        <path d="M15 3 25 6.5v6.5c0 6-4.3 10.3-10 12-5.7-1.7-10-6-10-12V6.5Z" />
-        <path d="m10.5 14.5 3 3 5.5-6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
+    icon: <FeatureIcon name="trust" />,
   },
   {
     title: "Screened and ready",
     body: "Skills, language, and readiness assessed before you see a profile. Shortlists, not raw CVs.",
-    icon: (
-      <svg width="30" height="30" fill="none" stroke="#4A5A32" strokeWidth="1.5" style={{ flex: "none" }}>
-        <circle cx="11" cy="9.5" r="4.2" />
-        <path d="M4 25c0-4.2 3.2-6.8 7.2-6.8s7.2 2.6 7.2 6.8" strokeLinecap="round" />
-        <path d="m18.5 10.5 2.2 2.2 4.4-4.8" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
+    icon: <FeatureIcon name="people" />,
   },
   {
     title: "Backed by Dayalima Group",
     body: "26+ years of Indonesian human capital consulting behind every engagement.",
-    icon: (
-      <svg width="30" height="30" fill="none" stroke="#4A5A32" strokeWidth="1.5" style={{ flex: "none" }}>
-        <path d="M4 26h22" strokeLinecap="round" />
-        <path d="M7 26V12h6.5v14" />
-        <path d="M17 26V6h6.5v20" />
-      </svg>
-    ),
+    icon: <FeatureIcon name="chart" />,
   },
 ];
 

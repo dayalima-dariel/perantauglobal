@@ -1,3 +1,4 @@
+import { FeatureIcon } from "@/components/corporate/FeatureIcon";
 import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
 
@@ -16,12 +17,7 @@ const SECTORS = [
     alt: "Indonesian nurse reviewing a patient chart in a modern hospital ward",
     roles: ["Registered nurses", "Caregivers and orderlies", "Allied health professionals"],
     cta: "Request healthcare talent",
-    medallion: (
-      <svg width="26" height="26" fill="none" stroke="#D8B978" strokeWidth="1.6">
-        <rect x="5" y="5" width="16" height="16" rx="3" />
-        <path d="M13 9v8M9 13h8" strokeLinecap="round" />
-      </svg>
-    ),
+    icon: "healthcare" as const,
   },
   {
     num: "02",
@@ -31,14 +27,7 @@ const SECTORS = [
     alt: "Indonesian barista preparing pour-over coffee in an upscale hotel cafe",
     roles: ["Baristas and F&B service", "Housekeeping teams", "Cooks and kitchen staff"],
     cta: "Request hospitality talent",
-    medallion: (
-      <svg width="26" height="26" fill="none" stroke="#D8B978" strokeWidth="1.5">
-        <path d="M6 10h10v5a5 5 0 0 1-10 0Z" />
-        <path d="M16 11h1.6a2.4 2.4 0 0 1 0 4.8H15.5" />
-        <path d="M5 22h12" strokeLinecap="round" />
-        <path d="M9 4.5v2.2M13 4.2v2.5" strokeLinecap="round" />
-      </svg>
-    ),
+    icon: "hospitality" as const,
   },
   {
     num: "03",
@@ -48,12 +37,7 @@ const SECTORS = [
     alt: "Indonesian wellness therapist preparing a serene spa treatment room",
     roles: ["Spa and massage therapists", "Salon professionals", "Fitness and wellness staff"],
     cta: "Request wellness talent",
-    medallion: (
-      <svg width="26" height="26" fill="none" stroke="#D8B978" strokeWidth="1.5">
-        <path d="M21 5c-8 0-13 4.5-13 11 0 2.7 1.8 4.8 4.8 4.8C19 20.8 21 13 21 5Z" strokeLinejoin="round" />
-        <path d="M6 21C8.5 16 12 11 17 7" strokeLinecap="round" />
-      </svg>
-    ),
+    icon: "wellness" as const,
   },
   {
     num: "04",
@@ -63,7 +47,7 @@ const SECTORS = [
     alt: "Indonesian manufacturing professionals collaborating on a modern production line",
     roles: ["Production operators", "Technical support", "Quality and maintenance roles"],
     cta: "Discuss manufacturing talent",
-    medallion: <svg width="26" height="26" fill="none" stroke="#D8B978" strokeWidth="1.5"><path d="M4 22h18M6 22V11l5-4v15M13 22V5l5 3v14" /><path d="M16 12h2M16 16h2" strokeLinecap="round" /></svg>,
+    icon: "industry" as const,
   },
 ];
 
@@ -72,12 +56,12 @@ const MARKET_SECTORS = {
   europe: [
     { ...SECTORS[0], title: "Healthcare & care", subtitle: "For hospitals, care providers, and senior-living partners.", roles: ["Registered nurses", "Care assistants", "Allied health professionals"], cta: "Discuss healthcare talent" },
     { ...SECTORS[1], title: "Hospitality", subtitle: "For hotels, restaurants, and guest-experience operators.", roles: ["F&B service", "Housekeeping", "Culinary professionals"], cta: "Discuss hospitality talent" },
-    { ...SECTORS[2], title: "Technical services", subtitle: "For manufacturing, facilities, and operations-led organisations.", roles: ["Technicians", "Maintenance teams", "Skilled operators"], cta: "Discuss technical talent" },
+    { ...SECTORS[2], title: "Technical services", icon: "industry", subtitle: "For manufacturing, facilities, and operations-led organisations.", roles: ["Technicians", "Maintenance teams", "Skilled operators"], cta: "Discuss technical talent" },
   ],
   japan: [
-    { ...SECTORS[0], title: "Manufacturing", subtitle: "For production and skilled operational workforce conversations.", roles: ["Skilled production", "Technical operators", "Quality support"], cta: "Discuss manufacturing talent" },
-    { ...SECTORS[1], title: "Caregiving", subtitle: "For care providers assessing a role-specific workforce need.", roles: ["Caregiving roles", "Care support", "Readiness-led selection"], cta: "Discuss caregiving talent" },
-    { ...SECTORS[2], title: "Service & logistics", subtitle: "For food service, automotive maintenance, and logistics operations.", roles: ["Food service", "Automotive maintenance", "Logistics operations"], cta: "Discuss this workforce need" },
+    { ...SECTORS[0], title: "Manufacturing", icon: "industry", subtitle: "For production and skilled operational workforce conversations.", roles: ["Skilled production", "Technical operators", "Quality support"], cta: "Discuss manufacturing talent" },
+    { ...SECTORS[1], title: "Caregiving", icon: "healthcare", subtitle: "For care providers assessing a role-specific workforce need.", roles: ["Caregiving roles", "Care support", "Readiness-led selection"], cta: "Discuss caregiving talent" },
+    { ...SECTORS[2], title: "Service & logistics", icon: "logistics", subtitle: "For food service, automotive maintenance, and logistics operations.", roles: ["Food service", "Automotive maintenance", "Logistics operations"], cta: "Discuss this workforce need" },
   ],
 } as const;
 
@@ -124,7 +108,7 @@ export function Sectors({ market = "gcc" }: { market?: keyof typeof MARKET_SECTO
                   <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(20,32,20,.15),rgba(20,32,20,.55))" }} />
                   <span style={{ position: "absolute", top: 15, right: 18, fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: ".2em", color: "#F0E6C8", zIndex: 3 }}>{s.num}</span>
                 </div>
-                <span className="medallion">{s.medallion}</span>
+                <span className="medallion"><FeatureIcon name={s.icon} /></span>
               </div>
               <div style={{ padding: "42px 28px 30px", display: "flex", flexDirection: "column", flex: 1 }}>
                 <div style={{ fontFamily: "var(--font-display)", fontWeight: 500, fontSize: 25, color: "#20301F" }}>{s.title}</div>

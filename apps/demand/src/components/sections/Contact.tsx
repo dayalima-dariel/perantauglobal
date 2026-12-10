@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { CONTACT, waLink } from "@/lib/site-config";
+import { FeatureIcon } from "@/components/corporate/FeatureIcon";
 import {
   INQUIRY_CONSENT_TEXT,
   INQUIRY_CONSENT_REQUIRED_MSG,
@@ -40,24 +41,6 @@ export function Contact() {
   // PDP UU 27/2022: affirmative consent, default UNCHECKED. Gates the handoff.
   const [agree, setAgree] = useState(false);
   const [consentError, setConsentError] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            el.classList.add("seen");
-            io.unobserve(el);
-          }
-        }
-      },
-      { threshold: 0.18 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
 
   const onField = (name: Field, value: string) => {
     setForm((f) => ({ ...f, [name]: value }));
@@ -146,33 +129,37 @@ export function Contact() {
   const cls = (k: Field) => `fld${errors[k] ? " ferr" : ""}`;
 
   return (
-    <section ref={ref} id="contact" style={{ background: "#20301F", scrollMarginTop: 0 }}>
-      <div style={{ background: "#20301F", backgroundImage: "radial-gradient(900px 440px at 50% -20%,rgba(178,138,72,.16),transparent 60%),repeating-linear-gradient(45deg,rgba(216,185,120,.04) 0,rgba(216,185,120,.04) 1px,transparent 1px,transparent 26px),repeating-linear-gradient(-45deg,rgba(216,185,120,.04) 0,rgba(216,185,120,.04) 1px,transparent 1px,transparent 26px)", padding: "90px 40px 120px", textAlign: "center" }}>
-        <div className="anim ar" style={{ display: "inline-flex", alignItems: "center", gap: 9, marginBottom: 18, animationDelay: ".05s" }}>
-          <span style={{ width: 7, height: 7, background: "#B28A48", transform: "rotate(45deg)", display: "block" }} />
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: ".18em", color: "#D8B978" }}>START THE CONVERSATION</span>
+    <section ref={ref} id="contact" className="dtg-inquiry" aria-labelledby="dtg-inquiry-title">
+      <div className="dtg-inquiry-shell">
+        <div className="dtg-inquiry-intro">
+          <FeatureIcon name="briefcase" />
+          <p className="dtg-inquiry-kicker">EMPLOYER INQUIRY</p>
+          <h2 id="dtg-inquiry-title">Tell us who you need to hire.</h2>
+          <p className="dtg-inquiry-lede">Share the country, roles, number of hires, and target start date.</p>
+          <a className="wa-btn" href={link} target="_blank" rel="noopener noreferrer">
+            WhatsApp Business · {CONTACT.whatsappDisplay}
+          </a>
         </div>
-        <h2 style={{ margin: "0 auto 16px", fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(36px,4.4vw,52px)", lineHeight: 1.05, letterSpacing: "-.012em", color: "#F5F1E6", maxWidth: 600 }}>
-          <span className="anim aw" style={{ display: "inline-block", animationDelay: ".14s" }}>Tell us who</span>{" "}
-          <span className="anim aw" style={{ display: "inline-block", fontStyle: "italic", fontWeight: 400, color: "#E1C583", animationDelay: ".26s" }}>you need.</span>
-        </h2>
-        <p className="anim ar" style={{ margin: "0 auto 26px", fontSize: 15.5, lineHeight: 1.6, color: "#B9C4A6", maxWidth: 520, animationDelay: ".4s", textWrap: "pretty" }}>Share your requirement and our Business Development team will review its relevance to DTG&apos;s current market focus.</p>
-        <a className="anim ar wa-btn" href={link} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "#4A5A32", color: "#F3EEE1", textDecoration: "none", fontSize: 14, fontWeight: 700, padding: "12px 24px", borderRadius: 8, transition: "background .15s, transform .15s", animationDelay: ".5s" }}>
-          <svg width="18" height="18" fill="none" stroke="#F3EEE1" strokeWidth="1.7" style={{ display: "block" }}><path d="M9 2.5a6.3 6.3 0 0 0-5.4 9.6L2.7 15.5l3.5-.9A6.3 6.3 0 1 0 9 2.5Z" strokeLinejoin="round" /></svg>
-          WhatsApp Business · {CONTACT.whatsappDisplay}
-        </a>
-      </div>
 
-      <div style={{ padding: "0 40px 90px", marginTop: -84 }}>
-        <div className="anim ar" style={{ background: "#F3EEE1", border: "1px solid #DCD3BE", borderRadius: 12, padding: "36px 40px", maxWidth: 820, margin: "0 auto", boxShadow: "0 22px 50px rgba(0,0,0,.28)", animationDelay: ".4s" }}>
-          <div className="contact-audience-choice" aria-label="Choose your enquiry route"><button type="button" className={audience === "employer" ? "is-selected" : ""} onClick={() => setAudience("employer")}>I am an employer or authorised intermediary</button><button type="button" className={audience === "candidate" ? "is-selected" : ""} onClick={() => setAudience("candidate")}>I am looking for work abroad</button></div>
+        <div className="dtg-inquiry-card">
+          <div className="contact-audience-choice" role="group" aria-label="Choose your enquiry route">
+            <button type="button" aria-pressed={audience === "employer"} className={audience === "employer" ? "is-selected" : ""} onClick={() => setAudience("employer")}>
+              <FeatureIcon name="briefcase" />
+              <span>I am an employer or authorised intermediary</span>
+            </button>
+            <button type="button" aria-pressed={audience === "candidate"} className={audience === "candidate" ? "is-selected" : ""} onClick={() => setAudience("candidate")}>
+              <FeatureIcon name="person" />
+              <span>I am looking for work abroad</span>
+            </button>
+          </div>
           {audience === "candidate" ? (
-            <div className="contact-candidate-route"><p className="lbl">CANDIDATE ROUTE</p><h3>Your application journey is managed by Perantau Global.</h3><p>Visit Perantau Global to explore career information, opportunities, applications, and candidate preparation.</p><a href="https://www.perantauglobal.com/" target="_blank" rel="noopener noreferrer">Explore Perantau Global </a></div>
+            <div className="contact-candidate-route"><FeatureIcon name="globe" /><p className="lbl">CANDIDATE ROUTE</p><h3>Your application journey is managed by Perantau Global.</h3><p>Visit Perantau Global to explore career information, opportunities, applications, and candidate preparation.</p><a className="corp-button" href="https://www.perantauglobal.com/" target="_blank" rel="noopener noreferrer">Explore Perantau Global </a></div>
           ) : !submitted ? (
-            <form onSubmit={submitForm} noValidate>
+            <form className="dtg-inquiry-form" onSubmit={submitForm} noValidate>
+              <div className="dtg-inquiry-form-heading"><h3>Hiring details</h3><p>Fields marked with * are required.</p></div>
               {/* Honeypot: visually hidden, out of the tab order. Humans never
                   see or fill it; bots that do get a fake success server-side. */}
-              <div aria-hidden="true" style={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden" }}>
+              <div aria-hidden="true" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)" }}>
                 <label htmlFor="f-website">Website</label>
                 <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
               </div>
@@ -231,10 +218,10 @@ export function Contact() {
               {/* Optional block. These carry a stated reason: asking a Gulf
                   employer for their location and socials reads as intrusive
                   without one, and unexplained fields get skipped. */}
-              <div style={{ marginTop: 26, paddingTop: 22, borderTop: "1px solid #DCD3BE", textAlign: "left" }}>
-                <div className="lbl">ABOUT YOUR COMPANY (OPTIONAL)</div>
-                <p style={{ margin: "0 0 16px", fontSize: 12.5, lineHeight: 1.55, color: "#6E6752", maxWidth: 560 }}>
-                  This helps us confirm who we are speaking with, so we can skip the verification questions and answer your requirement on the first reply.
+              <div className="dtg-inquiry-optional">
+                <h3>Company information (optional)</h3>
+                <p className="dtg-inquiry-optional-note">
+                  Share a location or website to help us identify your company.
                 </p>
                 <div className="g-form2">
                   <div>
@@ -255,8 +242,8 @@ export function Contact() {
               {/* PDP UU 27/2022: affirmative consent, default unchecked. The
                   span text is the SoT string verbatim; the policy link sits on
                   its own line so that string stays reproducible as plain text. */}
-              <div style={{ marginTop: 20 }}>
-                <label style={{ display: "flex", alignItems: "flex-start", gap: 10, cursor: "pointer" }}>
+              <div className="dtg-inquiry-consent">
+                <label>
                   <input
                     type="checkbox"
                     name="consent"
@@ -267,62 +254,54 @@ export function Contact() {
                     }}
                     aria-required
                     aria-invalid={consentError}
-                    style={{ marginTop: 3, width: 15, height: 15, flex: "none", accentColor: "#A8452F" }}
+                    aria-describedby={consentError ? "dtg-consent-error" : undefined}
                   />
-                  <span className="consent-label" style={{ fontSize: 12.5, lineHeight: 1.55, color: "#6E6752" }}>
+                  <span className="consent-label">
                     {INQUIRY_CONSENT_TEXT}
                   </span>
                 </label>
-                <p style={{ margin: "6px 0 0 25px", fontSize: 12.5, lineHeight: 1.55, color: "#9FB0A2" }}>
+                <p className="dtg-inquiry-policy">
                   Read our{" "}
                   <a
                     href={PRIVACY_POLICY_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ color: "#A8452F", fontWeight: 700, textDecoration: "none" }}
+                    className="dtg-inquiry-policy-link"
                   >
                     Privacy Policy
                   </a>
                   .
                 </p>
                 {consentError && (
-                  <p role="alert" style={{ margin: "6px 0 0 25px", fontSize: 12.5, fontWeight: 600, color: "#A8452F" }}>
+                  <p className="errmsg dtg-inquiry-policy" role="alert" id="dtg-consent-error">
                     {INQUIRY_CONSENT_REQUIRED_MSG}
                   </p>
                 )}
               </div>
 
-              <div style={{ display: "flex", gap: 16, alignItems: "center", marginTop: 22, flexWrap: "wrap" }}>
-                <button type="submit" disabled={sending} className="btn-terra" style={{ flex: "none", background: "#A8452F", color: "#F3EEE1", border: "none", cursor: sending ? "wait" : "pointer", opacity: sending ? 0.7 : 1, fontFamily: "var(--font-sans)", fontSize: 15, fontWeight: 700, padding: "15px 34px", borderRadius: 8, transition: "background .15s, transform .15s", boxShadow: "0 12px 26px rgba(168,69,47,.26)" }}>{sending ? "Sending..." : "Send Inquiry"}</button>
-                <span className="form-help" style={{ fontSize: 12, lineHeight: 1.5, color: "#6E6752", maxWidth: 240 }}>We record your inquiry for our BD team and open WhatsApp with your details prefilled.</span>
+              <div className="dtg-inquiry-actions">
+                <button type="submit" disabled={sending} className="btn-terra">{sending ? "Sending..." : "Send Inquiry"}</button>
+                <span className="form-help">We record your inquiry for our BD team and open WhatsApp with your details prefilled.</span>
               </div>
             </form>
           ) : (
-            <div style={{ textAlign: "center", padding: "22px 10px 14px" }}>
-              <span className="as" style={{ width: 62, height: 62, position: "relative", display: "inline-block", marginBottom: 20 }}>
-                <span style={{ position: "absolute", inset: 0, border: "1.6px solid #4A5A32", transform: "rotate(45deg)", display: "block" }} />
-                <span style={{ position: "absolute", inset: 14, border: "1.6px solid #4A5A32", transform: "rotate(45deg)", display: "block" }} />
-                <svg width="20" height="20" fill="none" stroke="#4A5A32" strokeWidth="2.4" style={{ position: "absolute", left: 21, top: 21 }}><path d="m3 10 4 4 8-9" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              </span>
+            <div className="dtg-inquiry-success" role="status">
+              <FeatureIcon name="check" />
               {/* Two honest variants: "received" only when /api/inquiry confirmed
                   the row; otherwise WhatsApp is still the only path, say so. */}
-              <div style={{ fontFamily: "var(--font-display)", fontWeight: 500, fontSize: 28, color: "#20301F", marginBottom: 10 }}>{saved ? "Inquiry received." : "Almost there. Send us your message."}</div>
-              <p style={{ margin: "0 auto 24px", fontSize: 14.5, lineHeight: 1.65, color: "#6E6752", maxWidth: 420 }}>
+              <h3>{saved ? "Inquiry received." : "Almost there. Send us your message."}</h3>
+              <p>
                 {saved
                   ? "Your inquiry is recorded with our Business Development team. We also opened WhatsApp with the same details prefilled; sending that message is the fastest way to begin the conversation."
                   : "We opened WhatsApp with your details prefilled. Send that message to begin the conversation. If WhatsApp did not open, tap below."}
               </p>
-              <a href={link} target="_blank" rel="noopener noreferrer" className="wa-btn" style={{ display: "inline-flex", alignItems: "center", gap: 9, background: "#4A5A32", color: "#F3EEE1", textDecoration: "none", fontSize: 13.5, fontWeight: 700, padding: "11px 22px", borderRadius: 8, transition: "background .15s, transform .15s" }}>
-                <svg width="17" height="17" fill="none" stroke="#F3EEE1" strokeWidth="1.7"><path d="M8.5 2.5a6 6 0 0 0-5.1 9.1L2.5 15l3.4-.9A6 6 0 1 0 8.5 2.5Z" strokeLinejoin="round" /></svg>
+              <a href={link} target="_blank" rel="noopener noreferrer" className="wa-btn">
                 Open WhatsApp
               </a>
-              <div style={{ marginTop: 20 }}>
-                <button type="button" onClick={reset} style={{ background: "none", border: "none", cursor: "pointer", fontFamily: "var(--font-sans)", fontSize: 12.5, fontWeight: 600, color: "#6E6752", textDecoration: "underline", padding: 4 }}>Start another inquiry</button>
-              </div>
+              <button className="corp-button corp-button-light" type="button" onClick={reset}>Start another inquiry</button>
             </div>
           )}
         </div>
-        <p style={{ margin: "22px auto 0", fontSize: 12.5, lineHeight: 1.55, color: "#9FB0A2", maxWidth: 520, textAlign: "center" }}>Employer inquiries reach our Business Development team directly. Looking for work abroad? Applications are handled at Perantau Global, our candidate platform.</p>
       </div>
     </section>
   );
