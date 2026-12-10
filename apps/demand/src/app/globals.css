@@ -3201,6 +3201,16 @@ html:lang(ar) .gcc-ar-page .gcc-ar-section p:not(.gcc-ar-label) {
   line-height:1.8;
 }
 
+@media (min-width:1181px) {
+  .corp .corp-nav { padding-inline:clamp(24px,3.5vw,56px); }
+  .corp .corp-nav-links { min-width:0; margin-inline-start:auto; }
+  .corp .corp-nav-links > a {
+    min-width:0;
+    white-space:normal;
+    text-align:center;
+    overflow-wrap:anywhere;
+  }
+}
 @media (max-width:1380px) and (min-width:1181px) {
   .corp .corp-nav-links { gap:12px; }
   .corp .corp-nav a.corp-nav-talent { display:none; }
