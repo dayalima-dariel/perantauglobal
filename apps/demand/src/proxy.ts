@@ -4,11 +4,9 @@ import { isLocale } from "@/lib/locales";
 
 const NON_PAGE_PREFIXES = ["/api", "/_next", "/images", "/fonts"];
 const NON_PAGE_FILES = ["/favicon.ico", "/robots.txt", "/sitemap.xml"];
-const REMOVED_SAMPLE_ARTICLE_SLUGS = new Set([
+const LEGACY_CANDIDATE_ARTICLE_SLUGS = new Set([
   "memahami-langkah-awal-menuju-karier-global",
   "memulai-karier-global-dengan-persiapan-yang-tepat",
-  "mengapa-employer-global-membutuhkan-partner-talenta",
-  "belajar-dari-cerita-perantau-global",
 ]);
 
 export function proxy(request: NextRequest) {
@@ -24,13 +22,23 @@ export function proxy(request: NextRequest) {
   const isArticlePath = isLocale(firstSegment)
     ? pathname.split("/")[2] === "articles"
     : pathname.split("/")[1] === "articles";
-  if (isArticlePath && articleSlug && REMOVED_SAMPLE_ARTICLE_SLUGS.has(articleSlug)) {
-    const destination = request.nextUrl.clone();
-    destination.pathname = `/${locale}/articles`;
-    return NextResponse.redirect(destination, 308);
-  }
-
   if (isArticlePath && articleSlug && pathname.split("/").filter(Boolean).length === (isLocale(firstSegment) ? 3 : 2)) {
+    let legacyTarget: string | undefined;
+    if (LEGACY_CANDIDATE_ARTICLE_SLUGS.has(articleSlug)) {
+      const candidateLocale = isLocale(firstSegment) ? firstSegment : "id";
+      legacyTarget = `/${candidateLocale}/for-candidates`;
+    } else if (articleSlug === "mengapa-employer-global-membutuhkan-partner-talenta") {
+      const paths = getPublishedArticlePaths("recruitment-partner-evaluation");
+      legacyTarget = paths[locale] ?? paths.en;
+    } else if (articleSlug === "belajar-dari-cerita-perantau-global") {
+      legacyTarget = `/${locale}/articles`;
+    }
+    if (legacyTarget) {
+      const destination = request.nextUrl.clone();
+      destination.pathname = legacyTarget;
+      return NextResponse.redirect(destination, 308);
+    }
+
     const article = getArticle(articleSlug, locale)
       ?? getArticle(articleSlug, "en")
       ?? getArticle(articleSlug, "id")

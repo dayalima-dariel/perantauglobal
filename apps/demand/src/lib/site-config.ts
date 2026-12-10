@@ -6,7 +6,7 @@
 // the WhatsApp deep link. Values marked PENDING must not be shown as final.
 
 export const SITE = {
-  domain: "dayatalentaglobal.com",
+  domain: "www.dayatalentaglobal.com",
   legalName: "PT Daya Talenta Global",
   brandName: "Daya Talenta Global",
   tagline:
