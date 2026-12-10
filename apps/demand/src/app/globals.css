@@ -2785,7 +2785,6 @@ header#top > .anim.af.abg { display:none !important; }
 header#top .hero-in { padding-top:clamp(130px,16vw,182px) !important; }
 header#top .hero-h1 { text-shadow:0 2px 28px rgba(74,8,13,.38) !important; }
 header#top .hero-lede { color:rgba(255,250,244,.86) !important; }
-header#top .btn-ghost { background:rgba(85,12,18,.38) !important; }
 .gcc-ar-hero { background:#74151b !important; }
 .gcc-ar-hero > img:first-child,
 .gcc-ar-hero .gcc-ar-hero-overlay { display:none !important; }
@@ -3277,7 +3276,7 @@ html:lang(ar) .gcc-ar-page .gcc-ar-section p:not(.gcc-ar-label) {
   --dtg-action-soft:#f9eaea;
   --dtg-action-focus:#ffc629;
 }
-:is(.corp-button:not(.corp-button-light),.corp-nav-cta,.corp-mobile-menu-cta,.corp-home-candidate-cta,.corp-partnership-banner>a,.btn-terra,.navcta,.mmenu-cta,.gcc-ar-primary,.stickycta>a:last-child,
+:is(.corp-button:not(.corp-button-light),.corp-nav-cta,.corp-mobile-menu-cta,.corp-home-candidate-cta,.corp-partnership-banner>a,.btn-terra,.navcta,.mmenu-cta,.gcc-ar-primary,.market-contact>a,.eu-contact>a,.stickycta>a:last-child,
     .corp-button-light,.corp-nav-talent,.corp-text-link,.corp-resource-link,.corp-insights-cta,.corp-market-cta,.corp-home-article-cta,.corp-footer-perantau,.corp-candidate-strip>a,.dtg-read-more,.dtg-sidebar-cta>a,.btn-ghost,.wa-btn,.gcc-ar-secondary,.gcc-ar-card-body>a,.gcc-page :where(#sectors) .cta,.stickycta>a:first-child) {
   display:inline-flex;
   justify-content:center;
@@ -3301,7 +3300,7 @@ html:lang(ar) .gcc-ar-page .gcc-ar-section p:not(.gcc-ar-label) {
   transform:none !important;
   transition:background-color .18s ease,color .18s ease,border-color .18s ease !important;
 }
-:is(.corp-button:not(.corp-button-light),.corp-nav-cta,.corp-mobile-menu-cta,.corp-home-candidate-cta,.corp-partnership-banner>a,.btn-terra,.navcta,.mmenu-cta,.gcc-ar-primary,.stickycta>a:last-child) {
+:is(.corp-button:not(.corp-button-light),.corp-nav-cta,.corp-mobile-menu-cta,.corp-home-candidate-cta,.corp-partnership-banner>a,.btn-terra,.navcta,.mmenu-cta,.gcc-ar-primary,.market-contact>a,.eu-contact>a,.stickycta>a:last-child) {
   --dtg-action-bg:var(--dtg-action-red);
   --dtg-action-border:var(--dtg-action-red);
   --dtg-action-text:#fff;
@@ -3311,24 +3310,24 @@ html:lang(ar) .gcc-ar-page .gcc-ar-section p:not(.gcc-ar-label) {
   --dtg-action-border:var(--dtg-action-red);
   --dtg-action-text:var(--dtg-action-red-deep);
 }
-:is(.corp-button:not(.corp-button-light),.corp-nav-cta,.corp-mobile-menu-cta,.corp-home-candidate-cta,.corp-partnership-banner>a,.btn-terra,.navcta,.mmenu-cta,.gcc-ar-primary,.stickycta>a:last-child):hover {
+:is(.corp-button:not(.corp-button-light),.corp-nav-cta,.corp-mobile-menu-cta,.corp-home-candidate-cta,.corp-partnership-banner>a,.btn-terra,.navcta,.mmenu-cta,.gcc-ar-primary,.market-contact>a,.eu-contact>a,.stickycta>a:last-child):hover {
   --dtg-action-bg:var(--dtg-action-red-deep);
   --dtg-action-border:var(--dtg-action-red-deep);
 }
 :is(.corp-button-light,.corp-nav-talent,.corp-text-link,.corp-resource-link,.corp-insights-cta,.corp-market-cta,.corp-home-article-cta,.corp-footer-perantau,.corp-candidate-strip>a,.dtg-read-more,.dtg-sidebar-cta>a,.btn-ghost,.wa-btn,.gcc-ar-secondary,.gcc-ar-card-body>a,.gcc-page :where(#sectors) .cta,.stickycta>a:first-child):hover {
   --dtg-action-bg:var(--dtg-action-soft);
 }
-:is(.corp-button:not(.corp-button-light),.corp-nav-cta,.corp-mobile-menu-cta,.corp-home-candidate-cta,.corp-partnership-banner>a,.btn-terra,.navcta,.mmenu-cta,.gcc-ar-primary,.stickycta>a:last-child,
+:is(.corp-button:not(.corp-button-light),.corp-nav-cta,.corp-mobile-menu-cta,.corp-home-candidate-cta,.corp-partnership-banner>a,.btn-terra,.navcta,.mmenu-cta,.gcc-ar-primary,.market-contact>a,.eu-contact>a,.stickycta>a:last-child,
     .corp-button-light,.corp-nav-talent,.corp-text-link,.corp-resource-link,.corp-insights-cta,.corp-market-cta,.corp-home-article-cta,.corp-footer-perantau,.corp-candidate-strip>a,.dtg-read-more,.dtg-sidebar-cta>a,.btn-ghost,.wa-btn,.gcc-ar-secondary,.gcc-ar-card-body>a,.gcc-page :where(#sectors) .cta,.stickycta>a:first-child):focus-visible,
 .corp-regions .region-card:focus-visible .corp-market-cta {
   outline:2px solid var(--dtg-action-focus);
   outline-offset:3px;
 }
-:is(.corp-hero,.corp-home-employer-panel) .corp-button,
+.corp :is(.corp-hero,.corp-home-employer-panel) .corp-button,
 .gcc-ar-contact .gcc-ar-primary {
   --dtg-action-border:#fff;
 }
-:is(.corp-hero,.corp-home-employer-panel) .corp-button:hover,
+.corp :is(.corp-hero,.corp-home-employer-panel) .corp-button:hover,
 .gcc-ar-contact .gcc-ar-primary:hover {
   --dtg-action-border:#fff;
 }
@@ -3357,7 +3356,7 @@ html:lang(ar) .gcc-ar-page .gcc-ar-section p:not(.gcc-ar-label) {
   }
 }
 @media (prefers-reduced-motion:reduce) {
-  :is(.corp-button:not(.corp-button-light),.corp-nav-cta,.corp-mobile-menu-cta,.corp-home-candidate-cta,.corp-partnership-banner>a,.btn-terra,.navcta,.mmenu-cta,.gcc-ar-primary,.stickycta>a:last-child,
+  :is(.corp-button:not(.corp-button-light),.corp-nav-cta,.corp-mobile-menu-cta,.corp-home-candidate-cta,.corp-partnership-banner>a,.btn-terra,.navcta,.mmenu-cta,.gcc-ar-primary,.market-contact>a,.eu-contact>a,.stickycta>a:last-child,
     .corp-button-light,.corp-nav-talent,.corp-text-link,.corp-resource-link,.corp-insights-cta,.corp-market-cta,.corp-home-article-cta,.corp-footer-perantau,.corp-candidate-strip>a,.dtg-read-more,.dtg-sidebar-cta>a,.btn-ghost,.wa-btn,.gcc-ar-secondary,.gcc-ar-card-body>a,.gcc-page :where(#sectors) .cta,.stickycta>a:first-child) { transition:none !important; }
   .corp .corp-home-insight-list article { transition:none; }
 }
