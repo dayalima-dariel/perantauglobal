@@ -2772,7 +2772,6 @@ textarea::placeholder {
 header#top .hero-in { padding-top:clamp(130px,16vw,182px) !important; }
 header#top .hero-h1 { text-shadow:0 2px 28px rgba(74,8,13,.38) !important; }
 header#top .hero-lede { color:rgba(255,250,244,.86) !important; }
-.gcc-ar-hero h1 em { color:#ffd6a1 !important; }
 .legal-page-hero { text-align:center; }
 .legal-globe-copy { position:relative; z-index:1; }
 .legal-globe-copy > div { justify-content:center !important; }
@@ -3503,4 +3502,47 @@ html:lang(ar) .dtg-cta-panel .dtg-cta-label {
   .dtg-inquiry .contact-audience-choice,.dtg-inquiry .dtg-inquiry-form :is(.g-form,.g-form2) { grid-template-columns:minmax(0,1fr); }
   .dtg-inquiry-actions { flex-direction:column; align-items:stretch; }
   .dtg-inquiry-actions .form-help { flex:auto; }
+}
+
+
+/* Each market uses its own palette on the shared action and banner layouts. */
+.gcc-page {
+  --dtg-action-red:var(--market-cta,#a8452f);
+  --dtg-action-red-deep:var(--market-action-deep,#743020);
+  --dtg-action-soft:var(--market-action-soft,#f8eae1);
+  --market-banner-bg:var(--market-deep,#20301f);
+  --market-banner-accent:#4a5a32;
+  --market-banner-label:#e1c583;
+}
+.market-europe {
+  --market-action-deep:#204d70;
+  --market-action-soft:#e6eef3;
+  --market-banner-accent:#2f6690;
+  --market-banner-label:#c7deed;
+}
+.market-japan {
+  --market-action-deep:#802526;
+  --market-action-soft:#f8e9e3;
+  --market-banner-accent:#793638;
+  --market-banner-label:#f1cec1;
+}
+.gcc-page .dtg-cta-frame { background:var(--market-paper,#f5f1e6); }
+.gcc-page .dtg-cta-panel {
+  background:radial-gradient(ellipse at 18% 8%,var(--market-banner-accent),transparent 75%),var(--market-banner-bg);
+}
+.gcc-page .dtg-cta-panel .dtg-cta-label { color:var(--market-banner-label); }
+.gcc-page .dtg-cta-panel > p:not(.dtg-cta-label) { color:#f5f1eb; }
+.gcc-page .dtg-cta-panel .corp-button-light { --dtg-action-border:transparent; }
+.gcc-page :is(.hero-cta .btn-ghost,.gcc-ar-hero .gcc-ar-secondary) {
+  --dtg-action-bg:var(--market-banner-bg);
+  --dtg-action-border:var(--market-banner-label);
+  --dtg-action-text:#fff;
+}
+.gcc-page :is(.hero-cta .btn-ghost,.gcc-ar-hero .gcc-ar-secondary):hover {
+  --dtg-action-bg:var(--market-banner-accent);
+}
+.gcc-page :is(.medallion,.gcc-ar-card-body) .corp-feature-icon {
+  background:var(--dtg-action-soft);
+  border-color:var(--market-border,#dbcdb1);
+  color:var(--dtg-action-red-deep);
 }
