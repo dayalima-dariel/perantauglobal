@@ -70,6 +70,22 @@
    Palette: earthy olive + antique gold + terracotta CTA.
    Ground-up: shares nothing with the Perantau Global candidate site.
    ============================================================ */
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("/fonts/noto-sans-arabic/arabic-variable.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1,
+    U+08E3-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+html:lang(ar) {
+  --font-sans: "Noto Sans Arabic", "T-Star Pro", Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: var(--font-sans);
+}
+
 @theme inline {
   --font-sans: "T-Star Pro", Arial, sans-serif;
   --font-display: "T-Star Pro", Arial, sans-serif;
@@ -633,10 +649,10 @@ textarea::placeholder {
 .lbl {
   display: block;
   font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  color: #8a857a;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  color: #59554c;
   margin-bottom: 7px;
   text-align: left;
 }
@@ -1208,9 +1224,6 @@ textarea::placeholder {
   /* --- typography floor: nothing readable under 14px --- */
   body {
     font-size: 15px;
-  }
-  .lbl {
-    font-size: 11px !important;
   }
   .errmsg {
     font-size: 12px !important;
@@ -2009,7 +2022,7 @@ textarea::placeholder {
 .gcc-ar-trust-grid { display:grid; grid-template-columns:repeat(4,1fr); }
 .gcc-ar-trust-grid>div { min-height:104px; padding:24px; border-inline-start:1px solid rgba(216,185,120,.15); display:flex; flex-direction:column; justify-content:center; gap:7px; }
 .gcc-ar-trust-grid>div:first-child { border-inline-start:0; }
-.gcc-ar-trust-grid b { font-size:14px; }.gcc-ar-trust-grid small { color:#aebda5; font:10px var(--font-mono),Arial,sans-serif; letter-spacing:.04em; }
+.gcc-ar-trust-grid b { font-size:14px; }.gcc-ar-trust-grid small { color:#aebda5; font:12px var(--font-mono); letter-spacing:.04em; }
 .gcc-ar-section { padding:100px 0; }.gcc-ar-paper { background:var(--gcc-paper); }.gcc-ar-offwhite { background:#fbfaf6; }
 .gcc-ar-label { display:flex; align-items:center; gap:9px; margin-bottom:16px; }.gcc-ar-label span { display:block; width:7px; height:7px; background:var(--gcc-gold); transform:rotate(45deg); }
 .gcc-ar-two-column,.gcc-ar-faq-layout { display:grid; grid-template-columns:.9fr 1.1fr; gap:90px; align-items:start; }
@@ -3107,4 +3120,117 @@ header#top .btn-ghost { background:rgba(85,12,18,.38) !important; }
   .corp-home-candidate-banner .corp-feature-icon { width:40px; height:40px; }
   .corp-home-candidate-banner .corp-feature-icon svg { width:21px; height:21px; }
   .corp .corp-home-candidate-cta { grid-column:1/-1; justify-self:stretch; }
+}
+
+/* Reading sizes shared across corporate, market, and editorial pages. */
+.corp .corp-nav-links > a,
+.corp .corp-markets-trigger,
+.corp .corp-nav-dropdown-menu a {
+  font-size:13px;
+  line-height:1.3;
+  letter-spacing:.02em;
+}
+.corp .corp-nav-cta,.corp .corp-nav-talent,
+.corp .corp-resource-link,.corp .corp-candidate-strip a,.corp .corp-insights-cta,
+.corp .corp-footer-perantau,.corp .corp-home-insight-body > b a {
+  font-size:14px;
+}
+.corp .corp-hero .corp-button,.corp .corp-hero .corp-text-link { font-size:15px; }
+.corp .corp-footer-links a,.corp .corp-footer address,.corp .corp-footer-main > p { font-size:14px; line-height:1.55; }
+.corp .corp-footer-contact a,.corp .corp-footer-bottom p { font-size:13px; }
+.corp .corp-footer a { overflow-wrap:anywhere; }
+
+.corp .corp-resource-grid h2 > a {
+  display:inline;
+  margin:0;
+  padding:0;
+  font:inherit;
+  color:inherit;
+  letter-spacing:inherit;
+}
+.corp .corp-resource-grid h2 > a:is(:hover,:focus-visible) {
+  text-decoration:underline;
+  text-underline-offset:.15em;
+}
+.corp .corp-resource-grid .corp-resource-card-top small { font-size:12px; line-height:1.45; }
+.corp .corp-resource-card-top { gap:12px; }
+
+:is(.corp-service-cards,.corp-resource-grid,.corp-contact-info,.corp-logo-grid,.corp-values,
+    .corp-process-steps,.corp-talent-intro,.corp-story,.corp-inner-hero,.corp-hero,
+    .corp-contact-faq,.corp-candidate-strip,.gcc-page section,.gcc-ar-section) p:not(.corp-kicker,.gcc-ar-label,.lbl) {
+  font-size:clamp(15px,1.3vw,16px);
+  line-height:1.65;
+}
+.corp .corp-contact-info a { font-size:14px; }
+.corp .corp-contact-info small,.corp .corp-talent-hero > span { font-size:13px; line-height:1.55; }
+.gcc-ar-page .gcc-ar-trust-grid small {
+  font-size:12px;
+  line-height:1.5;
+  letter-spacing:normal;
+}
+.gcc-ar-trust-grid small,.hero-trust .g-trust div { overflow-wrap:anywhere; }
+
+.corp .corp-home-insight-body > :is(time,small),
+.corp .dtg-article-card :is(.dtg-article-date,.dtg-article-category,.dtg-article-authority) {
+  font-size:12px;
+  line-height:1.5;
+  letter-spacing:.025em;
+}
+.corp .dtg-article-card :is(.dtg-article-cta,.dtg-article-read) { font-size:14px; }
+.corp .corp-home-insight-body > p {
+  font-size:17px;
+  line-height:1.4;
+}
+.corp .dtg-post-body :is(p,li),.corp .dtg-post-faq p {
+  font-size:17px;
+  line-height:1.7;
+}
+
+/* The Arabic font is subsetted so Latin text still resolves to T-Star Pro. */
+html:lang(ar) body :is(.corp,.gcc-page,.gcc-ar-page,.legal-shell) :is(h1,h2,h3,h4) {
+  letter-spacing:normal;
+  line-height:1.28;
+}
+html:lang(ar) body :is(.corp-kicker,.gcc-ar-label,.gcc-ar-kicker,.lbl,.dtg-article-category,
+    .dtg-article-date,.corp-home-insight-body time,.corp-home-insight-body small) {
+  letter-spacing:normal;
+}
+html:lang(ar) .corp .dtg-post-body :is(p,li),
+html:lang(ar) .corp .dtg-post-faq p,
+html:lang(ar) .gcc-ar-page .gcc-ar-section p:not(.gcc-ar-label) {
+  line-height:1.8;
+}
+
+@media (max-width:1380px) and (min-width:1181px) {
+  .corp .corp-nav-links { gap:12px; }
+  .corp .corp-nav a.corp-nav-talent { display:none; }
+}
+@media (max-width:1180px) {
+  .corp .corp-nav { min-height:70px; }
+  .corp .corp-nav-links,.corp .corp-nav a:is(.corp-nav-talent,.corp-nav-cta) { display:none; }
+  .corp .corp-mobile-nav { display:block; }
+  .corp .corp-nav-actions { margin-inline-start:auto; gap:8px; }
+}
+@media (max-width:800px) {
+  :is(.corp-service-cards,.corp-resource-grid,.corp-contact-info,.corp-logo-grid,.corp-values,
+      .corp-process-steps,.corp-talent-intro,.corp-story,.corp-inner-hero,.corp-hero,
+      .corp-contact-faq,.corp-candidate-strip,.gcc-page section,.gcc-ar-section) p:not(.corp-kicker,.gcc-ar-label,.lbl),
+  .corp .corp-footer-main > p {
+    font-size:15px !important;
+    line-height:1.65 !important;
+  }
+  .corp .dtg-article-card :is(.dtg-article-date,.dtg-article-category,.dtg-article-authority) {
+    font-size:12px !important;
+    line-height:1.5 !important;
+  }
+  .corp .corp-home-insight-body > p,
+  .corp .dtg-post-body :is(p,li),.corp .dtg-post-faq p {
+    font-size:16px !important;
+    line-height:1.7 !important;
+  }
+  html:lang(ar) .corp .dtg-post-body :is(p,li),
+  html:lang(ar) .corp .dtg-post-faq p,
+  html:lang(ar) .gcc-ar-page .gcc-ar-section p:not(.gcc-ar-label) {
+    line-height:1.8 !important;
+  }
 }
