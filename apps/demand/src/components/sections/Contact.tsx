@@ -159,7 +159,7 @@ export function Contact() {
               <div className="dtg-inquiry-form-heading"><h3>Hiring details</h3><p>Fields marked with * are required.</p></div>
               {/* Honeypot: visually hidden, out of the tab order. Humans never
                   see or fill it; bots that do get a fake success server-side. */}
-              <div aria-hidden="true" style={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden" }}>
+              <div aria-hidden="true" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)" }}>
                 <label htmlFor="f-website">Website</label>
                 <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
               </div>
