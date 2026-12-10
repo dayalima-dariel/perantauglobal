@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { FeatureIcon } from "@/components/corporate/FeatureIcon";
 import { CorporateCtaBanner } from "@/components/corporate/CorporateCtaBanner";
 import { Nav } from "@/components/sections/Nav";
 import { SITE } from "@/lib/site-config";
@@ -50,21 +51,21 @@ const sectors = [
     title: "الرعاية الصحية",
     text: "تبدأ المستشفيات التي تبحث عن ممرضات إندونيسيات بتحديد القسم والمهام ومتطلبات الخبرة والترخيص قبل مناقشة المرشحات المناسبات.",
     roles: ["ممرضات وممرضون مسجّلون", "مقدمو رعاية ومساعدو تمريض", "كوادر صحية مساندة"],
-    image: "/images/sector-healthcare.jpg",
+    icon: "healthcare" as const, image: "/images/sector-healthcare.jpg",
     alt: "ممرضة إندونيسية تراجع ملف مريض في مستشفى حديث",
   },
   {
     title: "الضيافة والمقاهي",
     text: "يساعد تحديد الخبرة المطلوبة والورديات ومعايير الخدمة المقاهي السعودية على تقييم باريستا إندونيسي مناسب لبيئة العمل لديها.",
     roles: ["باريستا إندونيسيون", "خدمة الأغذية والمشروبات", "فرق التدبير الفندقي"],
-    image: "/images/sector-hospitality.jpg",
+    icon: "hospitality" as const, image: "/images/sector-hospitality.jpg",
     alt: "باريستا إندونيسي يحضّر القهوة في مقهى فندقي",
   },
   {
     title: "التصنيع",
     text: "تُراجع احتياجات المنشآت الصناعية بحسب مهام الإنتاج، والخبرة المطلوبة، ومعايير السلامة في موقع العمل.",
     roles: ["مشغلو الإنتاج", "الدعم الفني", "الجودة والصيانة"],
-    image: "/images/sector-manufacturing-v2.png",
+    icon: "industry" as const, image: "/images/sector-manufacturing-v2.png",
     alt: "محترفون إندونيسيون في التصنيع يتعاونون على خط إنتاج حديث",
   },
 ];
@@ -181,7 +182,7 @@ export default function SaudiGccArabicPage() {
               {sectors.map((sector) => (
                 <article className="gcc-ar-sector-card" key={sector.title}>
                   <div className="gcc-ar-image"><Image src={sector.image} alt={sector.alt} fill sizes="(max-width: 800px) 100vw, 50vw" style={{ objectFit: "cover" }} /></div>
-                  <div className="gcc-ar-card-body">
+                  <div className="gcc-ar-card-body"><FeatureIcon name={sector.icon} />
                     <h3>{sector.title}</h3>
                     <p>{sector.text}</p>
                     <ul>{sector.roles.map((role) => <li key={role}>{role}</li>)}</ul>

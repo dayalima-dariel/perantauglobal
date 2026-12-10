@@ -1,3 +1,4 @@
+import { FeatureIcon } from "@/components/corporate/FeatureIcon";
 import Image from "next/image";
 import { CREDENTIALS } from "@/lib/site-config";
 
@@ -96,24 +97,24 @@ export function Hero({ market = "gcc" }: { market?: keyof typeof COPY }) {
       <div className="anim af hero-trust" style={{ position: "relative", zIndex: 10, marginTop: 38, borderTop: "1px solid rgba(216,185,120,.2)", background: "rgba(16,27,16,.66)", backdropFilter: "blur(3px)", animationDelay: ".95s" }}>
         {market === "gcc" ? <div className="g-trust" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
           <div style={{ padding: "26px 30px", display: "flex", alignItems: "center", gap: 14 }}>
-            <svg width="26" height="26" fill="none" stroke="#B28A48" strokeWidth="1.5" style={{ display: "block", flex: "none" }}><path d="M13 3 21 6v5.4c0 5-3.6 8.6-8 10-4.4-1.4-8-5-8-10V6Z" /><path d="m9.4 12.6 2.6 2.6 4.8-5.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <FeatureIcon name="trust" />
             <div><div style={{ fontSize: 13.5, fontWeight: 700, color: "#F3EEE1" }}>Saudi MOFA Approved</div><div style={{ fontFamily: "var(--font-mono)", fontSize: 12, lineHeight: 1.5, letterSpacing: ".035em", color: "#B8C4AA", marginTop: 3 }}>REG. NO. {CREDENTIALS.mofaApprovalDisplay}</div></div>
           </div>
           <div style={{ padding: "26px 30px", display: "flex", alignItems: "center", gap: 14, borderLeft: "1px solid rgba(216,185,120,.14)" }}>
-            <svg width="26" height="26" fill="none" stroke="#B28A48" strokeWidth="1.5" style={{ display: "block", flex: "none" }}><path d="M7 3.5h7.6L19 8v14.5H7Z" /><path d="M14.6 3.5v4.4H19" /><path d="M10 13h6M10 16.5h6" strokeLinecap="round" /></svg>
+            <FeatureIcon name="document" />
             <div><div style={{ fontSize: 13.5, fontWeight: 700, color: "#F3EEE1" }}>Licensed P3MI</div><div style={{ fontFamily: "var(--font-mono)", fontSize: 12, lineHeight: 1.5, letterSpacing: ".035em", color: "#B8C4AA", marginTop: 3 }}>NO. {CREDENTIALS.p3miLicenseNo}</div></div>
           </div>
           <div style={{ padding: "26px 30px", display: "flex", alignItems: "center", gap: 14, borderLeft: "1px solid rgba(216,185,120,.14)" }}>
-            <svg width="26" height="26" fill="none" stroke="#B28A48" strokeWidth="1.5" style={{ display: "block", flex: "none" }}><path d="M4 22h18" strokeLinecap="round" /><path d="M6 22V10.5h5.5V22" /><path d="M14.5 22V5.5H20V22" /></svg>
+            <FeatureIcon name="chart" />
             <div><div style={{ fontSize: 13.5, fontWeight: 700, color: "#F3EEE1" }}>Dayalima Group</div><div style={{ fontFamily: "var(--font-mono)", fontSize: 12, lineHeight: 1.5, letterSpacing: ".035em", color: "#B8C4AA", marginTop: 3 }}>26+ YEARS IN HUMAN CAPITAL</div></div>
           </div>
           <div style={{ padding: "26px 30px", display: "flex", alignItems: "center", gap: 14, borderLeft: "1px solid rgba(216,185,120,.14)" }}>
-            <svg width="26" height="26" fill="none" stroke="#B28A48" strokeWidth="1.5" style={{ display: "block", flex: "none" }}><circle cx="13" cy="13" r="9.5" /><path d="M3.5 13h19" /><ellipse cx="13" cy="13" rx="4.2" ry="9.5" /></svg>
+            <FeatureIcon name="globe" />
             <div><div style={{ fontSize: 13.5, fontWeight: 700, color: "#F3EEE1" }}>Protected for 6 months</div><div style={{ fontFamily: "var(--font-mono)", fontSize: 12, lineHeight: 1.5, letterSpacing: ".035em", color: "#B8C4AA", marginTop: 3 }}>WRITTEN PROTECTION AFTER JOINING</div></div>
           </div>
         </div> : <div className="g-trust" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
           {MARKET_TRUST[market].map(([title, note], index) => <div key={title} style={{ padding: "26px 30px", display: "flex", alignItems: "center", gap: 14, borderLeft: index ? "1px solid rgba(216,185,120,.14)" : undefined }}>
-            <svg width="26" height="26" fill="none" stroke="#B28A48" strokeWidth="1.5" style={{ display: "block", flex: "none" }}><circle cx="13" cy="13" r="9.5" /><path d="M13 7v12M7 13h12" strokeLinecap="round" /></svg>
+            <FeatureIcon name="support" />
             <div><div style={{ fontSize: 13.5, fontWeight: 700, color: "#F3EEE1" }}>{title}</div><div style={{ fontFamily: "var(--font-mono)", fontSize: 12, lineHeight: 1.5, letterSpacing: ".035em", color: "#B8C4AA", marginTop: 3 }}>{note}</div></div>
           </div>)}
         </div>}
