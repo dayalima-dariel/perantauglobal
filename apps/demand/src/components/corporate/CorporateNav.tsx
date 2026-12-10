@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { CorporateMobileMenu } from "./CorporateMobileMenu";
+import { CorporateMarketsMenu } from "./CorporateMarketsMenu";
 import type { Locale } from "@/lib/locales";
 import { waLink } from "@/lib/site-config";
 
@@ -14,14 +15,7 @@ export function CorporateNav({ articlePaths }: { articlePaths?: Partial<Record<L
           <Link href="/about">About Us</Link>
           <Link href="/services">Workforce solutions</Link>
           <Link href="/resources">Employer resources</Link>
-          <details className="corp-nav-dropdown">
-            <summary>Markets</summary>
-            <div className="corp-nav-dropdown-menu">
-              <Link href="/saudi-gcc">Saudi Arabia &amp; GCC</Link>
-              <Link href="/europe">Europe</Link>
-              <Link href="/japan">Japan</Link>
-            </div>
-          </details>
+          <CorporateMarketsMenu />
           <Link href="/articles">Articles</Link>
           <Link href="/contact">Contact</Link>
         </div>
