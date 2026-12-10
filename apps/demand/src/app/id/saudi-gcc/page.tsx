@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { CorporateCtaBanner } from "@/components/corporate/CorporateCtaBanner";
 import { Nav } from "@/components/sections/Nav";
 import { SITE } from "@/lib/site-config";
 
@@ -146,7 +147,7 @@ export default function SaudiGccIndonesianPage() {
 
         <section id="faq" className="gcc-ar-section gcc-ar-paper"><div className="gcc-ar-shell gcc-ar-faq-layout"><div><SectionLabel>PERTANYAAN MARKET</SectionLabel><h2>Jawaban jelas sebelum langkah berikutnya.</h2></div><div>{faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
 
-        <section id="contact" className="gcc-ar-contact"><div className="gcc-ar-shell"><SectionLabel>MULAI PERCAKAPAN</SectionLabel><h2>Sampaikan kebutuhan tenaga kerja Anda.</h2><p>Sertakan peran, jumlah kebutuhan, konteks tempat kerja, dan target waktu. Tim DTG akan menghubungi Anda untuk membahas langkah yang sesuai.</p><a className="gcc-ar-primary" href="https://wa.me/6285110555561?text=Halo%20DTG%2C%20saya%20ingin%20mendiskusikan%20kebutuhan%20tenaga%20kerja%20untuk%20Saudi%20Arabia%20dan%20GCC." target="_blank" rel="noreferrer">Hubungi lewat WhatsApp</a></div></section>
+        <CorporateCtaBanner id="contact" label="KEBUTUHAN REKRUTMEN" title="Posisi apa yang perlu Anda isi?" description="Sampaikan posisi, jumlah tenaga kerja, dan target tanggal mulai." href="https://wa.me/6285110555561?text=Halo%20DTG%2C%20saya%20ingin%20mendiskusikan%20kebutuhan%20tenaga%20kerja%20untuk%20Saudi%20Arabia%20dan%20GCC." cta="Hubungi lewat WhatsApp" />
       </main>
       <footer className="gcc-ar-footer"><div className="gcc-ar-shell">DTG · Mitra talenta Indonesia · Bagian dari Dayalima Group</div></footer>
     </div>

@@ -1,3 +1,6 @@
+import { headers } from "next/headers";
+import { CorporateCtaBanner } from "@/components/corporate/CorporateCtaBanner";
+import { isLocale, localizedPath } from "@/lib/locales";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { LogoMark } from "@/components/LogoMark";
@@ -19,7 +22,7 @@ import { Footer } from "@/components/sections/Footer";
 const HERO_TEXTURE =
   "radial-gradient(900px 440px at 50% -20%,rgba(177,31,43,.2),transparent 60%),repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0,rgba(255,255,255,.035) 1px,transparent 1px,transparent 26px),repeating-linear-gradient(-45deg,rgba(255,255,255,.035) 0,rgba(255,255,255,.035) 1px,transparent 1px,transparent 26px)";
 
-export function LegalShell({
+export async function LegalShell({
   title,
   lede,
   effective,
@@ -30,6 +33,14 @@ export function LegalShell({
   effective: string;
   children: ReactNode;
 }) {
+  const rawLocale = (await headers()).get("x-dtg-locale") ?? undefined;
+  const locale = isLocale(rawLocale) ? rawLocale : "en";
+  const contact = {
+    en: { title: "Questions about this page?", description: "Contact DTG for help with this information.", cta: "Contact DTG" },
+    id: { title: "Ada pertanyaan tentang halaman ini?", description: "Hubungi DTG jika Anda memerlukan penjelasan.", cta: "Hubungi DTG" },
+    ar: { title: "هل لديك أسئلة حول هذه الصفحة؟", description: "تواصل مع DTG للاستفسار عن هذه المعلومات.", cta: "تواصل مع DTG" },
+  }[locale];
+
   return (
     <>
       <header style={{ background: "#F5F1E6", borderBottom: "1px solid #DCD3BE" }}>
@@ -72,6 +83,7 @@ export function LegalShell({
             {children}
           </div>
         </div>
+        <CorporateCtaBanner {...contact} href={localizedPath(locale, "/contact")} />
       </main>
 
       <Footer market="global" />

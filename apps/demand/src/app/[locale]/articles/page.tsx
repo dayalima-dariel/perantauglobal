@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CorporateCtaBanner } from "@/components/corporate/CorporateCtaBanner";
 import { CorporateFooter } from "@/components/corporate/CorporateFooter";
 import { CorporateNav } from "@/components/corporate/CorporateNav";
 import { formatArticleDate, getArticles, getArticleLocale } from "@/lib/articles";
 import { PAGE_SEO } from "@/lib/locales";
 
 const EMPTY_COPY = {
-  en: { intro: "Practical perspectives on talent readiness, hiring, and responsible international recruitment.", empty: "New articles are being prepared. Please check back soon.", all: "All articles", read: "Read article", home: "Home", authority: "Authority" },
-  id: { intro: "Perspektif praktis tentang kesiapan talenta, perekrutan, dan rekrutmen internasional yang bertanggung jawab.", empty: "Artikel baru sedang disiapkan. Silakan kembali nanti.", all: "Semua artikel", read: "Baca artikel", home: "Beranda", authority: "Sumber" },
-  ar: { intro: "رؤى عملية حول جاهزية الكفاءات والتوظيف الدولي المسؤول.", empty: "يجري إعداد مقالات جديدة. يرجى العودة قريباً.", all: "كل المقالات", read: "اقرأ المقال", home: "الرئيسية", authority: "المصدر" },
+  en: { intro: "Guides for employers hiring from Indonesia.", empty: "New articles are being prepared. Please check back soon.", all: "All articles", read: "Read article", home: "Home", authority: "By" },
+  id: { intro: "Panduan bagi perusahaan yang ingin merekrut tenaga kerja dari Indonesia.", empty: "Artikel baru sedang disiapkan. Silakan kembali nanti.", all: "Semua artikel", read: "Baca artikel", home: "Beranda", authority: "Oleh" },
+  ar: { intro: "أدلة لأصحاب العمل حول التوظيف من إندونيسيا.", empty: "يجري إعداد مقالات جديدة. يرجى العودة قريباً.", all: "كل المقالات", read: "اقرأ المقال", home: "الرئيسية", authority: "بقلم" },
 } as const;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -32,6 +33,11 @@ export default async function LocalizedArticlesPage({ params }: { params: Promis
   if (!locale) notFound();
   const articles = getArticles(locale);
   const copy = EMPTY_COPY[locale];
+  const banner = {
+    en: { title: "Planning to hire from Indonesia?", description: "See how DTG helps employers prepare and recruit.", cta: "Explore workforce solutions" },
+    id: { title: "Berencana merekrut dari Indonesia?", description: "Lihat cara DTG membantu perusahaan menyiapkan dan menjalankan rekrutmen.", cta: "Lihat layanan rekrutmen" },
+    ar: { title: "هل تخطط للتوظيف من إندونيسيا؟", description: "تعرّف على كيفية مساعدة DTG لأصحاب العمل في التحضير والتوظيف.", cta: "استكشف خدمات التوظيف" },
+  }[locale];
 
   return (
     <main className="corp" lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
@@ -65,6 +71,7 @@ export default async function LocalizedArticlesPage({ params }: { params: Promis
           <p className="dtg-article-empty" role="status">{copy.empty}</p>
         )}
       </section>
+      <CorporateCtaBanner {...banner} href={`/${locale}/services`} />
       <CorporateFooter />
     </main>
   );

@@ -3362,3 +3362,73 @@ html:lang(ar) .gcc-ar-page .gcc-ar-section p:not(.gcc-ar-label) {
 }
 
 .market-europe #sectors .cta,.market-japan #sectors .cta { color:var(--dtg-action-text) !important; }
+
+/* Shared aurora banner for contact, market and editorial actions. */
+.dtg-cta-frame {
+  padding:clamp(48px,7vw,94px) var(--dtg-page-gutter,24px);
+  background:#fbf6f5;
+  scroll-margin-block-start:88px;
+}
+.dtg-cta-panel {
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  gap:clamp(12px,1.6vw,20px);
+  min-width:0;
+  max-width:1200px;
+  margin-inline:auto;
+  padding:clamp(35px,6vw,76px) clamp(19px,5vw,64px);
+  border-radius:22px;
+  color:#fff;
+  text-align:center;
+  background:
+    radial-gradient(ellipse at 18% 8%,#a62936 0%,transparent 51%),
+    radial-gradient(ellipse at 92% 86%,#922b3d 0%,transparent 52%),
+    linear-gradient(122deg,#35121c,#591924 57%,#43121e);
+}
+.dtg-cta-panel .dtg-cta-label {
+  margin:0;
+  color:#ffdfd7;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.45;
+  letter-spacing:.11em;
+}
+.dtg-cta-panel h2,.corp .dtg-cta-panel h2 {
+  max-inline-size:24ch;
+  margin:0;
+  color:#fff;
+  font-size:clamp(30px,4.35vw,55px);
+  font-weight:700;
+  line-height:1.12;
+  letter-spacing:-.025em;
+  text-wrap:balance;
+}
+.dtg-cta-panel > p:not(.dtg-cta-label) {
+  max-inline-size:54ch;
+  margin:0;
+  color:#fff3f0;
+  font-size:17px;
+  line-height:1.55;
+  text-wrap:pretty;
+}
+.dtg-cta-panel .corp-button-light { margin-block-start:4px; }
+.dtg-cta-panel a:not(.corp-button) { color:#fff; text-underline-offset:4px; }
+.dtg-cta-panel-compact {
+  margin-block-start:clamp(42px,5vw,66px);
+  padding:clamp(28px,4.5vw,52px) clamp(18px,4vw,42px);
+}
+.dtg-cta-panel-compact h2,.corp .dtg-cta-panel-compact h2 { font-size:clamp(26px,3vw,40px); }
+html:lang(ar) .dtg-cta-panel h2,.gcc-ar-page[lang="ar"] .dtg-cta-panel h2,
+html:lang(ar) .dtg-cta-panel .dtg-cta-label {
+  letter-spacing:normal;
+  line-height:1.35;
+}
+@media (max-width:600px) {
+  .dtg-cta-frame { padding:36px clamp(16px,5vw,24px); scroll-margin-block-start:76px; }
+  .dtg-cta-panel { border-radius:17px; gap:13px; padding-block:34px; }
+  .dtg-cta-panel .dtg-cta-label { font-size:12px !important; }
+  .dtg-cta-panel > p:not(.dtg-cta-label) { font-size:16px !important; line-height:1.58 !important; }
+  .dtg-cta-panel .corp-button-light { width:min(100%,320px); }
+  .dtg-cta-panel-compact { padding-block:27px; }
+}

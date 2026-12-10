@@ -103,7 +103,7 @@ export function MarketRoute({ market }: { market: Market }) {
       <Reveal id="process" style={{ background: "#F5F1E6", paddingBlock: "var(--dtg-market-section-space, clamp(72px, 7.2vw, 104px))", scrollMarginTop: 74 }}>
         <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 40px" }}>
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: ".18em", color: "#8A6D2E", marginBottom: 14 }}>HOW THE CONVERSATION MOVES FORWARD</div>
-          <h2 style={{ margin: "0 0 38px", fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(30px,5vw,42px)", lineHeight: 1.08, color: "#20301F" }}>A controlled route, with the right decisions first.</h2>
+          <h2 style={{ margin: "0 0 38px", fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(30px,5vw,42px)", lineHeight: 1.08, color: "#20301F" }}>How recruitment works</h2>
           <div className="g-proc" style={{ background: "#FBF8F0", border: "1px solid #DCD3BE", borderRadius: 14, padding: "32px 24px" }}>
             {route.steps.map(([title, body], index) => (
               <article key={title} style={{ padding: "0 12px", textAlign: "center" }}>
@@ -129,7 +129,7 @@ function MarketFaq({ market, faqs }: { market: Market; faqs: readonly (readonly 
       <div className="g-faq" style={{ maxWidth: 1240, margin: "0 auto", padding: "0 40px" }}>
         <div>
           <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: ".18em", color: "#8A6D2E", marginBottom: 14 }}>MARKET QUESTIONS</div>
-          <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(28px,5vw,38px)", lineHeight: 1.1, color: "#20301F" }}>Straight answers before the next conversation.</h2>
+          <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(28px,5vw,38px)", lineHeight: 1.1, color: "#20301F" }}>Questions employers ask</h2>
           <p style={{ margin: "18px 0 0", fontSize: 14.5, lineHeight: 1.6, color: "#6E6752" }}>Specific market commitments are confirmed with the appropriate parties for each requirement.</p>
         </div>
         <div>

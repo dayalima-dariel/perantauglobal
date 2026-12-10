@@ -104,10 +104,10 @@ export default async function LocalizedArticlePage({ params }: { params: Promise
               <div className="dtg-post-faq-answer"><p>{faq.answer}</p></div>
             </details>)}</div>
           </section>}
-          <section className="dtg-post-next-step">
+          <section className="dtg-cta-panel dtg-cta-panel-compact">
             <h2>{article.articleCta?.title ?? copy.nextStep}</h2>
             <p>{article.articleCta?.text ?? copy.nextStepCopy}</p>
-            {article.articleCta && <p><Link className="underline" href={article.articleCta.href}>{article.articleCta.label}</Link></p>}
+            {article.articleCta && <p><Link className="corp-button corp-button-light" href={article.articleCta.href}>{article.articleCta.label}</Link></p>}
             {article.articleSource && <p><a className="underline" href={article.articleSource.href}>{article.articleSource.label}</a></p>}
           </section>
         </article>
