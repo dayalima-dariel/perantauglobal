@@ -16,6 +16,7 @@ import {
   TIMELINES,
   timelineLabel,
   type InquiryPayload,
+  type InquiryResponse,
 } from "@/lib/inquiry";
 
 type Field =
@@ -30,6 +31,7 @@ const link = waLink();
 
 export function Contact() {
   const ref = useRef<HTMLElement>(null);
+  const submissionId = useRef<string>(null);
   const [form, setForm] = useState<Record<Field, string>>(EMPTY);
   const [audience, setAudience] = useState<"employer" | "candidate">("employer");
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
@@ -49,6 +51,7 @@ export function Contact() {
 
   const submitForm = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submissionId.current) return;
     // Honeypot is an uncontrolled hidden input; read it before any await while
     // e.currentTarget is still the live form element.
     const honeypot = String(new FormData(e.currentTarget).get("website") || "");
@@ -72,6 +75,9 @@ export function Contact() {
     }
     setConsentError(false);
     setErrors({});
+    const id = crypto.randomUUID();
+    submissionId.current = id;
+
     // WhatsApp stays the BD conversation channel: open it with the details
     // prefilled, synchronously in the click gesture (popup blockers reject a
     // window.open that happens after an await).
@@ -93,11 +99,11 @@ export function Contact() {
     // Store the lead server-side so it survives a visitor who never presses
     // send in WhatsApp. keepalive lets the request finish even if they leave.
     setSending(true);
-    let ok = false;
+    let stored = false;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
     try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 8000);
-      const payload: InquiryPayload = { ...form, consent: agree, website: honeypot };
+      const payload: InquiryPayload = { ...form, consent: agree, website: honeypot, submissionId: id };
       const res = await fetch("/api/inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -105,17 +111,27 @@ export function Contact() {
         keepalive: true,
         signal: controller.signal,
       });
-      clearTimeout(timer);
-      ok = res.ok;
+      if (res.ok) {
+        const result: InquiryResponse = await res.json();
+        stored = result?.stored === true;
+      }
     } catch {
-      ok = false; // WhatsApp handoff already happened; success copy degrades honestly
+      // WhatsApp already opened. Without confirmation, show the fallback copy.
+    } finally {
+      clearTimeout(timer);
     }
-    setSaved(ok);
+    setSaved(stored);
     setSending(false);
     setSubmitted(true);
+
+    if (stored) {
+      const analytics = window as Window & { dataLayer?: Array<{ event: string }> };
+      (analytics.dataLayer ??= []).push({ event: "dtg_inquiry_stored" });
+    }
   };
 
   const reset = () => {
+    submissionId.current = null;
     setForm(EMPTY);
     setErrors({});
     setSubmitted(false);

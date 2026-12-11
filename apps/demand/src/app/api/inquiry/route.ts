@@ -45,6 +45,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true });
   }
 
+  const submissionId = body.submissionId;
+  if (submissionId !== undefined && (
+    typeof submissionId !== "string" ||
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(submissionId)
+  )) {
+    return NextResponse.json({ error: "Invalid submission ID." }, { status: 400 });
+  }
+
   const company = clean(body.company, 160);
   const country = clean(body.country, 80);
   const sector = clean(body.sector, 80);
@@ -106,7 +114,10 @@ export async function POST(request: Request) {
   const workersNeeded = quantityLabel(clean(body.quantity, 32) ?? "");
   const timeline = timelineLabel(clean(body.timeline, 80) ?? "");
 
+  // The existing primary key prevents a replay of this request from creating
+  // another inquiry. Older clients can still use the database-generated ID.
   const { error: insertErr } = await db.from("employer_inquiries").insert({
+    ...(submissionId ? { id: submissionId } : {}),
     company_name: company,
     contact_person: name,
     email,
@@ -119,6 +130,9 @@ export async function POST(request: Request) {
   });
 
   if (insertErr) {
+    if (submissionId && insertErr.code === "23505") {
+      return NextResponse.json({ error: "This inquiry was already submitted." }, { status: 409 });
+    }
     console.error("[inquiry] insert failed:", insertErr.message);
     return NextResponse.json(
       { error: "Could not store the inquiry. Please use WhatsApp." },
@@ -140,5 +154,5 @@ export async function POST(request: Request) {
     details,
   });
 
-  return NextResponse.json({ success: true });
+  return NextResponse.json({ success: true, stored: true });
 }

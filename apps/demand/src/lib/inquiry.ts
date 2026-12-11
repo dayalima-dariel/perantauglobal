@@ -54,6 +54,8 @@ export function quantityLabel(value: string): string {
  * POST can't skip past the browser checks.
  */
 export interface InquiryPayload {
+  /** Stable ID for one submission attempt, including any delivery retry. */
+  submissionId?: string;
   company?: string;
   country?: string;
   sector?: string;
@@ -70,3 +72,5 @@ export interface InquiryPayload {
   /** Honeypot — humans never fill this. Named after the hidden input. */
   website?: string;
 }
+
+export type InquiryResponse = { success?: boolean; stored?: true; error?: string };
