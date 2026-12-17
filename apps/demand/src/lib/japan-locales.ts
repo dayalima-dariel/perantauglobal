@@ -7,10 +7,6 @@ export function isJapanLocale(value: string | undefined): value is JapanLocale {
   return value === "en" || value === "id" || value === "ja";
 }
 
-export function isJapanMarketPath(pathname: string) {
-  return /^\/(?:en|id|ja)\/japan\/?$/.test(pathname);
-}
-
 export const JAPAN_LABELS = {
   en: LOCALE_LABELS.en,
   id: LOCALE_LABELS.id,
