@@ -3,7 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
 import { headers } from "next/headers";
 import "./globals.css";
-import { SITE, CONTACT, CREDENTIALS } from "@/lib/site-config";
+import { SITE, CONTACT, CREDENTIALS, OFFICE_ADDRESS } from "@/lib/site-config";
 import { isLocale } from "@/lib/locales";
 import { LocaleRuntime } from "@/components/corporate/LocaleRuntime";
 
@@ -44,7 +44,7 @@ const orgJsonLd = {
   logo: `https://${SITE.domain}/images/dtg-logo.png`,
   description: SITE.tagline,
   parentOrganization: { "@type": "Organization", name: SITE.group.name },
-  address: { "@type": "PostalAddress", streetAddress: "Alamanda Tower Lantai 23, Jl. TB Simatupang No. 22-26 (Kav. 23-24), RT.1/RW.1, Cilandak Barat", addressLocality: "Jakarta Selatan", addressRegion: "DKI Jakarta", postalCode: "12430", addressCountry: "ID" },
+  address: { "@type": "PostalAddress", ...OFFICE_ADDRESS },
   identifier: [
     { "@type": "PropertyValue", name: "P3MI License", value: CREDENTIALS.p3miLicenseNo },
     { "@type": "PropertyValue", name: "Saudi MOFA Registration", value: CREDENTIALS.mofaApprovalDisplay },

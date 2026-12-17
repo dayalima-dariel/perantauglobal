@@ -14,13 +14,21 @@ export const SITE = {
   group: { name: "Dayalima Group", heritage: "26+ years" },
 } as const;
 
+export const OFFICE_ADDRESS = {
+  streetAddress: "Taman E3.3 Unit B 3-3A Kawasan Mega Kuningan",
+  addressLocality: "Jakarta",
+  addressRegion: "DKI Jakarta",
+  postalCode: "12950",
+  addressCountry: "ID",
+} as const;
+
 export const CONTACT = {
   // WhatsApp Business line for all employer contact routes. Digits only for wa.me.
   // No email here on purpose: info@dayatalentaglobal.com has no live inbox yet,
   // and a dead channel costs more trust than a missing one.
   whatsappDigits: "6285110555561",
   whatsappDisplay: "0851 1055 5561",
-  office: "Alamanda Tower Lantai 23, Jl. TB Simatupang No. 22-26 (Kav. 23-24), RT.1/RW.1, Cilandak Barat, Kecamatan Cilandak, Kota Jakarta Selatan, DKI Jakarta 12430",
+  office: `${OFFICE_ADDRESS.streetAddress} ${OFFICE_ADDRESS.addressLocality} ${OFFICE_ADDRESS.postalCode}, Indonesia`,
 } as const;
 
 export function waLink(
