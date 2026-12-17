@@ -1,0 +1,6 @@
+@media (max-width: 480px) {
+  .page :global(.g-cred4) {
+    /* The shared credentials component sets its desktop grid inline. */
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
