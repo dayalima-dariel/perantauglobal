@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/corporate/LocalizedSiteLink";
 import { CorporateFooter } from "@/components/corporate/CorporateFooter";
 import { CorporateNav } from "@/components/corporate/CorporateNav";
 import { CorporateCtaBanner } from "@/components/corporate/CorporateCtaBanner";

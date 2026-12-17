@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/corporate/LocalizedSiteLink";
 import { useId, useRef, useState } from "react";
 
 export function CorporateMarketsMenu() {

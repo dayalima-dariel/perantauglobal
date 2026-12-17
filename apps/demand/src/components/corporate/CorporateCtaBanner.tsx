@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/corporate/LocalizedSiteLink";
 import type { ReactNode } from "react";
 import { waLink } from "@/lib/site-config";
 

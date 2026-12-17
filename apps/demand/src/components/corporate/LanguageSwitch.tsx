@@ -147,6 +147,7 @@ export function LanguageSwitch({ alternatePaths }: { alternatePaths?: Partial<Re
       let current: Node | null;
       while ((current = walker.nextNode())) {
         const node = current as Text;
+        if (node.parentElement?.closest("[data-localized-inquiry]")) continue;
         if (!originals.current.has(node)) originals.current.set(node, node.nodeValue || "");
         const base = originals.current.get(node) || "";
         const trimmed = base.trim();
@@ -186,7 +187,10 @@ export function LanguageSwitch({ alternatePaths }: { alternatePaths?: Partial<Re
     const target = alternatePaths
       ? alternatePaths[locale]
       : localizedPath(locale, pathname);
-    if (target) window.location.assign(target);
+    if (target && locale !== routeLocale) {
+      const hash = /\/contact\/?$/.test(pathname) ? window.location.hash : "";
+      window.location.assign(target + hash);
+    }
     setOpen(false);
   };
 
