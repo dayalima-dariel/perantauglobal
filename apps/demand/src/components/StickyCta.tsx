@@ -1,5 +1,7 @@
 "use client";
 
+import { getJapanLiveCopy } from "@/lib/japan-live-copy";
+import type { JapanLocale } from "@/lib/japan-locales";
 import { useEffect, useState } from "react";
 import { CONTACT, waLink } from "@/lib/site-config";
 
@@ -10,7 +12,8 @@ const link = waLink();
  * scroll away there is no way to act without scrolling back. Hides again over
  * the contact section, where the real form already gives both actions.
  */
-export function StickyCta() {
+export function StickyCta({ japanLocale }: { japanLocale?: JapanLocale } = {}) {
+  const copy = getJapanLiveCopy(japanLocale);
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -28,7 +31,7 @@ export function StickyCta() {
   return (
     <div className={`stickycta${show ? " show" : ""}`} aria-hidden={!show}>
       <a
-        href={link}
+        href={copy ? waLink(copy.contact.message) : link}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`WhatsApp Business ${CONTACT.whatsappDisplay}`}
@@ -45,7 +48,7 @@ export function StickyCta() {
         tabIndex={show ? undefined : -1}
         style={{ flex: 1.2, display: "flex", alignItems: "center", justifyContent: "center", background: "#A8452F", color: "#F3EEE1", textDecoration: "none", fontSize: 14.5, fontWeight: 700, padding: 14, borderRadius: 9, minHeight: 48 }}
       >
-        Request Talent
+        {copy?.hero.primary ?? "Request Talent"}
       </a>
     </div>
   );
