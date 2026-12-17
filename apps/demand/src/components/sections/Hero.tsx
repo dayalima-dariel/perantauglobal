@@ -1,3 +1,5 @@
+import { getJapanLiveCopy } from "@/lib/japan-live-copy";
+import type { JapanLocale } from "@/lib/japan-locales";
 import { FeatureIcon } from "@/components/corporate/FeatureIcon";
 import Image from "next/image";
 import { CREDENTIALS } from "@/lib/site-config";
@@ -23,8 +25,9 @@ const MARKET_TRUST = {
   ],
 } as const;
 
-export function Hero({ market = "gcc" }: { market?: keyof typeof COPY }) {
-  const copy = COPY[market];
+export function Hero({ market = "gcc", locale }: { market?: keyof typeof COPY; locale?: JapanLocale }) {
+  const japanCopy = market === "japan" ? getJapanLiveCopy(locale)?.hero : undefined;
+  const copy = japanCopy ?? COPY[market];
   const heroImage = market === "europe" ? "/images/europe-market-workers-v2.png" : market === "japan" ? "/images/japan-market-indonesian-day-v5.png" : "/images/hero-arches.jpg";
   const heroAlt = market === "europe" ? "Indonesian professionals in a European city" : market === "japan" ? "Indonesian professionals in a contemporary Japanese city" : "";
   return (
@@ -45,7 +48,7 @@ export function Hero({ market = "gcc" }: { market?: keyof typeof COPY }) {
         <Image
           className={market === "gcc" ? "hero-img-wide" : undefined}
           src={heroImage}
-          alt={heroAlt}
+          alt={japanCopy?.alt ?? heroAlt}
           fill
           priority
           sizes="100vw"
@@ -79,10 +82,10 @@ export function Hero({ market = "gcc" }: { market?: keyof typeof COPY }) {
         </p>
         <div className="anim ar hero-cta" style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap", animationDelay: ".76s" }}>
           <a href="#contact" className="btn-terra" style={{ background: "#A8452F", color: "#F3EEE1", textDecoration: "none", fontSize: 15.5, fontWeight: 700, padding: "16px 34px", borderRadius: 8, boxShadow: "0 14px 34px rgba(168,69,47,.44)", transition: "background .15s, transform .15s" }}>
-            Discuss Your Workforce Needs
+            {japanCopy?.primary ?? "Discuss Your Workforce Needs"}
           </a>
           <a href={market === "gcc" ? "#sectors" : "#pool"} className="btn-ghost" style={{ color: "#F5F1E6", textDecoration: "none", fontSize: 15.5, fontWeight: 600, padding: "15px 32px", borderRadius: 8, border: "1px solid rgba(216,185,120,.6)", background: "rgba(16,27,16,.28)", transition: "background .15s, border-color .15s" }}>
-            {market === "gcc" ? "See Available Talent Sectors" : "See Our Talent Pool"}
+            {japanCopy?.secondary ?? (market === "gcc" ? "See Available Talent Sectors" : market === "japan" ? "See Candidate Readiness" : "See Our Talent Pool")}
           </a>
         </div>
         {market === "gcc" && <a href="#guarantee" className="anim af hero-guarantee" style={{ display: "inline-flex", alignItems: "center", marginTop: 18, color: "#E1C583", fontSize: 13.5, fontWeight: 700, textDecoration: "none", animationDelay: ".86s" }}>
@@ -113,9 +116,9 @@ export function Hero({ market = "gcc" }: { market?: keyof typeof COPY }) {
             <div><div style={{ fontSize: 13.5, fontWeight: 700, color: "#F3EEE1" }}>Protected for 6 months</div><div style={{ fontFamily: "var(--font-mono)", fontSize: 12, lineHeight: 1.5, letterSpacing: ".035em", color: "#B8C4AA", marginTop: 3 }}>WRITTEN PROTECTION AFTER JOINING</div></div>
           </div>
         </div> : <div className="g-trust" style={{ maxWidth: 1280, margin: "0 auto", padding: "0 40px" }}>
-          {MARKET_TRUST[market].map(([title, note], index) => <div key={title} style={{ padding: "26px 30px", display: "flex", alignItems: "center", gap: 14, borderLeft: index ? "1px solid rgba(216,185,120,.14)" : undefined }}>
+          {(japanCopy?.trust ?? MARKET_TRUST[market]).map(([title, note], index) => <div key={title} style={{ padding: "26px 30px", display: "flex", alignItems: "center", gap: 14, borderLeft: index ? "1px solid rgba(216,185,120,.14)" : undefined }}>
             <FeatureIcon name="support" />
-            <div><div style={{ fontSize: 13.5, fontWeight: 700, color: "#F3EEE1" }}>{title}</div><div style={{ fontFamily: "var(--font-mono)", fontSize: 12, lineHeight: 1.5, letterSpacing: ".035em", color: "#B8C4AA", marginTop: 3 }}>{note}</div></div>
+            <div><div style={{ fontSize: 13.5, fontWeight: 700, color: "#F3EEE1" }}>{title}</div><div style={{ fontFamily: "var(--font-mono)", fontSize: 12, lineHeight: 1.5, letterSpacing: ".035em", color: "#B8C4AA", marginTop: 3 }}>{note.replace("{license}", CREDENTIALS.p3miLicenseNo)}</div></div>
           </div>)}
         </div>}
       </div>

@@ -8,6 +8,11 @@ export function LocaleRuntime() {
   const pathname = usePathname();
 
   useEffect(() => {
+    if (pathname.replace(/\/$/, "") === "/ja/japan") {
+      document.documentElement.lang = "ja";
+      document.documentElement.dir = "ltr";
+      return;
+    }
     const active = pathname.split("/")[1];
     const locale = isLocale(active) ? active : "en";
     document.documentElement.lang = locale;

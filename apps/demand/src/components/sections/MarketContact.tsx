@@ -1,3 +1,5 @@
+import { getJapanLiveCopy } from "@/lib/japan-live-copy";
+import type { JapanLocale } from "@/lib/japan-locales";
 import { CorporateCtaBanner } from "@/components/corporate/CorporateCtaBanner";
 
 type Market = "gcc" | "europe" | "japan";
@@ -23,9 +25,10 @@ const MARKET_CONTACT = {
   },
 } as const;
 
-export function MarketContact({ market = "gcc" }: { market?: Market }) {
-  const content = MARKET_CONTACT[market];
+export function MarketContact({ market = "gcc", locale }: { market?: Market; locale?: JapanLocale }) {
+  const translated = market === "japan" ? getJapanLiveCopy(locale)?.contact : undefined;
+  const content = translated ?? MARKET_CONTACT[market];
   const href = `https://wa.me/6285110555561?text=${encodeURIComponent(content.message)}`;
 
-  return <CorporateCtaBanner id="contact" label={content.label} title={content.title} description={content.description} href={href} cta="Contact DTG on WhatsApp" />;
+  return <CorporateCtaBanner id="contact" label={content.label} title={content.title} description={content.description} href={href} cta={translated?.cta ?? "Contact DTG on WhatsApp"} />;
 }

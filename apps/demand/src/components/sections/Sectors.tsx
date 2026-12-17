@@ -1,3 +1,5 @@
+import { getJapanLiveCopy } from "@/lib/japan-live-copy";
+import type { JapanLocale } from "@/lib/japan-locales";
 import { FeatureIcon } from "@/components/corporate/FeatureIcon";
 import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
@@ -80,15 +82,16 @@ const MARKET_INTRO = {
   },
 } as const;
 
-export function Sectors({ market = "gcc" }: { market?: keyof typeof MARKET_SECTORS }) {
-  const sectors = MARKET_SECTORS[market];
-  const intro = MARKET_INTRO[market];
+export function Sectors({ market = "gcc", locale }: { market?: keyof typeof MARKET_SECTORS; locale?: JapanLocale }) {
+  const translated = market === "japan" ? getJapanLiveCopy(locale)?.sectors : undefined;
+  const sectors = MARKET_SECTORS[market].map((sector, index) => ({ ...sector, ...translated?.cards[index] }));
+  const intro = translated ?? MARKET_INTRO[market];
   return (
     <Reveal id="sectors" style={{ background: "#F5F1E6", paddingBlock: "var(--dtg-market-section-space, clamp(72px, 7.2vw, 104px))", scrollMarginTop: 74 }}>
       <div style={{ maxWidth: 1240, margin: "0 auto", padding: "0 40px" }}>
         <div className="anim ar" style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
           <span style={{ width: 7, height: 7, background: "#B28A48", transform: "rotate(45deg)", display: "block" }} />
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: ".18em", color: "#8A6D2E" }}>SECTORS</span>
+          <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: ".18em", color: "#8A6D2E" }}>{translated?.label ?? "SECTORS"}</span>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 48, flexWrap: "wrap", marginBottom: 20 }}>
           <h2 className="anim aw" style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(30px,6vw,44px)", lineHeight: 1.08, letterSpacing: "-.01em", color: "#20301F", maxWidth: 560, animationDelay: ".12s" }}>{intro.title}</h2>

@@ -16,6 +16,12 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  if (/^\/ar\/japan\/?$/.test(pathname)) {
+    const destination = request.nextUrl.clone();
+    destination.pathname = "/en/japan";
+    return NextResponse.redirect(destination, 308);
+  }
+
   const firstSegment = pathname.split("/")[1];
   const locale = isLocale(firstSegment) ? firstSegment : "en";
   const articleSlug = isLocale(firstSegment) ? pathname.split("/")[3] : pathname.split("/")[2];
@@ -55,7 +61,7 @@ export function proxy(request: NextRequest) {
     }
   }
 
-  if (isLocale(firstSegment)) {
+  if (isLocale(firstSegment) || pathname.replace(/\/$/, "") === "/ja/japan") {
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set("x-dtg-locale", firstSegment);
     return NextResponse.next({ request: { headers: requestHeaders } });

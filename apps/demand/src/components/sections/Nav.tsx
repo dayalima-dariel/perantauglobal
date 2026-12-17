@@ -1,24 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { JAPAN_LABELS, JAPAN_LOCALES } from "@/lib/japan-locales";
 import { LogoMark } from "@/components/LogoMark";
 import { MobileMenu, type MobileMenuCopy } from "@/components/MobileMenu";
 
 type Market = "gcc" | "europe" | "japan";
-type Locale = "en" | "id" | "ar";
+type Locale = "en" | "id" | "ar" | "ja";
 
 type MarketLocale = { value: Locale; label: string; flagSrc: string; country: string };
 
 const MARKET_LOCALES: Record<Market, MarketLocale[]> = {
   gcc: [{ value: "en", label: "English", flagSrc: "/images/flag-us.svg", country: "United States" }, { value: "id", label: "Indonesia", flagSrc: "/images/flag-id.svg", country: "Indonesia" }, { value: "ar", label: "العربية", flagSrc: "/images/flag-sa.svg", country: "Saudi Arabia" }],
   europe: [{ value: "en", label: "English", flagSrc: "/images/flag-us.svg", country: "United States" }, { value: "id", label: "Indonesia", flagSrc: "/images/flag-id.svg", country: "Indonesia" }, { value: "ar", label: "العربية", flagSrc: "/images/flag-sa.svg", country: "Saudi Arabia" }],
-  japan: [{ value: "en", label: "English", flagSrc: "/images/flag-us.svg", country: "United States" }, { value: "id", label: "Indonesia", flagSrc: "/images/flag-id.svg", country: "Indonesia" }, { value: "ar", label: "العربية", flagSrc: "/images/flag-sa.svg", country: "Saudi Arabia" }],
+  japan: JAPAN_LOCALES.map((value) => ({
+    value,
+    label: JAPAN_LABELS[value].native,
+    flagSrc: JAPAN_LABELS[value].flag,
+    country: { en: "English", id: "Indonesia", ja: "日本" }[value],
+  })),
 };
 
 const NAV_COPY: Record<Locale, { home: string; why: string; pool: string; sectors: string; process: string; credentials: string; faq: string; request: string; menu: string; openMenu: string; closeMenu: string }> = {
   en: { home: "Home", why: "Why DTG", pool: "Talent Pool", sectors: "Sectors", process: "Process", credentials: "Credentials", faq: "FAQ", request: "Request Talent", menu: "MENU", openMenu: "Open menu", closeMenu: "Close menu" },
   id: { home: "Beranda", why: "Mengapa DTG", pool: "Talenta", sectors: "Sektor", process: "Proses", credentials: "Kredensial", faq: "Pertanyaan", request: "Diskusikan Kebutuhan", menu: "MENU", openMenu: "Buka menu", closeMenu: "Tutup menu" },
   ar: { home: "الرئيسية", why: "لماذا DTG", pool: "المواهب", sectors: "القطاعات", process: "العملية", credentials: "الاعتمادات", faq: "الأسئلة الشائعة", request: "اطلب المواهب", menu: "القائمة", openMenu: "فتح القائمة", closeMenu: "إغلاق القائمة" },
+  ja: { home: "DTGトップ（英語）", why: "選考の準備", pool: "人材", sectors: "対応職種", process: "採用の流れ", credentials: "会社情報", faq: "よくあるご質問", request: "採用について相談する", menu: "メニュー", openMenu: "メニューを開く", closeMenu: "メニューを閉じる" },
 };
 
 export function Nav({ market = "gcc", initialLocale = "en" }: { market?: Market; initialLocale?: Locale }) {
@@ -28,7 +35,7 @@ export function Nav({ market = "gcc", initialLocale = "en" }: { market?: Market;
   const locales = MARKET_LOCALES[market];
   const copy = NAV_COPY[locale];
   const activeLocale = locales.find(({ value }) => value === locale) ?? locales[0];
-  const showPool = !(market === "gcc" && initialLocale !== "en");
+  const showPool = market !== "japan" && !(market === "gcc" && initialLocale !== "en");
   const sectionLinks = [
     { href: "#why", label: copy.why },
     ...(showPool ? [{ href: "#pool", label: copy.pool }] : []),
@@ -68,6 +75,10 @@ export function Nav({ market = "gcc", initialLocale = "en" }: { market?: Market;
   const chooseLocale = (value: Locale) => {
     setLocale(value);
     setLanguageOpen(false);
+    if (market === "japan") {
+      window.location.assign(`/${value}/japan${window.location.search}${window.location.hash}`);
+      return;
+    }
     const path = window.location.pathname.replace(/^\/(?:en|id|ar)(?=\/|$)/, "") || "/";
     window.location.assign(path === "/" ? `/${value}` : `/${value}${path}`);
   };
@@ -101,7 +112,7 @@ export function Nav({ market = "gcc", initialLocale = "en" }: { market?: Market;
           </span>
         </a>
         <div className="navlinks" style={{ display: "flex", alignItems: "center", gap: 30 }}>
-          {[{ href: `/${locale}`, label: copy.home }, ...sectionLinks].map((l) => (
+          {[{ href: `/${locale === "ja" ? "en" : locale}`, label: copy.home }, ...sectionLinks].map((l) => (
             <a key={l.href} className="navlink" href={l.href} style={{ color: linkColor }}>
               {l.label}
             </a>
@@ -111,7 +122,7 @@ export function Nav({ market = "gcc", initialLocale = "en" }: { market?: Market;
           <button
             type="button"
             className="market-language-trigger"
-            aria-label={`Select language, currently ${activeLocale.label}`}
+            aria-label={locale === "ja" ? `言語を選択: ${activeLocale.label}` : `Select language, currently ${activeLocale.label}`}
             aria-expanded={languageOpen}
             aria-haspopup="listbox"
             onClick={() => setLanguageOpen((open) => !open)}
@@ -121,12 +132,12 @@ export function Nav({ market = "gcc", initialLocale = "en" }: { market?: Market;
             <span className="market-language-label">{activeLocale.label}</span>
             <svg aria-hidden width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
-          {languageOpen && <div className="market-language-menu" role="listbox" aria-label="Choose market language">
-            <span className="market-language-menu-label">MARKET LANGUAGE</span>
+          {languageOpen && <div className="market-language-menu" role="listbox" aria-label={locale === "ja" ? "言語を選択" : "Choose market language"}>
+            <span className="market-language-menu-label">{locale === "ja" ? "言語" : "MARKET LANGUAGE"}</span>
             {locales.map((item) => (
               <button key={item.value} type="button" role="option" aria-selected={locale === item.value} onClick={() => chooseLocale(item.value)}>
                 <span className="market-language-flag" aria-hidden><img src={item.flagSrc} alt="" /></span>
-                <span><b>{item.label}</b><small>{item.country}</small></span>
+                <span><b lang={item.value}>{item.label}</b><small>{item.country}</small></span>
                 {locale === item.value && <span className="market-language-check" aria-hidden>✓</span>}
               </button>
             ))}

@@ -1,3 +1,5 @@
+import { getJapanLiveCopy } from "@/lib/japan-live-copy";
+import type { JapanLocale } from "@/lib/japan-locales";
 import Link from "@/components/corporate/LocalizedSiteLink";
 import { CONTACT, CREDENTIALS, waLink } from "@/lib/site-config";
 import { LogoMark } from "@/components/LogoMark";
@@ -12,7 +14,8 @@ const LEGAL_LINKS = [
 
 type FooterMarket = "gcc" | "europe" | "japan" | "global";
 
-export function Footer({ market = "global" }: { market?: FooterMarket }) {
+export function Footer({ market = "global", locale }: { market?: FooterMarket; locale?: JapanLocale }) {
+  const translated = market === "japan" ? getJapanLiveCopy(locale)?.footer : undefined;
   const isGcc = market === "gcc";
   const isGlobal = market === "global";
   const description = isGcc
@@ -29,34 +32,34 @@ export function Footer({ market = "global" }: { market?: FooterMarket }) {
             <LogoMark size={34} />
             <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
               <span style={{ fontWeight: 700, fontSize: 13.5, letterSpacing: ".09em", color: "#F3EEE1" }}>DAYA TALENTA GLOBAL</span>
-              <span style={{ fontFamily: "var(--font-mono)", fontSize: 8.5, letterSpacing: ".22em", color: "#8A9781" }}>PART OF DAYALIMA GROUP</span>
+              <span style={{ fontFamily: "var(--font-mono)", fontSize: 8.5, letterSpacing: ".22em", color: "#8A9781" }}>{translated?.group ?? "PART OF DAYALIMA GROUP"}</span>
             </span>
           </div>
-          <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.7, color: "#8A9781", maxWidth: 340, textWrap: "pretty" }}>{description}</p>
+          <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.7, color: "#8A9781", maxWidth: 340, textWrap: "pretty" }}>{translated?.description ?? description}</p>
         </div>
         <div>
-          <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 600, letterSpacing: ".18em", color: accent, marginBottom: 18 }}>{isGcc ? "CREDENTIALS" : isGlobal ? "ABOUT DTG" : "MARKET STATUS"}</div>
+          <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 600, letterSpacing: ".18em", color: accent, marginBottom: 18 }}>{isGcc ? "CREDENTIALS" : isGlobal ? "ABOUT DTG" : (translated?.status ?? "MARKET STATUS")}</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 11, fontSize: 13, lineHeight: 1.5, color: "#B9C4A6" }}>
-            {isGcc ? <><span>Saudi MOFA Approved Agent · Reg. {CREDENTIALS.mofaApprovalDisplay}</span><span>Licensed P3MI · No. {CREDENTIALS.p3miLicenseNo}</span><span>Protected for 6 months</span></> : isGlobal ? <><span>Licensed Indonesian P3MI</span><span>Part of Dayalima Group</span><span>Employer inquiry site</span></> : <><span>Employer-first market conversation</span><span>Requirements confirmed per engagement</span><span>Part of Dayalima Group</span></>}
+            {isGcc ? <><span>Saudi MOFA Approved Agent · Reg. {CREDENTIALS.mofaApprovalDisplay}</span><span>Licensed P3MI · No. {CREDENTIALS.p3miLicenseNo}</span><span>Protected for 6 months</span></> : isGlobal ? <><span>Licensed Indonesian P3MI</span><span>Part of Dayalima Group</span><span>Employer inquiry site</span></> : translated ? translated.details.map((line) => <span key={line}>{line}</span>) : <><span>Employer-first market conversation</span><span>Requirements confirmed per engagement</span><span>Part of Dayalima Group</span></>}
           </div>
         </div>
         <div>
-          <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 600, letterSpacing: ".18em", color: accent, marginBottom: 18 }}>CONTACT</div>
+          <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 600, letterSpacing: ".18em", color: accent, marginBottom: 18 }}>{translated?.contact ?? "CONTACT"}</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 11, fontSize: 13, lineHeight: 1.5, color: "#B9C4A6" }}>
-            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="link-gold-underline" style={{ color: "#B9C4A6", textDecoration: "none", borderBottom: "none" }}>WhatsApp Business · {CONTACT.whatsappDisplay}</a>
+            <a href={waLink(market === "japan" ? getJapanLiveCopy(locale)?.contact.message : undefined)} target="_blank" rel="noopener noreferrer" className="link-gold-underline" style={{ color: "#B9C4A6", textDecoration: "none", borderBottom: "none" }}>WhatsApp Business · {CONTACT.whatsappDisplay}</a>
             <span>{CONTACT.office}</span>
           </div>
         </div>
       </div>
       <div style={{ borderTop: `1px solid ${isGlobal ? "rgba(255,255,255,.11)" : "rgba(216,185,120,.16)"}` }}>
         <div style={{ maxWidth: 1240, margin: "0 auto", padding: "20px 40px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 24, flexWrap: "wrap" }}>
-          <span style={{ fontSize: 12.5, color: "#8A9781" }}>© 2026 Daya Talenta Global. Part of Dayalima Group.</span>
+          <span style={{ fontSize: 12.5, color: "#8A9781" }}>{translated?.copyright ?? "© 2026 Daya Talenta Global. Part of Dayalima Group."}</span>
           <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
-            {LEGAL_LINKS.map((l) => (
-              <Link key={l.href} href={l.href} className="link-gold-underline" style={{ fontSize: 12.5, color: "#B9C4A6", textDecoration: "none" }}>{l.label}</Link>
+            {LEGAL_LINKS.map((l, index) => (
+              <Link key={l.href} href={locale === "ja" ? `/en${l.href}` : l.href} className="link-gold-underline" style={{ fontSize: 12.5, color: "#B9C4A6", textDecoration: "none" }}>{translated?.legal[index] ?? l.label}</Link>
             ))}
           </div>
-          <span style={{ fontSize: 12.5, color: "#8A9781" }}>Looking for work abroad? Applications are handled at Perantau Global.</span>
+          <span style={{ fontSize: 12.5, color: "#8A9781" }}>{translated?.candidate ?? "Looking for work abroad? Applications are handled at Perantau Global."}</span>
         </div>
       </div>
     </footer>

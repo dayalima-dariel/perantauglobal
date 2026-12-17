@@ -1,3 +1,5 @@
+import { getJapanLiveCopy } from "@/lib/japan-live-copy";
+import type { JapanLocale } from "@/lib/japan-locales";
 import { Reveal } from "@/components/Reveal";
 import { CREDENTIALS } from "@/lib/site-config";
 import type { ReactNode } from "react";
@@ -57,8 +59,9 @@ const MARKET_CONTENT: Record<Market, MarketContent> = {
   },
 };
 
-export function Credentials({ market = "gcc" }: { market?: Market }) {
-  const content = MARKET_CONTENT[market];
+export function Credentials({ market = "gcc", locale }: { market?: Market; locale?: JapanLocale }) {
+  const translated = market === "japan" ? getJapanLiveCopy(locale)?.credentials : undefined;
+  const content = translated ?? MARKET_CONTENT[market];
   return (
     <Reveal id="credentials" style={{ background: "#EDE7D9", paddingBlock: "var(--dtg-market-section-space, clamp(72px, 7.2vw, 104px))", scrollMarginTop: 74 }}>
       <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 40px" }}>
@@ -67,7 +70,7 @@ export function Credentials({ market = "gcc" }: { market?: Market }) {
             <div>
               <div className="anim ar" style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
                 <span style={{ width: 7, height: 7, background: "#B28A48", transform: "rotate(45deg)", display: "block" }} />
-                <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: ".18em", color: "#8A6D2E" }}>CREDENTIALS &amp; TRACK RECORD</span>
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: ".18em", color: "#8A6D2E" }}>{translated?.label ?? "CREDENTIALS & TRACK RECORD"}</span>
               </div>
               <h2 className="anim aw" style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 500, fontSize: "clamp(28px,5.5vw,42px)", lineHeight: 1.08, letterSpacing: "-.01em", color: "#20301F", animationDelay: ".12s" }}>{content.title}</h2>
             </div>
