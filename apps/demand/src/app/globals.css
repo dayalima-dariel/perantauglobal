@@ -1848,13 +1848,13 @@ textarea::placeholder {
 
 @media (max-width: 780px) {
   /* section padding still living in inline styles */
-  #contact > div:first-child {
+  #contact:not(.dtg-cta-frame, .dtg-inquiry) > div:first-child {
     padding: 52px 20px 96px !important;
   }
-  #contact > div:last-child {
+  #contact:not(.dtg-cta-frame, .dtg-inquiry) > div:last-child {
     padding: 0 20px 56px !important;
   }
-  #contact > div:last-child > div {
+  #contact:not(.dtg-cta-frame, .dtg-inquiry) > div:last-child > div {
     padding: 26px 20px !important;
   }
   #why > div,
