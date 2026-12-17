@@ -3,6 +3,9 @@
 import { useRef, useState, type FormEvent } from "react";
 import { usePathname } from "next/navigation";
 import { isLocale, localizedPath } from "@/lib/locales";
+import type { JapanLocale } from "@/lib/japan-locales";
+import { japanCopy } from "@/lib/japan-copy";
+import { japaneseConsent, japaneseInquiry } from "@/lib/japan-inquiry-copy";
 import { inquiryCopy, inquiryConsent } from "@/lib/inquiry-copy";
 import { CONTACT, waLink } from "@/lib/site-config";
 import { FeatureIcon } from "@/components/corporate/FeatureIcon";
@@ -31,13 +34,24 @@ const EMPTY: Record<Field, string> = {
 
 const link = waLink();
 
-export function Contact() {
+export function Contact({ japanLocale }: { japanLocale?: JapanLocale } = {}) {
   const segment = usePathname().split("/")[1];
   const locale = isLocale(segment) ? segment : "en";
-  const translate = (message: string) => inquiryCopy[locale]?.[message] ?? message;
+  const japan = japanLocale ? japanCopy[japanLocale] : undefined;
+  const dictionary = japanLocale === "ja" ? japaneseInquiry : inquiryCopy[locale];
+  const translate = (message: string) => dictionary?.[message] ?? message;
+  const initialForm = japan ? { ...EMPTY, country: "Japan" } : EMPTY;
+  const countryOptions = japan ? ["Japan"] : COUNTRIES;
+  const sectorOptions = japan ? ["Manufacturing & Skilled Production", "Caregiving", "Other"] : SECTORS;
+  const roleExample = japanLocale === "ja" ? "例：製造オペレーター、介護職員"
+    : japanLocale === "id" ? "Contoh operator produksi, staf perawatan lansia"
+      : japan ? "e.g. production operator, care worker" : translate("e.g. registered nurses, baristas");
+  const workLocation = japanLocale === "ja" ? "日本国内の勤務地"
+    : japanLocale === "id" ? "Lokasi kerja di Jepang"
+      : japan ? "Work location in Japan" : translate("Company location");
   const ref = useRef<HTMLElement>(null);
   const submissionId = useRef<string>(null);
-  const [form, setForm] = useState<Record<Field, string>>(EMPTY);
+  const [form, setForm] = useState<Record<Field, string>>(initialForm);
   const [audience, setAudience] = useState<"employer" | "candidate">("employer");
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [submitted, setSubmitted] = useState(false);
@@ -137,7 +151,7 @@ export function Contact() {
 
   const reset = () => {
     submissionId.current = null;
-    setForm(EMPTY);
+    setForm(initialForm);
     setErrors({});
     setSubmitted(false);
     setSaved(false);
@@ -155,8 +169,8 @@ export function Contact() {
         <div className="dtg-inquiry-intro">
           <FeatureIcon name="briefcase" />
           <p className="dtg-inquiry-kicker">{translate("EMPLOYER INQUIRY")}</p>
-          <h2 id="dtg-inquiry-title">{translate("Tell us who you need to hire.")}</h2>
-          <p className="dtg-inquiry-lede">{translate("Share the country, roles, number of hires, and target start date.")}</p>
+          <h2 id="dtg-inquiry-title">{japan?.contactTitle ?? translate("Tell us who you need to hire.")}</h2>
+          <p className="dtg-inquiry-lede">{japan?.contactIntro ?? translate("Share the country, roles, number of hires, and target start date.")}</p>
           <a className="wa-btn" href={link} target="_blank" rel="noopener noreferrer">
             WhatsApp Business · {CONTACT.whatsappDisplay}
           </a>
@@ -194,7 +208,7 @@ export function Contact() {
                   <label className="lbl" htmlFor="f-country">{translate("Country")} *</label>
                   <select id="f-country" aria-label={translate("Country")} name="country" autoComplete="country-name" value={form.country} onChange={(e) => onField("country", e.target.value)} className={`${cls("country")} sel`} aria-invalid={!!errors.country} aria-describedby={errors.country ? "e-country" : undefined}>
                     <option value="">{translate("Select")}</option>
-                    {COUNTRIES.map((c) => <option key={c} value={c}>{translate(c)}</option>)}
+                    {countryOptions.map((c) => <option key={c} value={c}>{translate(c)}</option>)}
                   </select>
                   {errors.country && <div id="e-country" role="alert" className="errmsg">{errors.country}</div>}
                 </div>
@@ -202,13 +216,13 @@ export function Contact() {
                   <label className="lbl" htmlFor="f-sector">{translate("Sector")} *</label>
                   <select id="f-sector" aria-label={translate("Sector")} name="sector" value={form.sector} onChange={(e) => onField("sector", e.target.value)} className={`${cls("sector")} sel`} aria-invalid={!!errors.sector} aria-describedby={errors.sector ? "e-sector" : undefined}>
                     <option value="">{translate("Select")}</option>
-                    {SECTORS.map((s) => <option key={s} value={s}>{translate(s)}</option>)}
+                    {sectorOptions.map((s) => <option key={s} value={s}>{translate(s)}</option>)}
                   </select>
                   {errors.sector && <div id="e-sector" role="alert" className="errmsg">{errors.sector}</div>}
                 </div>
                 <div>
                   <label className="lbl" htmlFor="f-roles">{translate("Roles needed")}</label>
-                  <input id="f-roles" aria-label={translate("Roles needed")} name="roles" type="text" placeholder={translate("e.g. registered nurses, baristas")} value={form.roles} onChange={(e) => onField("roles", e.target.value)} className="fld" />
+                  <input id="f-roles" aria-label={translate("Roles needed")} name="roles" type="text" placeholder={roleExample} value={form.roles} onChange={(e) => onField("roles", e.target.value)} className="fld" />
                 </div>
                 <div>
                   <label className="lbl" htmlFor="f-quantity">{translate("Number of hires")}</label>
@@ -246,8 +260,8 @@ export function Contact() {
                 </p>
                 <div className="g-form2">
                   <div>
-                    <label className="lbl" htmlFor="f-maps">{translate("Company location")}</label>
-                    <input id="f-maps" aria-label={translate("Company location")} name="mapsLink" type="text" placeholder={translate("Google Maps link or address")} value={form.mapsLink} onChange={(e) => onField("mapsLink", e.target.value)} className="fld" />
+                    <label className="lbl" htmlFor="f-maps">{workLocation}</label>
+                    <input id="f-maps" aria-label={workLocation} name="mapsLink" type="text" placeholder={translate("Google Maps link or address")} value={form.mapsLink} onChange={(e) => onField("mapsLink", e.target.value)} className="fld" />
                   </div>
                   <div>
                     <label className="lbl" htmlFor="f-social">{translate("Website or social media")}</label>
@@ -277,11 +291,11 @@ export function Contact() {
                     aria-describedby={consentError ? "dtg-consent-error" : undefined}
                   />
                   <span className="consent-label">
-                    {inquiryConsent[locale]}
+                    {japanLocale === "ja" ? japaneseConsent : inquiryConsent[locale]}
                   </span>
                 </label>
                 <p className="dtg-inquiry-policy">
-                  {translate("Read our")}{" "}
+                  {japanLocale !== "ja" && <>{translate("Read our")}{" "}</>}
                   <a
                     href={localizedPath(locale, PRIVACY_POLICY_URL)}
                     target="_blank"
@@ -290,17 +304,17 @@ export function Contact() {
                   >
                     {translate("Privacy Policy")}
                   </a>
-                  .
+                  {japanLocale !== "ja" && "."}
                 </p>
                 {consentError && (
                   <p className="errmsg dtg-inquiry-policy" role="alert" id="dtg-consent-error">
-                    {translate(INQUIRY_CONSENT_REQUIRED_MSG)}
+                    {japanLocale === "ja" ? "送信前に同意欄をご確認ください。" : translate(INQUIRY_CONSENT_REQUIRED_MSG)}
                   </p>
                 )}
               </div>
 
               <div className="dtg-inquiry-actions">
-                <button type="submit" disabled={sending} className="btn-terra">{sending ? translate("Sending...") : translate("Send Inquiry")}</button>
+                <button type="submit" disabled={sending} className="btn-terra">{sending ? translate("Sending...") : (japan?.submit ?? translate("Send Inquiry"))}</button>
                 <span className="form-help">{translate("We record your inquiry for our BD team and open WhatsApp with your details prefilled.")}</span>
               </div>
             </form>

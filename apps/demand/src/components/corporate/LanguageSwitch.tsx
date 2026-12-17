@@ -3,6 +3,7 @@ import {useEffect,useId,useRef,useState} from "react";
 import { usePathname } from "next/navigation";
 import { isLocale, localizedPath, LOCALE_LABELS, type Locale } from "@/lib/locales";
 import Image from "next/image";
+import { isJapanLocale, isJapanMarketPath, JAPAN_LABELS, JAPAN_LOCALES, type JapanLocale } from "@/lib/japan-locales";
 const id:Record<string,string>={"Hiring details":"Detail perekrutan","Fields marked with * are required.":"Kolom bertanda * wajib diisi.","Company information (optional)":"Informasi perusahaan (opsional)","Share a location or website to help us identify your company.":"Cantumkan lokasi atau situs web agar kami dapat mengidentifikasi perusahaan Anda.","About DTG":"Tentang DTG","Workforce solutions":"Solusi tenaga kerja","Employer resources":"Materi employer","Markets":"Pasar","Articles":"Artikel","Contact":"Kontak","For candidates":"Untuk kandidat","Discuss your needs":"Diskusikan kebutuhan Anda","Discuss Your Workforce Needs":"Diskusikan Kebutuhan Tenaga Kerja Anda","Employer inquiry":"Inquiry employer","Partnership inquiry":"Inquiry kemitraan","Why DTG":"Mengapa DTG","Evidence & governance":"Bukti & tata kelola","Europe / Bulgaria":"Eropa / Bulgaria","Licensed Indonesian P3MI":"P3MI Indonesia berlisensi","Part of Dayalima Group":"Bagian dari Dayalima Group","Looking for work abroad?":"Mencari kerja di luar negeri?","Explore the candidate route ":"Jelajahi jalur kandidat ","Explore Perantau Global ":"Kunjungi Perantau Global ","CONTACT DTG":"KONTAK DTG","PARTNERSHIP ENQUIRY":"INQUIRY KEMITRAAN","PRIORITY MARKETS":"PASAR PRIORITAS","FREQUENTLY ASKED QUESTIONS":"PERTANYAAN UMUM","All articles":"Semua artikel","Read more":"Baca selengkapnya","View all articles ":"Lihat semua artikel ","Read article":"Baca artikel","Select Language":"Pilih Bahasa","English":"Inggris","Indonesia":"Indonesia","Grow your business with Indonesian talent you can hire":"Kembangkan bisnis dengan talenta Indonesia yang dapat Anda rekrut","with confidence.":"dengan percaya diri.","When service quality, capacity, or operational continuity is under pressure, DTG helps turn a workforce need into a clearer hiring route—from relevant talent and readiness evidence to documentation, mobility, and aftercare.":"Saat kualitas layanan, kapasitas, atau kesinambungan operasional tertekan, DTG mengubah kebutuhan tenaga kerja menjadi jalur perekrutan yang lebih jelas—dari talenta relevan dan bukti kesiapan hingga dokumentasi, mobilitas, dan aftercare.","See how DTG supports the hiring journey":"Lihat bagaimana DTG mendukung perjalanan perekrutan","Employer-first":"Employer-first","Market-aware":"Berbasis pasar","Evidence-led":"Berbasis bukti","MARKET ROUTE":"JALUR PASAR","Indonesia to Global":"Indonesia to Global","Employer conversation":"Percakapan employer","MANY FACES OF INDONESIAN TALENT":"BERAGAM WAJAH TALENTA INDONESIA","Many faces.":"Beragam wajah.","Diverse potential":"Potensi yang beragam","Across relevant workforce sectors, Indonesian talent can bring different strengths to different business needs. DTG helps employers look beyond the CV by making relevant experience, demonstrated readiness and remaining gaps clearer before commitment.":"Di berbagai sektor relevan, talenta Indonesia membawa kekuatan berbeda untuk kebutuhan bisnis berbeda. DTG membantu employer melihat lebih dari CV dengan memperjelas pengalaman relevan, kesiapan terbukti, dan gap yang masih perlu dipersiapkan.","Relevant experience":"Pengalaman relevan","Demonstrated readiness":"Kesiapan terbukti","Remaining gaps":"Gap yang tersisa","Healthcare & care":"Kesehatan & perawatan","Hospitality & F&B":"Hospitality & F&B","Technical & industrial":"Teknis & industri","THE BUSINESS OUTCOME":"HASIL UNTUK BISNIS","NEED":"KEBUTUHAN","READINESS":"KESIAPAN","CONTINUITY":"KESINAMBUNGAN","Role clarity":"Kejelasan peran","Readiness insight":"Wawasan kesiapan","Controlled route":"Jalur terkendali","Business continuity":"Kesinambungan bisnis","MARKET CONVERSATIONS":"PERCAKAPAN PASAR","Indonesia expertise.":"Keahlian Indonesia.","Market-aware delivery.":"Layanan berbasis pasar.","Saudi Arabia":"Arab Saudi","Europe":"Eropa","Japan":"Jepang","Your global career journey belongs with":"Perjalanan karier global Anda dimulai bersama","Career information":"Informasi karier","Applications":"Lamaran","Preparation":"Persiapan","Stories":"Cerita","Candidate support":"Dukungan kandidat","Perspectives on people":"Perspektif tentang manusia","global work.":"dunia kerja global.","Let's start with the":"Mari mulai dengan","right conversation.":"percakapan yang tepat.","Office location":"Lokasi kantor","Office hours":"Jam kantor","Monday–Friday":"Senin–Jumat","Visits are by appointment.":"Kunjungan berdasarkan janji temu.","DTG OFFICE":"KANTOR DTG","Map preview":"Pratinjau peta","VISIT BY APPOINTMENT":"KUNJUNGAN BERDASARKAN JANJI TEMU","Please contact the team before visiting.":"Hubungi tim sebelum berkunjung.","Open in Google Maps ":"Buka di Google Maps ","For employers":"Untuk employer","Company":"Perusahaan","Candidates: Perantau Global ":"Kandidat: Perantau Global ","PT Daya Talenta Global · Part of Dayalima Group":"PT Daya Talenta Global · Bagian dari Dayalima Group","INFORMATION NEEDED":"INFORMASI YANG DIBUTUHKAN","What we need to make the next update":"Yang kami butuhkan agar pembaruan berikutnya","publishable.":"dapat dipublikasikan.","These questions are placeholders for DTG review. Every item below is marked NEED APPROVAL until the source, scope, and permission are confirmed.":"Pertanyaan ini adalah placeholder untuk ditinjau DTG. Setiap item bertanda NEED APPROVAL sampai sumber, cakupan, dan izin dikonfirmasi.","Case study":"Studi kasus","Partner reference":"Referensi partner","Placement evidence":"Bukti penempatan","Performance metrics":"Metrik kinerja","Readiness assessment":"Assessment kesiapan","Legal and language":"Legal dan bahasa","What project or client may be referenced? Please provide country, sector, role type, workforce volume, timeline, outcome, and publication permission.":"Proyek atau klien apa yang boleh dirujuk? Sertakan negara, sektor, jenis peran, jumlah tenaga kerja, timeline, hasil, dan izin publikasi.","Which partner can be named? Please provide their role, country, cooperation period, and approval to display their name or logo.":"Partner mana yang boleh disebut? Sertakan peran, negara, periode kerja sama, dan persetujuan menampilkan nama atau logo.","Which placement figures may be published? Please provide period, destination, sector, number, and the source of the data.":"Angka penempatan apa yang boleh dipublikasikan? Sertakan periode, tujuan, sektor, jumlah, dan sumber data.","What duration, owner, check-in rhythm, escalation route, and support actions are actually available?":"Berapa durasi, PIC, ritme check-in, jalur eskalasi, dan bentuk dukungan yang benar-benar tersedia?","REGISTERED INDONESIAN TALENT PARTNER · SAUDI ARABIA & GCC":"MITRA TALENTA INDONESIA TERDAFTAR · ARAB SAUDI & GCC","REGISTERED INDONESIAN TALENT PARTNER · EUROPE":"MITRA TALENTA INDONESIA TERDAFTAR · EROPA","REGISTERED INDONESIAN TALENT PARTNER · JAPAN":"MITRA TALENTA INDONESIA TERDAFTAR · JEPANG","Your registered gateway to":"Gerbang terdaftar Anda menuju","screened Indonesian talent":"talenta Indonesia tersaring","in the Gulf.":"di kawasan Teluk.","A considered route to":"Jalur terukur menuju","Indonesian talent":"talenta Indonesia","for Europe.":"untuk Eropa.","for Japan.":"untuk Jepang.","HOW IT WORKS":"CARA KERJA","A clear process, managed for you.":"Proses jelas yang kami kelola untuk Anda.","Five steps from first agreement to arrival. Every detail is handled with your consultant along the way.":"Lima langkah dari kesepakatan awal hingga kedatangan. Setiap detail ditangani bersama konsultan Anda.","Agreement":"Kesepakatan","Sourcing":"Sourcing","Documents & visa":"Dokumen & visa","Deployment":"Penempatan","Support":"Dukungan","Replay journey":"Putar ulang perjalanan","OUR GUARANTEE":"JAMINAN KAMI","Three months.":"Tiga bulan.","In writing.":"Secara tertulis.","SECTORS":"SEKTOR","Three sectors. Deep benches.":"Tiga sektor. Kandidat yang siap.","Focused pools mean faster shortlists and better fits. Tell us the roles, we bring the people.":"Pool yang fokus berarti shortlist lebih cepat dan kecocokan lebih baik. Sampaikan perannya, kami hadirkan talentanya.","Healthcare":"Kesehatan","Hospitality":"Hospitality","Wellness":"Wellness","Legal and compliant":"Legal dan patuh","Screened and ready":"Tersaring dan siap","Backed by Dayalima Group":"Didukung Dayalima Group","Saudi MOFA Approved":"Disetujui Saudi MOFA","Licensed P3MI":"P3MI berlisensi","Dayalima Group":"Dayalima Group"}; const en=Object.fromEntries(Object.entries(id).map(([a,b])=>[b,a]));const ar:Record<string,string>={"Please contact the team before visiting.":"يُرجى التواصل مع الفريق قبل الزيارة.","Hiring details":"تفاصيل التوظيف","Fields marked with * are required.":"يجب تعبئة الحقول المميزة بعلامة *.","Company information (optional)":"معلومات الشركة (اختياري)","Share a location or website to help us identify your company.":"أضف الموقع الجغرافي للشركة أو رابط موقعها الإلكتروني لتسهيل التعرف عليها.",
 "About Us":"من نحن","About DTG":"عن DTG","Workforce solutions":"حلول القوى العاملة","Employer resources":"موارد أصحاب العمل","Markets":"الأسواق","Articles":"المقالات","Contact":"تواصل معنا","For candidates":"للمرشحين","Discuss your needs":"ناقش احتياجاتك","Select Language":"اختر اللغة","English":"الإنجليزية","Indonesia":"الإندونيسية",
 "Grow Your Business.":"نمِّ أعمالك.","Hire Indonesian Talent With Confidence":"وظّف الكفاءات الإندونيسية بثقة","When service quality, capacity, or operational continuity is under pressure, DTG helps turn a workforce need into a clearer hiring route—from relevant talent and readiness evidence to documentation, mobility, and aftercare.":"عندما تواجه جودة الخدمة أو الطاقة التشغيلية أو استمرارية العمل ضغطاً، تساعد DTG أصحاب العمل على تحديد مسار توظيف أوضح، من الكفاءات المناسبة وأدلة الجاهزية إلى التوثيق والتنقل والدعم بعد بدء العمل.",
@@ -133,7 +134,10 @@ Object.assign(ar, {
 export function LanguageSwitch({ alternatePaths }: { alternatePaths?: Partial<Record<Locale, string>> }) {
   const pathname = usePathname();
   const activeSegment = pathname.split("/")[1];
-  const routeLocale: Locale = isLocale(activeSegment) ? activeSegment : "en";
+  const marketJapan = isJapanMarketPath(pathname);
+  const siteLocale = isLocale(activeSegment) ? activeSegment : "en";
+  const routeLocale = marketJapan && isJapanLocale(activeSegment) ? activeSegment : siteLocale;
+  const labels = { ...LOCALE_LABELS, ...JAPAN_LABELS };
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -141,8 +145,9 @@ export function LanguageSwitch({ alternatePaths }: { alternatePaths?: Partial<Re
   const originals = useRef(new WeakMap<Text, string>());
 
   useEffect(() => {
+    if (marketJapan) return;
     const apply = () => {
-      const dictionary = routeLocale === "id" ? id : routeLocale === "en" ? en : ar;
+      const dictionary = siteLocale === "id" ? id : siteLocale === "en" ? en : ar;
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       let current: Node | null;
       while ((current = walker.nextNode())) {
@@ -160,7 +165,7 @@ export function LanguageSwitch({ alternatePaths }: { alternatePaths?: Partial<Re
     const observer = new MutationObserver(apply);
     observer.observe(document.body, { childList: true, subtree: true });
     return () => observer.disconnect();
-  }, [routeLocale]);
+  }, [marketJapan, routeLocale, siteLocale]);
 
   useEffect(() => {
     if (!open) return;
@@ -183,35 +188,34 @@ export function LanguageSwitch({ alternatePaths }: { alternatePaths?: Partial<Re
     };
   }, [open]);
 
-  const choose = (locale: Locale) => {
-    const target = alternatePaths
-      ? alternatePaths[locale]
-      : localizedPath(locale, pathname);
+  const locales: readonly (Locale | JapanLocale)[] = marketJapan ? JAPAN_LOCALES : ["en", "id", "ar"];
+  const options = locales.map((locale) => ({
+    locale,
+    target: marketJapan ? `/${locale}/japan` : locale === "ja" ? undefined
+      : alternatePaths ? alternatePaths[locale] : localizedPath(locale, pathname),
+  }));
+  const choose = (target: string | undefined, locale: Locale | JapanLocale) => {
     if (target && locale !== routeLocale) {
-      const hash = /\/contact\/?$/.test(pathname) ? window.location.hash : "";
-      window.location.assign(target + hash);
+      const hash = marketJapan || /\/contact\/?$/.test(pathname) ? window.location.hash : "";
+      const search = marketJapan ? window.location.search : "";
+      window.location.assign(target + search + hash);
     }
     setOpen(false);
   };
-
-  const options = (["en", "id", "ar"] as const).map((locale) => ({
-    locale,
-    target: alternatePaths ? alternatePaths[locale] : localizedPath(locale, pathname),
-  }));
-  const active = LOCALE_LABELS[routeLocale];
+  const active = labels[routeLocale];
   return (
     <div className="corp-language" ref={containerRef}>
-      <button ref={triggerRef} type="button" className="corp-language-trigger" aria-label={`Select language: ${active.native}`} aria-expanded={open} aria-controls={menuId} onClick={() => setOpen((value) => !value)}>
+      <button ref={triggerRef} type="button" className="corp-language-trigger" aria-label={routeLocale === "ja" ? `言語を選択: ${active.native}` : `Select language: ${active.native}`} aria-expanded={open} aria-controls={menuId} onClick={() => setOpen((value) => !value)}>
         <Image className="language-trigger-flag" src={active.flag} alt="" width={23} height={16} />
         <span className="corp-language-name">{active.native}</span>
         <span className="corp-language-code">{routeLocale.toUpperCase()}</span>
         <svg className="corp-language-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
       </button>
-      <div className="corp-language-menu" id={menuId} role="group" aria-label="Select language" hidden={!open}>
+      <div className="corp-language-menu" id={menuId} role="group" aria-label={routeLocale === "ja" ? "言語を選択" : "Select language"} hidden={!open}>
         {options.map(({ locale, target }) => (
-          <button key={locale} type="button" aria-current={locale === routeLocale ? "true" : undefined} disabled={!target} className={locale === routeLocale ? "is-selected" : undefined} onClick={() => choose(locale)}>
-            <Image className="language-option-flag" src={LOCALE_LABELS[locale].flag} alt="" width={26} height={18} />
-            <span>{LOCALE_LABELS[locale].native}</span>
+          <button key={locale} type="button" aria-current={locale === routeLocale ? "true" : undefined} disabled={!target} className={locale === routeLocale ? "is-selected" : undefined} onClick={() => choose(target, locale)}>
+            <Image className="language-option-flag" src={labels[locale].flag} alt="" width={26} height={18} />
+            <span lang={locale}>{labels[locale].native}</span>
             {locale === routeLocale && <svg className="corp-language-current" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8 3 3 7-7" /></svg>}
           </button>
         ))}

@@ -60,7 +60,7 @@ const orgJsonLd = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const requestHeaders = await headers();
   const headerLocale = requestHeaders.get("x-dtg-locale") ?? "en";
-  const locale = isLocale(headerLocale) ? headerLocale : "en";
+  const locale = isLocale(headerLocale) || headerLocale === "ja" ? headerLocale : "en";
   return (
     <html
       lang={locale}

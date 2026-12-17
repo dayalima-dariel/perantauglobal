@@ -10,7 +10,8 @@ import RegionsPage from "@/app/regions/page";
 import ResourcesPage from "@/app/resources/page";
 import ServicesPage from "@/app/services/page";
 import TermsPage from "@/app/terms/page";
-import JapanPage from "@/app/japan/page";
+import { JapanLanding, japanMetadata } from "@/components/japan/JapanLanding";
+import { isJapanLocale, JAPAN_LOCALES } from "@/lib/japan-locales";
 import { isLocale, LOCALIZED_ROUTES, PAGE_SEO, type Locale } from "@/lib/locales";
 
 const pages = {
@@ -22,15 +23,16 @@ const pages = {
   contact: ContactPage,
   "for-candidates": ForCandidatesPage,
   europe: EuropePage,
-  japan: JapanPage,
   privacy: PrivacyPage,
   terms: TermsPage,
 };
 
 export function generateStaticParams() {
-  return (["en", "id", "ar"] as const).flatMap((locale) =>
-    LOCALIZED_ROUTES.filter((route) => route !== "articles").map((route) => ({ locale, slug: route ? route.split("/") : [] })),
+  const pages = (["en", "id", "ar"] as const).flatMap((locale) =>
+    LOCALIZED_ROUTES.filter((route) => route !== "articles" && route !== "japan")
+      .map((route) => ({ locale, slug: route ? route.split("/") : [] })),
   );
+  return [...pages, ...JAPAN_LOCALES.map((locale) => ({ locale, slug: ["japan"] }))];
 }
 
 export async function generateMetadata({
@@ -42,6 +44,7 @@ export async function generateMetadata({
   const locale: Locale = isLocale(rawLocale) ? rawLocale : "en";
   const route = slug.join("/");
   const copy = PAGE_SEO[locale][route] ?? PAGE_SEO[locale][""];
+  if (route === "japan" && isJapanLocale(rawLocale)) return japanMetadata(rawLocale);
   const canonical = `/${locale}${route ? `/${route}` : ""}`;
 
   return {
@@ -66,8 +69,9 @@ export default async function LocalizedPage({
   params: Promise<{ locale: string; slug?: string[] }>;
 }) {
   const { locale: rawLocale, slug = [] } = await params;
-  if (!isLocale(rawLocale)) notFound();
   const route = slug.join("/");
+  if (route === "japan" && isJapanLocale(rawLocale)) return <JapanLanding locale={rawLocale} />;
+  if (!isLocale(rawLocale)) notFound();
 
   if (route === "experience") redirect(`/${rawLocale}/about#evidence`);
   if (route === "insights") redirect(`/${rawLocale}/articles`);
