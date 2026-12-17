@@ -101,7 +101,7 @@ export function Nav({ market = "gcc", initialLocale = "en" }: { market?: Market;
           </span>
         </a>
         <div className="navlinks" style={{ display: "flex", alignItems: "center", gap: 30 }}>
-          {[{ href: "/", label: copy.home }, ...sectionLinks].map((l) => (
+          {[{ href: `/${locale}`, label: copy.home }, ...sectionLinks].map((l) => (
             <a key={l.href} className="navlink" href={l.href} style={{ color: linkColor }}>
               {l.label}
             </a>

@@ -1,10 +1,12 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { usePathname } from "next/navigation";
+import { isLocale, localizedPath } from "@/lib/locales";
+import { inquiryCopy, inquiryConsent } from "@/lib/inquiry-copy";
 import { CONTACT, waLink } from "@/lib/site-config";
 import { FeatureIcon } from "@/components/corporate/FeatureIcon";
 import {
-  INQUIRY_CONSENT_TEXT,
   INQUIRY_CONSENT_REQUIRED_MSG,
   PRIVACY_POLICY_URL,
 } from "@/lib/consent";
@@ -30,6 +32,9 @@ const EMPTY: Record<Field, string> = {
 const link = waLink();
 
 export function Contact() {
+  const segment = usePathname().split("/")[1];
+  const locale = isLocale(segment) ? segment : "en";
+  const translate = (message: string) => inquiryCopy[locale]?.[message] ?? message;
   const ref = useRef<HTMLElement>(null);
   const submissionId = useRef<string>(null);
   const [form, setForm] = useState<Record<Field, string>>(EMPTY);
@@ -56,11 +61,11 @@ export function Contact() {
     // e.currentTarget is still the live form element.
     const honeypot = String(new FormData(e.currentTarget).get("website") || "");
     const errs: Partial<Record<Field, string>> = {};
-    if (!form.company.trim()) errs.company = "Enter your company";
-    if (!form.country) errs.country = "Select a country";
-    if (!form.sector) errs.sector = "Select a sector";
-    if (!form.name.trim()) errs.name = "Enter your name";
-    if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) errs.email = "Enter a valid email";
+    if (!form.company.trim()) errs.company = translate("Enter your company");
+    if (!form.country) errs.country = translate("Select a country");
+    if (!form.sector) errs.sector = translate("Select a sector");
+    if (!form.name.trim()) errs.name = translate("Enter your name");
+    if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) errs.email = translate("Enter a valid email");
     if (Object.keys(errs).length > 0) {
       setErrors(errs);
       const first = Object.keys(errs)[0];
@@ -145,34 +150,34 @@ export function Contact() {
   const cls = (k: Field) => `fld${errors[k] ? " ferr" : ""}`;
 
   return (
-    <section ref={ref} id="contact" className="dtg-inquiry" aria-labelledby="dtg-inquiry-title">
+    <section ref={ref} id="contact" className="dtg-inquiry" data-localized-inquiry aria-labelledby="dtg-inquiry-title">
       <div className="dtg-inquiry-shell">
         <div className="dtg-inquiry-intro">
           <FeatureIcon name="briefcase" />
-          <p className="dtg-inquiry-kicker">EMPLOYER INQUIRY</p>
-          <h2 id="dtg-inquiry-title">Tell us who you need to hire.</h2>
-          <p className="dtg-inquiry-lede">Share the country, roles, number of hires, and target start date.</p>
+          <p className="dtg-inquiry-kicker">{translate("EMPLOYER INQUIRY")}</p>
+          <h2 id="dtg-inquiry-title">{translate("Tell us who you need to hire.")}</h2>
+          <p className="dtg-inquiry-lede">{translate("Share the country, roles, number of hires, and target start date.")}</p>
           <a className="wa-btn" href={link} target="_blank" rel="noopener noreferrer">
             WhatsApp Business · {CONTACT.whatsappDisplay}
           </a>
         </div>
 
         <div className="dtg-inquiry-card">
-          <div className="contact-audience-choice" role="group" aria-label="Choose your enquiry route">
+          <div className="contact-audience-choice" role="group" aria-label={translate("Choose your enquiry route")}>
             <button type="button" aria-pressed={audience === "employer"} className={audience === "employer" ? "is-selected" : ""} onClick={() => setAudience("employer")}>
               <FeatureIcon name="briefcase" />
-              <span>I am an employer or authorised intermediary</span>
+              <span>{translate("I am an employer or authorised intermediary")}</span>
             </button>
             <button type="button" aria-pressed={audience === "candidate"} className={audience === "candidate" ? "is-selected" : ""} onClick={() => setAudience("candidate")}>
               <FeatureIcon name="person" />
-              <span>I am looking for work abroad</span>
+              <span>{translate("I am looking for work abroad")}</span>
             </button>
           </div>
           {audience === "candidate" ? (
-            <div className="contact-candidate-route"><FeatureIcon name="globe" /><p className="lbl">CANDIDATE ROUTE</p><h3>Your application journey is managed by Perantau Global.</h3><p>Visit Perantau Global to explore career information, opportunities, applications, and candidate preparation.</p><a className="corp-button" href="https://www.perantauglobal.com/" target="_blank" rel="noopener noreferrer">Explore Perantau Global </a></div>
+            <div className="contact-candidate-route"><FeatureIcon name="globe" /><p className="lbl">{translate("CANDIDATE ROUTE")}</p><h3>{translate("Your application journey is managed by Perantau Global.")}</h3><p>{translate("Visit Perantau Global to explore career information, opportunities, applications, and candidate preparation.")}</p><a className="corp-button" href="https://www.perantauglobal.com/" target="_blank" rel="noopener noreferrer">{translate("Explore Perantau Global")} </a></div>
           ) : !submitted ? (
             <form className="dtg-inquiry-form" onSubmit={submitForm} noValidate>
-              <div className="dtg-inquiry-form-heading"><h3>Hiring details</h3><p>Fields marked with * are required.</p></div>
+              <div className="dtg-inquiry-form-heading"><h3>{translate("Hiring details")}</h3><p>{translate("Fields marked with * are required.")}</p></div>
               {/* Honeypot: visually hidden, out of the tab order. Humans never
                   see or fill it; bots that do get a fake success server-side. */}
               <div aria-hidden="true" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)" }}>
@@ -181,52 +186,52 @@ export function Contact() {
               </div>
               <div className="g-form">
                 <div>
-                  <label className="lbl" htmlFor="f-company">COMPANY *</label>
-                  <input id="f-company" aria-label="Company" name="company" type="text" autoComplete="organization" placeholder="Your company" value={form.company} onChange={(e) => onField("company", e.target.value)} className={cls("company")} aria-invalid={!!errors.company} aria-describedby={errors.company ? "e-company" : undefined} />
+                  <label className="lbl" htmlFor="f-company">{translate("Company")} *</label>
+                  <input id="f-company" aria-label={translate("Company")} name="company" type="text" autoComplete="organization" placeholder={translate("Your company")} value={form.company} onChange={(e) => onField("company", e.target.value)} className={cls("company")} aria-invalid={!!errors.company} aria-describedby={errors.company ? "e-company" : undefined} />
                   {errors.company && <div id="e-company" role="alert" className="errmsg">{errors.company}</div>}
                 </div>
                 <div>
-                  <label className="lbl" htmlFor="f-country">COUNTRY *</label>
-                  <select id="f-country" aria-label="Country" name="country" autoComplete="country-name" value={form.country} onChange={(e) => onField("country", e.target.value)} className={`${cls("country")} sel`} aria-invalid={!!errors.country} aria-describedby={errors.country ? "e-country" : undefined}>
-                    <option value="">Select</option>
-                    {COUNTRIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                  <label className="lbl" htmlFor="f-country">{translate("Country")} *</label>
+                  <select id="f-country" aria-label={translate("Country")} name="country" autoComplete="country-name" value={form.country} onChange={(e) => onField("country", e.target.value)} className={`${cls("country")} sel`} aria-invalid={!!errors.country} aria-describedby={errors.country ? "e-country" : undefined}>
+                    <option value="">{translate("Select")}</option>
+                    {COUNTRIES.map((c) => <option key={c} value={c}>{translate(c)}</option>)}
                   </select>
                   {errors.country && <div id="e-country" role="alert" className="errmsg">{errors.country}</div>}
                 </div>
                 <div>
-                  <label className="lbl" htmlFor="f-sector">SECTOR *</label>
-                  <select id="f-sector" aria-label="Sector" name="sector" value={form.sector} onChange={(e) => onField("sector", e.target.value)} className={`${cls("sector")} sel`} aria-invalid={!!errors.sector} aria-describedby={errors.sector ? "e-sector" : undefined}>
-                    <option value="">Select</option>
-                    {SECTORS.map((s) => <option key={s} value={s}>{s}</option>)}
+                  <label className="lbl" htmlFor="f-sector">{translate("Sector")} *</label>
+                  <select id="f-sector" aria-label={translate("Sector")} name="sector" value={form.sector} onChange={(e) => onField("sector", e.target.value)} className={`${cls("sector")} sel`} aria-invalid={!!errors.sector} aria-describedby={errors.sector ? "e-sector" : undefined}>
+                    <option value="">{translate("Select")}</option>
+                    {SECTORS.map((s) => <option key={s} value={s}>{translate(s)}</option>)}
                   </select>
                   {errors.sector && <div id="e-sector" role="alert" className="errmsg">{errors.sector}</div>}
                 </div>
                 <div>
-                  <label className="lbl" htmlFor="f-roles">ROLES NEEDED</label>
-                  <input id="f-roles" aria-label="Roles needed" name="roles" type="text" placeholder="e.g. registered nurses, baristas" value={form.roles} onChange={(e) => onField("roles", e.target.value)} className="fld" />
+                  <label className="lbl" htmlFor="f-roles">{translate("Roles needed")}</label>
+                  <input id="f-roles" aria-label={translate("Roles needed")} name="roles" type="text" placeholder={translate("e.g. registered nurses, baristas")} value={form.roles} onChange={(e) => onField("roles", e.target.value)} className="fld" />
                 </div>
                 <div>
-                  <label className="lbl" htmlFor="f-quantity">NUMBER OF HIRES</label>
-                  <select id="f-quantity" aria-label="Number of hires" name="quantity" value={form.quantity} onChange={(e) => onField("quantity", e.target.value)} className="fld sel">
-                    <option value="">Select</option>
-                    {QUANTITIES.map((q) => <option key={q.value} value={q.value}>{q.label}</option>)}
+                  <label className="lbl" htmlFor="f-quantity">{translate("Number of hires")}</label>
+                  <select id="f-quantity" aria-label={translate("Number of hires")} name="quantity" value={form.quantity} onChange={(e) => onField("quantity", e.target.value)} className="fld sel">
+                    <option value="">{translate("Select")}</option>
+                    {QUANTITIES.map((q) => <option key={q.value} value={q.value}>{translate(q.label)}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="lbl" htmlFor="f-timeline">WHEN DO YOU NEED THEM</label>
-                  <select id="f-timeline" aria-label="When do you need them" name="timeline" value={form.timeline} onChange={(e) => onField("timeline", e.target.value)} className="fld sel">
-                    <option value="">Select</option>
-                    {TIMELINES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
+                  <label className="lbl" htmlFor="f-timeline">{translate("When do you need them")}</label>
+                  <select id="f-timeline" aria-label={translate("When do you need them")} name="timeline" value={form.timeline} onChange={(e) => onField("timeline", e.target.value)} className="fld sel">
+                    <option value="">{translate("Select")}</option>
+                    {TIMELINES.map((t) => <option key={t.value} value={t.value}>{translate(t.label)}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label className="lbl" htmlFor="f-name">YOUR NAME *</label>
-                  <input id="f-name" aria-label="Your name" name="name" type="text" autoComplete="name" placeholder="Full name" value={form.name} onChange={(e) => onField("name", e.target.value)} className={cls("name")} aria-invalid={!!errors.name} aria-describedby={errors.name ? "e-name" : undefined} />
+                  <label className="lbl" htmlFor="f-name">{translate("Your name")} *</label>
+                  <input id="f-name" aria-label={translate("Your name")} name="name" type="text" autoComplete="name" placeholder={translate("Full name")} value={form.name} onChange={(e) => onField("name", e.target.value)} className={cls("name")} aria-invalid={!!errors.name} aria-describedby={errors.name ? "e-name" : undefined} />
                   {errors.name && <div id="e-name" role="alert" className="errmsg">{errors.name}</div>}
                 </div>
                 <div>
-                  <label className="lbl" htmlFor="f-email">WORK EMAIL *</label>
-                  <input id="f-email" aria-label="Work email" name="email" type="email" autoComplete="email" placeholder="name@company.com" value={form.email} onChange={(e) => onField("email", e.target.value)} className={cls("email")} aria-invalid={!!errors.email} aria-describedby={errors.email ? "e-email" : undefined} />
+                  <label className="lbl" htmlFor="f-email">{translate("Work email")} *</label>
+                  <input id="f-email" aria-label={translate("Work email")} name="email" type="email" dir="ltr" autoComplete="email" placeholder="name@company.com" value={form.email} onChange={(e) => onField("email", e.target.value)} className={cls("email")} aria-invalid={!!errors.email} aria-describedby={errors.email ? "e-email" : undefined} />
                   {errors.email && <div id="e-email" role="alert" className="errmsg">{errors.email}</div>}
                 </div>
               </div>
@@ -235,29 +240,28 @@ export function Contact() {
                   employer for their location and socials reads as intrusive
                   without one, and unexplained fields get skipped. */}
               <div className="dtg-inquiry-optional">
-                <h3>Company information (optional)</h3>
+                <h3>{translate("Company information (optional)")}</h3>
                 <p className="dtg-inquiry-optional-note">
-                  Share a location or website to help us identify your company.
+                  {translate("Share a location or website to help us identify your company.")}
                 </p>
                 <div className="g-form2">
                   <div>
-                    <label className="lbl" htmlFor="f-maps">COMPANY LOCATION</label>
-                    <input id="f-maps" aria-label="Company location" name="mapsLink" type="text" placeholder="Google Maps link or address" value={form.mapsLink} onChange={(e) => onField("mapsLink", e.target.value)} className="fld" />
+                    <label className="lbl" htmlFor="f-maps">{translate("Company location")}</label>
+                    <input id="f-maps" aria-label={translate("Company location")} name="mapsLink" type="text" placeholder={translate("Google Maps link or address")} value={form.mapsLink} onChange={(e) => onField("mapsLink", e.target.value)} className="fld" />
                   </div>
                   <div>
-                    <label className="lbl" htmlFor="f-social">WEBSITE OR SOCIAL MEDIA</label>
-                    <input id="f-social" aria-label="Website or social media" name="social" type="text" placeholder="yourcompany.com or @yourcompany" value={form.social} onChange={(e) => onField("social", e.target.value)} className="fld" />
+                    <label className="lbl" htmlFor="f-social">{translate("Website or social media")}</label>
+                    <input id="f-social" aria-label={translate("Website or social media")} name="social" type="text" placeholder={translate("yourcompany.com or @yourcompany")} value={form.social} onChange={(e) => onField("social", e.target.value)} className="fld" />
                   </div>
                 </div>
                 <div style={{ marginTop: 16 }}>
-                  <label className="lbl" htmlFor="f-notes">ANYTHING ELSE WE SHOULD KNOW</label>
-                  <textarea id="f-notes" aria-label="Anything else we should know" name="notes" rows={3} placeholder="Shift patterns, language needs, certifications, accommodation, or anything specific to the role" value={form.notes} onChange={(e) => onField("notes", e.target.value)} className="fld fld-ta" />
+                  <label className="lbl" htmlFor="f-notes">{translate("Anything else we should know")}</label>
+                  <textarea id="f-notes" aria-label={translate("Anything else we should know")} name="notes" rows={3} placeholder={translate("Shift patterns, language needs, certifications, accommodation, or anything specific to the role")} value={form.notes} onChange={(e) => onField("notes", e.target.value)} className="fld fld-ta" />
                 </div>
               </div>
 
               {/* PDP UU 27/2022: affirmative consent, default unchecked. The
-                  span text is the SoT string verbatim; the policy link sits on
-                  its own line so that string stays reproducible as plain text. */}
+                  span text is the SoT string verbatim; the translated consent retains the same scope and version. */}
               <div className="dtg-inquiry-consent">
                 <label>
                   <input
@@ -273,31 +277,31 @@ export function Contact() {
                     aria-describedby={consentError ? "dtg-consent-error" : undefined}
                   />
                   <span className="consent-label">
-                    {INQUIRY_CONSENT_TEXT}
+                    {inquiryConsent[locale]}
                   </span>
                 </label>
                 <p className="dtg-inquiry-policy">
-                  Read our{" "}
+                  {translate("Read our")}{" "}
                   <a
-                    href={PRIVACY_POLICY_URL}
+                    href={localizedPath(locale, PRIVACY_POLICY_URL)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="dtg-inquiry-policy-link"
                   >
-                    Privacy Policy
+                    {translate("Privacy Policy")}
                   </a>
                   .
                 </p>
                 {consentError && (
                   <p className="errmsg dtg-inquiry-policy" role="alert" id="dtg-consent-error">
-                    {INQUIRY_CONSENT_REQUIRED_MSG}
+                    {translate(INQUIRY_CONSENT_REQUIRED_MSG)}
                   </p>
                 )}
               </div>
 
               <div className="dtg-inquiry-actions">
-                <button type="submit" disabled={sending} className="btn-terra">{sending ? "Sending..." : "Send Inquiry"}</button>
-                <span className="form-help">We record your inquiry for our BD team and open WhatsApp with your details prefilled.</span>
+                <button type="submit" disabled={sending} className="btn-terra">{sending ? translate("Sending...") : translate("Send Inquiry")}</button>
+                <span className="form-help">{translate("We record your inquiry for our BD team and open WhatsApp with your details prefilled.")}</span>
               </div>
             </form>
           ) : (
@@ -305,16 +309,16 @@ export function Contact() {
               <FeatureIcon name="check" />
               {/* Two honest variants: "received" only when /api/inquiry confirmed
                   the row; otherwise WhatsApp is still the only path, say so. */}
-              <h3>{saved ? "Inquiry received." : "Almost there. Send us your message."}</h3>
+              <h3>{saved ? translate("Inquiry received.") : translate("Almost there. Send us your message.")}</h3>
               <p>
                 {saved
-                  ? "Your inquiry is recorded with our Business Development team. We also opened WhatsApp with the same details prefilled; sending that message is the fastest way to begin the conversation."
-                  : "We opened WhatsApp with your details prefilled. Send that message to begin the conversation. If WhatsApp did not open, tap below."}
+                  ? translate("Your inquiry is recorded with our Business Development team. We also opened WhatsApp with the same details prefilled; sending that message is the fastest way to begin the conversation.")
+                  : translate("We opened WhatsApp with your details prefilled. Send that message to begin the conversation. If WhatsApp did not open, tap below.")}
               </p>
               <a href={link} target="_blank" rel="noopener noreferrer" className="wa-btn">
-                Open WhatsApp
+                {translate("Open WhatsApp")}
               </a>
-              <button className="corp-button corp-button-light" type="button" onClick={reset}>Start another inquiry</button>
+              <button className="corp-button corp-button-light" type="button" onClick={reset}>{translate("Start another inquiry")}</button>
             </div>
           )}
         </div>

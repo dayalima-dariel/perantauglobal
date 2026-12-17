@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/corporate/LocalizedSiteLink";
 import { CONTACT, CREDENTIALS, waLink } from "@/lib/site-config";
 import { LogoMark } from "@/components/LogoMark";
 

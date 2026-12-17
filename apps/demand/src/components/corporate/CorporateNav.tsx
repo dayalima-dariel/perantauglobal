@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/corporate/LocalizedSiteLink";
 import Image from "next/image";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { CorporateMobileMenu } from "./CorporateMobileMenu";
