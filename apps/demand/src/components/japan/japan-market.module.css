@@ -10,43 +10,43 @@
   background: #f7fbff;
 }
 
-.page :global(.hero-scrim) {
+.page:global(.market-japan) :global(.hero-scrim) {
   background: linear-gradient(180deg, rgba(246, 251, 255, .83), rgba(246, 251, 255, .87) 52%, rgba(227, 240, 250, .96)) !important;
 }
 
-.page :global(.hero-h1),
-.page :global(.hero-lede) {
+.page:global(.market-japan) :global(.hero-h1),
+.page:global(.market-japan) :global(.hero-lede) {
   color: #17324c !important;
   text-shadow: none !important;
 }
 
-.page :global(.hero-cta .btn-ghost) {
+.page:global(.market-japan) :global(.hero-cta .btn-ghost) {
   color: #17324c !important;
   background: #f7fbff;
   border-color: #527998 !important;
 }
 
-.page :global(.hero-cta .btn-terra:hover),
-.page :global(.navcta:hover) {
+.page:global(.market-japan) :global(.hero-cta .btn-terra:hover),
+.page:global(.market-japan) :global(.navcta:hover) {
   background: #123c60 !important;
 }
 
-.page :global(.hero-trust) {
+.page:global(.market-japan) :global(.hero-trust) {
   background: #edf5fb !important;
   border-color: #cfdeeb !important;
 }
 
-.page :global(.hero-trust [style*="color"]) {
+.page:global(.market-japan) :global(.hero-trust [style*="color"]) {
   color: #234864 !important;
 }
 
-.page :global(.g-why > div:first-child),
-.page :global(.g-cred4) {
+.page:global(.market-japan) :global(.g-why > div:first-child),
+.page:global(.market-japan) :global(.g-cred4) {
   background-color: #e0edf6 !important;
 }
 
-.page :global(.g-why > div:first-child [style*="color"]),
-.page :global(.g-cred4 [style*="color"]) {
+.page:global(.market-japan) :global(.g-why > div:first-child [style*="color"]),
+.page:global(.market-japan) :global(.g-cred4 [style*="color"]) {
   color: #17324c !important;
 }
 
@@ -136,7 +136,7 @@
   margin: 0;
 }
 
-.page .enquiry {
+.page:global(.market-japan) :global(#contact).enquiry {
   padding-block: clamp(32px, 6vw, 72px);
   background: #e4f0f8 !important;
   scroll-margin-top: 112px;
@@ -277,7 +277,7 @@
     grid-template-columns: 1fr;
   }
 
-  .page :global(.g-cred4) {
+  .page:global(.market-japan) :global(.g-cred4) {
     /* The shared credentials component sets its desktop grid inline. */
     grid-template-columns: minmax(0, 1fr) !important;
   }
