@@ -1,4 +1,282 @@
+.page:global(.market-japan) {
+  --market-paper: #f7fbff;
+  --market-sand: #edf5fb;
+  --market-ink: #18314a;
+  --market-border: #cfdeeb;
+  --market-accent: #1e5784;
+  --market-accent-light: #245780;
+  --market-cta: #194c75;
+  --market-deep: #17324c;
+  background: #f7fbff;
+}
+
+.page :global(.hero-scrim) {
+  background: linear-gradient(180deg, rgba(246, 251, 255, .83), rgba(246, 251, 255, .87) 52%, rgba(227, 240, 250, .96)) !important;
+}
+
+.page :global(.hero-h1),
+.page :global(.hero-lede) {
+  color: #17324c !important;
+  text-shadow: none !important;
+}
+
+.page :global(.hero-cta .btn-ghost) {
+  color: #17324c !important;
+  background: #f7fbff;
+  border-color: #527998 !important;
+}
+
+.page :global(.hero-cta .btn-terra:hover),
+.page :global(.navcta:hover) {
+  background: #123c60 !important;
+}
+
+.page :global(.hero-trust) {
+  background: #edf5fb !important;
+  border-color: #cfdeeb !important;
+}
+
+.page :global(.hero-trust [style*="color"]) {
+  color: #234864 !important;
+}
+
+.page :global(.g-why > div:first-child),
+.page :global(.g-cred4) {
+  background-color: #e0edf6 !important;
+}
+
+.page :global(.g-why > div:first-child [style*="color"]),
+.page :global(.g-cred4 [style*="color"]) {
+  color: #17324c !important;
+}
+
+.candidate,
+.employerActions,
+.guarantee,
+.enquiryInner {
+  width: min(1120px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.candidate,
+.employerActions {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-block: 20px;
+}
+
+.candidate {
+  border-bottom: 1px solid #cfdeeb;
+  color: #264965;
+}
+
+.employerActions {
+  padding-top: 18px;
+}
+
+.candidate a,
+.employerActions a,
+.secondaryChannels a,
+.consent a {
+  color: #194c75;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guarantee,
+.enquiryInner {
+  color: #18314a;
+}
+
+.guarantee {
+  padding: clamp(24px, 5vw, 48px);
+  margin-bottom: clamp(24px, 5vw, 56px);
+  border: 1px solid #cfdeeb;
+  border-radius: 18px;
+  background: white;
+  scroll-margin-top: 112px;
+}
+
+.guarantee h2,
+.enquiryIntro h2 {
+  margin: 0 0 12px;
+  line-height: 1.18;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.guarantee p,
+.enquiryIntro p,
+.guarantee dd {
+  line-height: 1.65;
+}
+
+.guarantee dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px 0 0;
+}
+
+.guarantee dl div {
+  padding: 18px;
+  background: #edf5fb;
+  border-radius: 12px;
+}
+
+.guarantee dt {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.guarantee dd {
+  margin: 0;
+}
+
+.page .enquiry {
+  padding-block: clamp(32px, 6vw, 72px);
+  background: #e4f0f8 !important;
+  scroll-margin-top: 112px;
+}
+
+.enquiryInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  gap: clamp(20px, 5vw, 56px);
+}
+
+.secondaryChannels {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.secondaryChannels p {
+  margin: 0;
+  font-size: .92rem;
+}
+
+.form {
+  min-width: 0;
+  padding: clamp(18px, 4vw, 30px);
+  border: 1px solid #cfdeeb;
+  border-radius: 16px;
+  background: white;
+}
+
+.fields {
+  min-inline-size: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.field small {
+  color: #4e6374;
+  font-weight: 400;
+}
+
+.field input,
+.field select {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #8aa5b8;
+  border-radius: 7px;
+  background: #fff;
+  color: #18314a;
+  font: inherit;
+  font-weight: 400;
+}
+
+.consent {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+.consent input {
+  margin-top: 4px;
+}
+
+.primary {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #194c75;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary:hover { background: #123c60; }
+
+.reviewNote {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #e5eff7;
+  color: #264965;
+  font-size: .9rem;
+}
+
+.form .reviewNote { margin: 0 0 20px; }
+
+.status:empty,
+.failure:empty {
+  display: none;
+}
+
+.status,
+.failure {
+  margin: 16px 0 0;
+}
+
+.failure {
+  color: #a1322d;
+}
+
+.honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 720px) {
+  .guarantee dl,
+  .enquiryInner {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 480px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
   .page :global(.g-cred4) {
     /* The shared credentials component sets its desktop grid inline. */
     grid-template-columns: minmax(0, 1fr) !important;

@@ -12,7 +12,7 @@ const link = waLink();
  * scroll away there is no way to act without scrolling back. Hides again over
  * the contact section, where the real form already gives both actions.
  */
-export function StickyCta({ japanLocale }: { japanLocale?: JapanLocale } = {}) {
+export function StickyCta({ japanLocale, formOnly = false }: { japanLocale?: JapanLocale; formOnly?: boolean } = {}) {
   const copy = getJapanLiveCopy(japanLocale);
   const [show, setShow] = useState(false);
 
@@ -30,7 +30,7 @@ export function StickyCta({ japanLocale }: { japanLocale?: JapanLocale } = {}) {
 
   return (
     <div className={`stickycta${show ? " show" : ""}`} aria-hidden={!show}>
-      <a
+      {!formOnly && <a
         href={copy ? waLink(copy.contact.message) : link}
         target="_blank"
         rel="noopener noreferrer"
@@ -42,7 +42,7 @@ export function StickyCta({ japanLocale }: { japanLocale?: JapanLocale } = {}) {
           <path d="M8.5 2.5a6 6 0 0 0-5.1 9.1L2.5 15l3.4-.9A6 6 0 1 0 8.5 2.5Z" strokeLinejoin="round" />
         </svg>
         WhatsApp
-      </a>
+      </a>}
       <a
         href="#contact"
         tabIndex={show ? undefined : -1}

@@ -28,7 +28,7 @@ const NAV_COPY: Record<Locale, { home: string; why: string; pool: string; sector
   ja: { home: "DTGトップ（英語）", why: "選考の準備", pool: "人材", sectors: "対応職種", process: "採用の流れ", credentials: "会社情報", faq: "よくあるご質問", request: "採用について相談する", menu: "メニュー", openMenu: "メニューを開く", closeMenu: "メニューを閉じる" },
 };
 
-export function Nav({ market = "gcc", initialLocale = "en" }: { market?: Market; initialLocale?: Locale }) {
+export function Nav({ market = "gcc", initialLocale = "en", lightBackground = false }: { market?: Market; initialLocale?: Locale; lightBackground?: boolean }) {
   const [solid, setSolid] = useState(false);
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const [languageOpen, setLanguageOpen] = useState(false);
@@ -83,12 +83,13 @@ export function Nav({ market = "gcc", initialLocale = "en" }: { market?: Market;
     window.location.assign(path === "/" ? `/${value}` : `/${value}${path}`);
   };
 
-  const linkColor = solid ? "#413E33" : "#E4E0CC";
-  const brand1 = solid ? "#20301F" : "#F3EEE1";
-  const brand2 = solid ? "#8A857A" : "#9FAE8E";
+  const lightNav = solid || lightBackground;
+  const linkColor = lightNav ? "#413E33" : "#E4E0CC";
+  const brand1 = lightNav ? "#20301F" : "#F3EEE1";
+  const brand2 = lightNav ? "#8A857A" : "#9FAE8E";
 
   return (
-    <nav id="dtgnav" className={solid ? "solid" : ""}>
+    <nav id="dtgnav" className={lightNav ? "solid" : ""}>
       <div
         style={{
           maxWidth: 1280,
@@ -126,7 +127,7 @@ export function Nav({ market = "gcc", initialLocale = "en" }: { market?: Market;
             aria-expanded={languageOpen}
             aria-haspopup="listbox"
             onClick={() => setLanguageOpen((open) => !open)}
-            style={{ color: linkColor, borderColor: solid ? "rgba(65,62,51,.26)" : "rgba(243,238,225,.45)" }}
+            style={{ color: linkColor, borderColor: lightNav ? "rgba(65,62,51,.26)" : "rgba(243,238,225,.45)" }}
           >
             <span className="market-language-flag" aria-hidden><img src={activeLocale.flagSrc} alt="" /></span>
             <span className="market-language-label">{activeLocale.label}</span>
@@ -160,7 +161,7 @@ export function Nav({ market = "gcc", initialLocale = "en" }: { market?: Market;
         >
           {copy.request}
         </a>
-        <MobileMenu dark={solid} copy={mobileCopy} />
+        <MobileMenu dark={lightNav} copy={mobileCopy} />
       </div>
     </nav>
   );
